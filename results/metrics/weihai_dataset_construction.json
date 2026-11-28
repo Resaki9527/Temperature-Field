@@ -1,0 +1,67 @@
+{
+  "mapping": "user_confirmed_ordered_one_to_one",
+  "weather_index_range": [
+    1,
+    8762
+  ],
+  "temperature_time_range_h": [
+    0.0,
+    8761.0
+  ],
+  "datasets": [
+    {
+      "path": "data\\processed\\weihai\\dataset_256.npz",
+      "temperature_shape": [
+        8762,
+        256
+      ],
+      "weather_shape_per_variable": [
+        8762
+      ],
+      "original_fields_preserved": 16,
+      "new_fields": 9,
+      "bytes": 16448116,
+      "missing_count": 0,
+      "nan_count": 0,
+      "inf_count": 0
+    },
+    {
+      "path": "data\\processed\\weihai\\dataset_512.npz",
+      "temperature_shape": [
+        8762,
+        512
+      ],
+      "weather_shape_per_variable": [
+        8762
+      ],
+      "original_fields_preserved": 16,
+      "new_fields": 9,
+      "bytes": 32827983,
+      "missing_count": 0,
+      "nan_count": 0,
+      "inf_count": 0
+    },
+    {
+      "path": "data\\processed\\weihai\\dataset_1024.npz",
+      "temperature_shape": [
+        8762,
+        1024
+      ],
+      "weather_shape_per_variable": [
+        8762
+      ],
+      "original_fields_preserved": 16,
+      "new_fields": 9,
+      "bytes": 66134246,
+      "missing_count": 0,
+      "nan_count": 0,
+      "inf_count": 0
+    }
+  ],
+  "original_fields_and_metadata_exactly_preserved": true,
+  "protected_source_files_unchanged": 19,
+  "tests_passed": 74,
+  "interpolation_applied": false,
+  "extrapolation_applied": false,
+  "weather_units_confirmed": false
+}

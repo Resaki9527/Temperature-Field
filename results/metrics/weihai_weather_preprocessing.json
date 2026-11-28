@@ -1,0 +1,169 @@
+{
+  "created_utc": "2026-11-28T06:49:37.568976+00:00",
+  "output": "D:\\Temperature Field\\data\\processed\\weihai\\weather.csv",
+  "report_path": "D:\\Temperature Field\\results\\metrics\\weihai_weather_preprocessing.json",
+  "summary_path": "D:\\Temperature Field\\results\\metrics\\weihai_weather_preprocessing.md",
+  "city": "weihai",
+  "columns": [
+    "time_index",
+    "air_temperature",
+    "wind_speed",
+    "solar_radiation"
+  ],
+  "shape": [
+    8762,
+    4
+  ],
+  "requested_records": 8762,
+  "time_index": {
+    "start": 1,
+    "end": 8762,
+    "identical_across_files": true,
+    "continuous": true,
+    "duplicate_count": 0,
+    "missing_count": 0,
+    "unit": "unconfirmed_index",
+    "offset_applied": false
+  },
+  "assumed_units": {
+    "air_temperature": "degC",
+    "wind_speed": "m/s",
+    "solar_radiation": "W/m^2"
+  },
+  "units_status": "待原始数据来源及COMSOL设置确认；本次不执行单位转换",
+  "numeric_storage": "CSV保留原始前两列数值文本（仅去除字段外围空白）；统计数值为十进制字符串",
+  "transformations": {
+    "interpolation": false,
+    "normalization": false,
+    "standardization": false,
+    "unit_conversion": false,
+    "temperature_alignment": false
+  },
+  "sources": {
+    "air_temperature": {
+      "source": "D:\\Temperature Field\\data\\raw\\weihai\\Air-Temperature.txt",
+      "source_sha256": "28c65e0d53dd391a7249c8f42f9c62a8a00dc6e84806cef0cf81887b3b472491",
+      "source_size_bytes": 2820251,
+      "encoding": "gbk",
+      "full_file": {
+        "total_lines": 176280,
+        "blank_lines": 0,
+        "nonblank_lines": 176280,
+        "valid_records": 176280,
+        "invalid_records": 0,
+        "missing_records": 0,
+        "nan_records": 0,
+        "inf_records": 0,
+        "invalid_time_records": 0,
+        "nonnumeric_value_records": 0,
+        "records_with_nonempty_extra_columns": 40,
+        "duplicate_time_records_full_file": 0
+      },
+      "invalid_examples_first_10": [],
+      "selected_shape": [
+        8762,
+        2
+      ],
+      "selected_missing_count": 0,
+      "selected_nan_count": 0,
+      "selected_inf_count": 0,
+      "selected_duplicate_time_count": 0
+    },
+    "wind_speed": {
+      "source": "D:\\Temperature Field\\data\\raw\\weihai\\Wind-Speed.txt",
+      "source_sha256": "d66be50195d2929cd9f880d3bfd47e157392e88c6da89a75f28591b88940b2c5",
+      "source_size_bytes": 3562109,
+      "encoding": "gbk",
+      "full_file": {
+        "total_lines": 176280,
+        "blank_lines": 0,
+        "nonblank_lines": 176280,
+        "valid_records": 176280,
+        "invalid_records": 0,
+        "missing_records": 0,
+        "nan_records": 0,
+        "inf_records": 0,
+        "invalid_time_records": 0,
+        "nonnumeric_value_records": 0,
+        "records_with_nonempty_extra_columns": 40,
+        "duplicate_time_records_full_file": 0
+      },
+      "invalid_examples_first_10": [],
+      "selected_shape": [
+        8762,
+        2
+      ],
+      "selected_missing_count": 0,
+      "selected_nan_count": 0,
+      "selected_inf_count": 0,
+      "selected_duplicate_time_count": 0
+    },
+    "solar_radiation": {
+      "source": "D:\\Temperature Field\\data\\raw\\weihai\\Solar-Radiation.txt",
+      "source_sha256": "7909affb46d0ea225e69b8af7d86fd387f1c02f4c835c8ae0a9724acc1378881",
+      "source_size_bytes": 2724104,
+      "encoding": "gbk",
+      "full_file": {
+        "total_lines": 176280,
+        "blank_lines": 0,
+        "nonblank_lines": 176280,
+        "valid_records": 176280,
+        "invalid_records": 0,
+        "missing_records": 0,
+        "nan_records": 0,
+        "inf_records": 0,
+        "invalid_time_records": 0,
+        "nonnumeric_value_records": 0,
+        "records_with_nonempty_extra_columns": 40,
+        "duplicate_time_records_full_file": 0
+      },
+      "invalid_examples_first_10": [],
+      "selected_shape": [
+        8762,
+        2
+      ],
+      "selected_missing_count": 0,
+      "selected_nan_count": 0,
+      "selected_inf_count": 0,
+      "selected_duplicate_time_count": 0
+    }
+  },
+  "statistics": {
+    "air_temperature": {
+      "count": 8762,
+      "shape": [
+        8762
+      ],
+      "min": "-13.66",
+      "max": "34.53",
+      "mean": "11.907179867610134672449212508559689568591645742981",
+      "missing_count": 0,
+      "nan_count": 0,
+      "inf_count": 0
+    },
+    "wind_speed": {
+      "count": 8762,
+      "shape": [
+        8762
+      ],
+      "min": "0.031622777",
+      "max": "11.1397307",
+      "mean": "3.0253332006393517461766719926957315681351289659895",
+      "missing_count": 0,
+      "nan_count": 0,
+      "inf_count": 0
+    },
+    "solar_radiation": {
+      "count": 8762,
+      "shape": [
+        8762
+      ],
+      "min": "0",
+      "max": "976.2311111",
+      "mean": "181.10737173160020543254964619949783154530929011641",
+      "missing_count": 0,
+      "nan_count": 0,
+      "inf_count": 0
+    }
+  }
+}

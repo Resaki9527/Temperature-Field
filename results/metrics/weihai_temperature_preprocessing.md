@@ -1,6 +1,6 @@
 # 威海温度场预处理结果
 
-本次完整运行目录：`data/processed/weihai_temperature_v2/`。原始文件只读，未修改 COMSOL 模型或气象数据。`weihai_temperature_v1/` 仅保留首次较严格X网格一致性检查的失败报告，无降维数据；后续代码已允许深度相关的X坐标。
+完整运行结果目录：`data/processed/weihai_temperature/`。原始文件只读，未修改 COMSOL 模型或气象数据。目录已由原v2改名，有效数据及图件内容不变；仅含首次失败报告的原v1目录已清理。代码允许深度相关的X坐标。
 
 ## 质量与几何
 

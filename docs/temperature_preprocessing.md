@@ -81,7 +81,7 @@ layer_id从0到4分别为SMA、AC、基层、底基层和土基。内部界面�
 import json
 import numpy as np
 
-with np.load("data/processed/weihai_temperature_v2/uniform_512.npz", allow_pickle=False) as data:
+with np.load("data/processed/weihai_temperature/uniform_512.npz", allow_pickle=False) as data:
     depth_m = data["depth"]
     time_h = data["time"]
     temperature_deg_c = data["temperature"]
