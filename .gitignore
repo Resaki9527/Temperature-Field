@@ -1,0 +1,62 @@
+# 原始仿真与气象数据：仅保留目录说明和占位文件。
+/data/raw/**
+!/data/raw/**/
+!/data/raw/**/README.md
+!/data/raw/**/.gitkeep
+
+# 中间与预处理数据：保留说明、轻量 JSON 诊断报告及分析图片。
+/data/interim/**
+!/data/interim/**/
+!/data/interim/**/README.md
+!/data/interim/**/.gitkeep
+/data/processed/**
+!/data/processed/**/
+!/data/processed/**/README.md
+!/data/processed/**/.gitkeep
+!/data/processed/**/*.json
+!/data/processed/**/*.png
+!/data/processed/**/*.jpg
+!/data/processed/**/*.jpeg
+!/data/processed/**/*.svg
+!/data/processed/**/*.pdf
+
+# 仿真模型、数值数据及模型权重（不限于 data 目录）。
+*.mph
+*.mphbin
+*.mphtxt
+*.npz
+*.npy
+*.h5
+*.hdf5
+*.parquet
+*.pt
+*.pth
+*.ckpt
+*.onnx
+*.safetensors
+*.pkl
+*.pickle
+/results/checkpoints/**
+!/results/checkpoints/**/
+!/results/checkpoints/**/README.md
+!/results/checkpoints/**/.gitkeep
+
+# 虚拟环境、Python/测试缓存及构建产物。
+.venv/
+venv/
+env/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.ipynb_checkpoints/
+.cache/
+.uv-cache/
+uv-cache/
+build/
+dist/
+*.egg-info/
+
+# 本地 Git 修复备份，不推送。
+/.git-repair-backup/
