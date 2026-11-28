@@ -1,0 +1,12 @@
+{
+  "loss_total": 0.007510101422268612,
+  "loss_global": 0.007510101422268612,
+  "global_rmse_dimensionless": 0.03717583833529596,
+  "global_mae_dimensionless": 0.03162798268423626,
+  "left_boundary_mae_dimensionless": 0.011172594454061064,
+  "right_boundary_mae_dimensionless": 0.01178151693206843,
+  "max_absolute_error_dimensionless": 0.08357442023486052,
+  "samples": 8,
+  "elements": 4096,
+  "max_gradient_norm_before_clip": 0.0
+}

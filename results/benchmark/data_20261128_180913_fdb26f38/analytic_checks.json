@@ -1,0 +1,19 @@
+{
+  "passed": true,
+  "initial_max_absolute_error": 4.440892098500626e-16,
+  "boundary_max_absolute_error": 1.443103804928395e-15,
+  "pde_autograd_max_absolute_residual": 8.881784197001252e-16,
+  "energy_integral_max_absolute_error": 2.220446049250313e-16,
+  "modal_projection_max_absolute_error": 2.220446049250313e-15,
+  "trajectory_splits_disjoint": true,
+  "tolerances": {
+    "initial": 1e-12,
+    "boundary": 1e-13,
+    "pde": 1e-10,
+    "energy": 1e-12,
+    "modes": 1e-12
+  },
+  "units": "1",
+  "label_source": "closed_form_five_sine_modes",
+  "manual_scientific_acceptance": "pending"
+}

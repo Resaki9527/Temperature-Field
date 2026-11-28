@@ -7,9 +7,13 @@ requires-python = ">=3.11"
 dependencies = [
     "h5py>=3.16.0",
     "matplotlib>=3.11.2",
+    "neuraloperator>=2.0.0",
     "numpy>=2.4.6",
     "pandas>=3.1.1",
+    "pyyaml>=6.0.4",
     "scipy>=1.17.1",
+    "tensorboard>=2.21.0",
+    "torch>=2.11.0",
 ]
 
 [dependency-groups]
@@ -28,3 +32,11 @@ packages = ["src"]
 [tool.pytest.ini_options]
 testpaths = ["tests"]
 addopts = "-ra"
+
+[tool.uv.sources]
+torch = { index = "pytorch-cu128", marker = "sys_platform == 'win32' or sys_platform == 'linux'" }
+
+[[tool.uv.index]]
+name = "pytorch-cu128"
+url = "https://download.pytorch.org/whl/cu128"
+explicit = true

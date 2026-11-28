@@ -9,3 +9,11 @@
 COMSOL全局计算验证的物理时间映射、0 h初始常值外推、字段保留和构建命令见 [统一数据集构建](dataset_construction.md)。
 
 本次正式数据集的维度、字段保留与来源校验结果见 [威海数据集构建结果](../results/metrics/weihai_dataset_construction.md)。
+
+第一阶段训练样本的数学映射、顺序划分、训练节点归一化和Dataset接口见 [FNO数据加载说明](fno_data_loading.md)，实际验收及独立验证见 [数据加载报告](../results/metrics/weihai_fno_data_validation.md)。当前不训练网络，科研人工验收待完成。
+
+第二阶段官方一维FNO的完整数学说明、安装版本、源码位置和实际张量形状见 [FNO模型说明](fno_model.md)，CPU/GPU、解析频率检查和真实训练Batch兼容性见 [模型验收报告](../results/metrics/weihai_fno_model_validation.md)。没有正式训练或超参数优化。
+
+第三阶段损失公式、物理单位指标、Epoch训练/验证及Checkpoint机制见 [训练说明](fno_training.md)；仅固定小样本和1～2 Epoch的结果见 [训练流程验收报告](../results/metrics/weihai_fno_training_validation.md)。未评价测试集，未开展正式训练。
+
+第四阶段独立的无量纲一维热方程、解析标签、整轨迹划分、三通道FNO和冻结测试评价见 [解析热传导基准](heat_benchmark.md)。结果独立存于results/benchmark，不修改路面数学映射和源数据。

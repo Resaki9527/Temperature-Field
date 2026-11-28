@@ -1,0 +1,574 @@
+{
+  "created_utc": "2026-11-28T09:13:11.583720+00:00",
+  "seed": 42,
+  "versions": {
+    "python": "3.11.18",
+    "neuraloperator": "2.0.0",
+    "torch": "2.11.0+cu128",
+    "numpy": "2.4.6",
+    "cuda_build": "12.8"
+  },
+  "cuda": {
+    "available": true,
+    "name": "NVIDIA GeForce RTX 2060",
+    "status": "executed"
+  },
+  "configuration": {
+    "n_modes": [
+      32
+    ],
+    "in_channels": 8,
+    "out_channels": 1,
+    "hidden_channels": 64,
+    "n_layers": 4,
+    "residual": true,
+    "activation": "gelu",
+    "positional_embedding": null,
+    "dtype_real": "float32",
+    "dtype_spectral": "complex64",
+    "domain_padding": null,
+    "lifting_channel_ratio": 2,
+    "projection_channel_ratio": 2,
+    "use_channel_mlp": true,
+    "channel_mlp_expansion": 0.5,
+    "channel_mlp_dropout": 0.0,
+    "channel_mlp_skip": "soft-gating",
+    "fno_skip": "linear",
+    "norm": null,
+    "preactivation": false,
+    "stabilizer": null,
+    "resolution_scaling_factor": null,
+    "factorization": null,
+    "implementation": "factorized",
+    "separable": false,
+    "fno_block_precision": "full",
+    "output": "next_standardized_absolute_temperature"
+  },
+  "parameter_counts": {
+    "pytorch_numel": 330049,
+    "real_scalar_count": 608577,
+    "complex_numel": 278528
+  },
+  "stages": {
+    "lifting.fcs.0": {
+      "input": [
+        2,
+        8,
+        512
+      ],
+      "output": [
+        2,
+        128,
+        512
+      ]
+    },
+    "lifting.fcs.1": {
+      "input": [
+        2,
+        128,
+        512
+      ],
+      "output": [
+        2,
+        64,
+        512
+      ]
+    },
+    "lifting": {
+      "input": [
+        2,
+        8,
+        512
+      ],
+      "output": [
+        2,
+        64,
+        512
+      ]
+    },
+    "fno_blocks.fno_skips.0": {
+      "input": [
+        2,
+        64,
+        512
+      ],
+      "output": [
+        2,
+        64,
+        512
+      ]
+    },
+    "fno_blocks.channel_mlp_skips.0": {
+      "input": [
+        2,
+        64,
+        512
+      ],
+      "output": [
+        2,
+        64,
+        512
+      ]
+    },
+    "fno_blocks.convs.0": {
+      "input": [
+        2,
+        64,
+        512
+      ],
+      "output": [
+        2,
+        64,
+        512
+      ]
+    },
+    "fno_blocks.channel_mlp.0.fcs.0": {
+      "input": [
+        2,
+        64,
+        512
+      ],
+      "output": [
+        2,
+        32,
+        512
+      ]
+    },
+    "fno_blocks.channel_mlp.0.fcs.1": {
+      "input": [
+        2,
+        32,
+        512
+      ],
+      "output": [
+        2,
+        64,
+        512
+      ]
+    },
+    "fno_blocks.convs.1": {
+      "input": [
+        2,
+        64,
+        512
+      ],
+      "output": [
+        2,
+        64,
+        512
+      ]
+    },
+    "fno_blocks.convs.2": {
+      "input": [
+        2,
+        64,
+        512
+      ],
+      "output": [
+        2,
+        64,
+        512
+      ]
+    },
+    "fno_blocks.convs.3": {
+      "input": [
+        2,
+        64,
+        512
+      ],
+      "output": [
+        2,
+        64,
+        512
+      ]
+    },
+    "projection.fcs.0": {
+      "input": [
+        2,
+        64,
+        512
+      ],
+      "output": [
+        2,
+        128,
+        512
+      ]
+    },
+    "projection.fcs.1": {
+      "input": [
+        2,
+        128,
+        512
+      ],
+      "output": [
+        2,
+        1,
+        512
+      ]
+    },
+    "projection": {
+      "input": [
+        2,
+        64,
+        512
+      ],
+      "output": [
+        2,
+        1,
+        512
+      ]
+    },
+    "rfft_source_derived": {
+      "shape": [
+        2,
+        64,
+        257
+      ],
+      "retained_shape": [
+        2,
+        64,
+        17
+      ],
+      "note": "FFT为函数调用；维度来自已审查源码，非module hook"
+    }
+  },
+  "official_sources": {
+    "FNO": {
+      "path": "D:\\Temperature Field\\.venv\\Lib\\site-packages\\neuralop\\models\\fno.py",
+      "sha256": "32fbecfbd11ca733212c75ce8c728c1a4ba74c17eebb91d1e701b50c1788b4d8",
+      "class_start_line": 25
+    },
+    "FNOBlocks": {
+      "path": "D:\\Temperature Field\\.venv\\Lib\\site-packages\\neuralop\\layers\\fno_block.py",
+      "sha256": "d4ac2fd46f0a8c1a3ae89464cfc21c15e5f8741ea155b54b4f5b42b2c1485812",
+      "class_start_line": 18
+    },
+    "SpectralConv": {
+      "path": "D:\\Temperature Field\\.venv\\Lib\\site-packages\\neuralop\\layers\\spectral_convolution.py",
+      "sha256": "efd032b332833746f6021c3850ee1c1ad04420e95fdcbd676082b028fc9dc3b9",
+      "class_start_line": 183
+    },
+    "ChannelMLP": {
+      "path": "D:\\Temperature Field\\.venv\\Lib\\site-packages\\neuralop\\layers\\channel_mlp.py",
+      "sha256": "28ef669dadc50d388f6e07756ebfea43f476c4536318faafa5fa1e4e5eadd3b3",
+      "class_start_line": 6
+    },
+    "SoftGating": {
+      "path": "D:\\Temperature Field\\.venv\\Lib\\site-packages\\neuralop\\layers\\skip_connections.py",
+      "sha256": "2add65fadaba7413dc3b66d049eaf96336bf455b9864f60240f364128a96369c",
+      "class_start_line": 53
+    }
+  },
+  "synthetic_device_checks": {
+    "cpu_256": {
+      "input_shape": [
+        2,
+        8,
+        256
+      ],
+      "output_shape": [
+        2,
+        1,
+        256
+      ],
+      "input_dtype": "torch.float32",
+      "output_dtype": "torch.float32",
+      "output_finite": true,
+      "all_parameter_gradients_finite": true,
+      "parameter_tensor_count": 40,
+      "parameters_unchanged": true,
+      "optimizer_step_performed": false,
+      "seeded_initialization_strict_equal": true,
+      "forward_repeated_strict_equal": true
+    },
+    "cpu_512": {
+      "input_shape": [
+        2,
+        8,
+        512
+      ],
+      "output_shape": [
+        2,
+        1,
+        512
+      ],
+      "input_dtype": "torch.float32",
+      "output_dtype": "torch.float32",
+      "output_finite": true,
+      "all_parameter_gradients_finite": true,
+      "parameter_tensor_count": 40,
+      "parameters_unchanged": true,
+      "optimizer_step_performed": false,
+      "seeded_initialization_strict_equal": true,
+      "forward_repeated_strict_equal": true
+    },
+    "cpu_1024": {
+      "input_shape": [
+        2,
+        8,
+        1024
+      ],
+      "output_shape": [
+        2,
+        1,
+        1024
+      ],
+      "input_dtype": "torch.float32",
+      "output_dtype": "torch.float32",
+      "output_finite": true,
+      "all_parameter_gradients_finite": true,
+      "parameter_tensor_count": 40,
+      "parameters_unchanged": true,
+      "optimizer_step_performed": false,
+      "seeded_initialization_strict_equal": true,
+      "forward_repeated_strict_equal": true
+    },
+    "cuda_256": {
+      "input_shape": [
+        2,
+        8,
+        256
+      ],
+      "output_shape": [
+        2,
+        1,
+        256
+      ],
+      "input_dtype": "torch.float32",
+      "output_dtype": "torch.float32",
+      "output_finite": true,
+      "all_parameter_gradients_finite": true,
+      "parameter_tensor_count": 40,
+      "parameters_unchanged": true,
+      "optimizer_step_performed": false,
+      "seeded_initialization_strict_equal": true,
+      "forward_repeated_strict_equal": true
+    },
+    "cuda_512": {
+      "input_shape": [
+        2,
+        8,
+        512
+      ],
+      "output_shape": [
+        2,
+        1,
+        512
+      ],
+      "input_dtype": "torch.float32",
+      "output_dtype": "torch.float32",
+      "output_finite": true,
+      "all_parameter_gradients_finite": true,
+      "parameter_tensor_count": 40,
+      "parameters_unchanged": true,
+      "optimizer_step_performed": false,
+      "seeded_initialization_strict_equal": true,
+      "forward_repeated_strict_equal": true
+    },
+    "cuda_1024": {
+      "input_shape": [
+        2,
+        8,
+        1024
+      ],
+      "output_shape": [
+        2,
+        1,
+        1024
+      ],
+      "input_dtype": "torch.float32",
+      "output_dtype": "torch.float32",
+      "output_finite": true,
+      "all_parameter_gradients_finite": true,
+      "parameter_tensor_count": 40,
+      "parameters_unchanged": true,
+      "optimizer_step_performed": false,
+      "seeded_initialization_strict_equal": true,
+      "forward_repeated_strict_equal": true
+    }
+  },
+  "independent_numerical_checks": {
+    "residual_hand_calculation": {
+      "0.0": {
+        "strict_equal": true,
+        "maximum_absolute_error": 0.0
+      },
+      "0.25": {
+        "strict_equal": true,
+        "maximum_absolute_error": 0.0
+      },
+      "-0.5": {
+        "strict_equal": true,
+        "maximum_absolute_error": 0.0
+      }
+    },
+    "direct_prediction_strict_equal": true,
+    "spectral_analytic_cosine_max_absolute_error": {
+      "0": 0.0,
+      "5": 1.7881393432617188e-07,
+      "16": 5.960464477539063e-08,
+      "20": 3.4038770024835685e-08
+    },
+    "spectral_absolute_tolerance": 1e-06
+  },
+  "synthetic_optimizer_check": {
+    "steps": 1,
+    "changed_parameter_names": [
+      "fno.fno_blocks.convs.0.bias",
+      "fno.fno_blocks.convs.0.weight.tensor",
+      "fno.fno_blocks.convs.1.bias",
+      "fno.fno_blocks.convs.1.weight.tensor",
+      "fno.fno_blocks.convs.2.bias",
+      "fno.fno_blocks.convs.2.weight.tensor",
+      "fno.fno_blocks.convs.3.bias",
+      "fno.fno_blocks.convs.3.weight.tensor",
+      "fno.fno_blocks.fno_skips.0.conv.weight",
+      "fno.fno_blocks.fno_skips.1.conv.weight",
+      "fno.fno_blocks.fno_skips.2.conv.weight",
+      "fno.fno_blocks.fno_skips.3.conv.weight",
+      "fno.fno_blocks.channel_mlp.0.fcs.0.weight",
+      "fno.fno_blocks.channel_mlp.0.fcs.0.bias",
+      "fno.fno_blocks.channel_mlp.0.fcs.1.weight",
+      "fno.fno_blocks.channel_mlp.0.fcs.1.bias",
+      "fno.fno_blocks.channel_mlp.1.fcs.0.weight",
+      "fno.fno_blocks.channel_mlp.1.fcs.0.bias",
+      "fno.fno_blocks.channel_mlp.1.fcs.1.weight",
+      "fno.fno_blocks.channel_mlp.1.fcs.1.bias",
+      "fno.fno_blocks.channel_mlp.2.fcs.0.weight",
+      "fno.fno_blocks.channel_mlp.2.fcs.0.bias",
+      "fno.fno_blocks.channel_mlp.2.fcs.1.weight",
+      "fno.fno_blocks.channel_mlp.2.fcs.1.bias",
+      "fno.fno_blocks.channel_mlp.3.fcs.0.weight",
+      "fno.fno_blocks.channel_mlp.3.fcs.0.bias",
+      "fno.fno_blocks.channel_mlp.3.fcs.1.weight",
+      "fno.fno_blocks.channel_mlp.3.fcs.1.bias",
+      "fno.fno_blocks.channel_mlp_skips.0.weight",
+      "fno.fno_blocks.channel_mlp_skips.1.weight",
+      "fno.fno_blocks.channel_mlp_skips.2.weight",
+      "fno.fno_blocks.channel_mlp_skips.3.weight",
+      "fno.lifting.fcs.0.weight",
+      "fno.lifting.fcs.0.bias",
+      "fno.lifting.fcs.1.weight",
+      "fno.lifting.fcs.1.bias",
+      "fno.projection.fcs.0.weight",
+      "fno.projection.fcs.0.bias",
+      "fno.projection.fcs.1.weight",
+      "fno.projection.fcs.1.bias"
+    ],
+    "weights_saved": false
+  },
+  "real_training_batch": {
+    "executed": true,
+    "split": "train",
+    "target_indices": [
+      341,
+      654,
+      3059,
+      2706,
+      1745,
+      908,
+      2447,
+      2871,
+      1291,
+      1403,
+      1843,
+      3442,
+      3244,
+      1978,
+      3920,
+      5924
+    ],
+    "dataset_sha256_before": "089934fb1ea42e4e48281fcf0c8ba0961ecd1aa2bab402963041808265867c9c",
+    "normalization_sha256_before": "104d91f72b8add9a83f32627a73fb7e717f7ca46bb8644a1aa30b65a7dbcbffe",
+    "probes": {
+      "cpu": {
+        "input_shape": [
+          16,
+          8,
+          512
+        ],
+        "output_shape": [
+          16,
+          1,
+          512
+        ],
+        "input_dtype": "torch.float32",
+        "output_dtype": "torch.float32",
+        "output_finite": true,
+        "all_parameter_gradients_finite": true,
+        "parameter_tensor_count": 40,
+        "parameters_unchanged": true,
+        "optimizer_step_performed": false
+      },
+      "cuda": {
+        "input_shape": [
+          16,
+          8,
+          512
+        ],
+        "output_shape": [
+          16,
+          1,
+          512
+        ],
+        "input_dtype": "torch.float32",
+        "output_dtype": "torch.float32",
+        "output_finite": true,
+        "all_parameter_gradients_finite": true,
+        "parameter_tensor_count": 40,
+        "parameters_unchanged": true,
+        "optimizer_step_performed": false
+      }
+    },
+    "source_hashes": {
+      "temperature_npz": {
+        "path": "D:\\Temperature Field\\data\\processed\\weihai_temperature\\uniform_512.npz",
+        "sha256": "62e937a4e54351ca592beb4056e51fab7a930f72b5be9b75d9c880768055b2d5"
+      },
+      "weather_csv": {
+        "path": "D:\\Temperature Field\\data\\processed\\weihai\\weather.csv",
+        "sha256": "4124f87bba63d49a1cbbf4b6853fe8169d6676e126cd0932d6801c6fdf23585c"
+      },
+      "raw_temperature_file": {
+        "path": "D:\\Temperature Field\\data\\raw\\weihai\\Temperature_Field-Export.txt",
+        "sha256": "2c21c8a1d4c02047397bb87180cc2a2c48012d3aa7b0e644c6377abddbf5d786"
+      },
+      "raw_air_temperature": {
+        "path": "D:\\Temperature Field\\data\\raw\\weihai\\Air-Temperature.txt",
+        "sha256": "28c65e0d53dd391a7249c8f42f9c62a8a00dc6e84806cef0cf81887b3b472491"
+      },
+      "raw_wind_speed": {
+        "path": "D:\\Temperature Field\\data\\raw\\weihai\\Wind-Speed.txt",
+        "sha256": "d66be50195d2929cd9f880d3bfd47e157392e88c6da89a75f28591b88940b2c5"
+      },
+      "raw_solar_radiation": {
+        "path": "D:\\Temperature Field\\data\\raw\\weihai\\Solar-Radiation.txt",
+        "sha256": "7909affb46d0ea225e69b8af7d86fd387f1c02f4c835c8ae0a9724acc1378881"
+      }
+    },
+    "dataset_sha256_after": "089934fb1ea42e4e48281fcf0c8ba0961ecd1aa2bab402963041808265867c9c",
+    "normalization_sha256_after": "104d91f72b8add9a83f32627a73fb7e717f7ca46bb8644a1aa30b65a7dbcbffe",
+    "all_source_hashes_unchanged": true
+  },
+  "formal_training_performed": false,
+  "hyperparameter_search_performed": false,
+  "test_set_used_for_model_selection": false,
+  "manual_scientific_acceptance": "pending",
+  "determinism": {
+    "algorithms": true,
+    "cudnn_benchmark": false,
+    "cudnn_deterministic": true,
+    "tf32": false,
+    "cublas_workspace_config": ":4096:8",
+    "claim_scope": "same device/software/config; no cross-device bitwise equality claim"
+  },
+  "code_version": {
+    "git_commit": "d5bf60233d04941edff848307e2a683db972ddc6",
+    "working_tree_dirty": true,
+    "sha256": {
+      "src/fno_official.py": "6cab0ede219ce44b40189102d87cb4174f2cb170ca9d7337c5e6dfa717ed319c",
+      "experiments/verify_fno_official.py": "81323a9b8c0f1c7895594144702e0343a822e215b5f123e0f578ec9cf8e973c4",
+      "tests/test_fno_official.py": "d61678ea0038526ed66182d235020e0092ce451935d86c1040195b1b970be91e"
+    }
+  }
+}

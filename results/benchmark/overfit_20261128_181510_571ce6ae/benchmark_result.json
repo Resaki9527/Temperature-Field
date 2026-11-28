@@ -1,0 +1,22 @@
+{
+  "passed": true,
+  "summary": {
+    "status": "completed",
+    "completed_epochs": 200,
+    "best_epoch": 200,
+    "best_validation_loss": 5.766913002163838e-06,
+    "checkpoint_training_seconds": 50.41283239983022,
+    "session_wall_seconds": 51.49815969984047,
+    "interrupted": false,
+    "gpu_peak_allocated_bytes": 116455936,
+    "gpu_peak_reserved_bytes": 132120576,
+    "device": "cuda",
+    "metric_unit": "1",
+    "gpu_name": "NVIDIA GeForce RTX 2060",
+    "test_set_evaluated": false,
+    "manual_scientific_acceptance": "pending",
+    "resume_from": null
+  },
+  "test_set_evaluated": false,
+  "protected_weihai_files_unchanged": true
+}

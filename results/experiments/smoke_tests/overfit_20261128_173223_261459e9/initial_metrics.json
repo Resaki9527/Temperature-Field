@@ -1,0 +1,17 @@
+{
+  "loss_total": 0.05500460487801931,
+  "loss_global": 0.008324157767787683,
+  "loss_asphalt": 0.04668044711023163,
+  "global_rmse_k": 0.7254185339512484,
+  "global_mae_k": 0.6689511837966298,
+  "asphalt_rmse_k": 1.7178530071306233,
+  "asphalt_mae_k": 1.4387998019888493,
+  "surface_rmse_k": 2.58021874066217,
+  "surface_mae_k": 1.9833205169793278,
+  "bottom_mae_k": 0.6177702667775483,
+  "max_absolute_error_k": 4.2772662573166285,
+  "samples": 8,
+  "elements": 4096,
+  "asphalt_elements": 200,
+  "max_gradient_norm_before_clip": 0.0
+}

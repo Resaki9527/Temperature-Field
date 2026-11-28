@@ -1,0 +1,17 @@
+{
+  "status": "completed",
+  "completed_epochs": 2,
+  "best_epoch": 1,
+  "best_validation_loss": 0.00030254914353890124,
+  "checkpoint_training_seconds": 56.040989900007844,
+  "session_wall_seconds": 29.07218449981883,
+  "interrupted": false,
+  "gpu_peak_allocated_bytes": 146504192,
+  "gpu_peak_reserved_bytes": 182452224,
+  "device": "cuda",
+  "gpu_name": "NVIDIA GeForce RTX 2060",
+  "test_set_evaluated": false,
+  "manual_scientific_acceptance": "pending",
+  "resume_from": "D:\\Temperature Field\\results\\experiments\\smoke_tests\\smoke_20261128_173418_b8aeb8e8\\last.pt",
+  "input_hashes_unchanged": true
+}

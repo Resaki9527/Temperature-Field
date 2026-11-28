@@ -1,0 +1,77 @@
+{
+  "config": {
+    "grid_size": 512,
+    "trajectories": 100,
+    "modes": 5,
+    "time_end": 1.0,
+    "time_step": 0.01,
+    "coefficient_range": [
+      -1.0,
+      1.0
+    ],
+    "alpha_range": [
+      0.01,
+      0.1
+    ],
+    "split_counts": [
+      70,
+      15,
+      15
+    ],
+    "n_modes": [
+      32
+    ],
+    "hidden_channels": 64,
+    "n_layers": 4,
+    "batch_size": 16,
+    "epochs": 100,
+    "optimizer": "AdamW",
+    "learning_rate": 0.001,
+    "weight_decay": 0.0001,
+    "scheduler_factor": 0.5,
+    "scheduler_patience": 5,
+    "min_learning_rate": 1e-06,
+    "early_stopping_patience": 20,
+    "gradient_clip_norm": 1.0,
+    "seed": 42,
+    "dtype": "float32",
+    "device": "cuda"
+  },
+  "data_sha256": "86173830b05e7a7c882517586603cb3979e8f996ee51f26b7fc90e1f5405d4d0",
+  "shape": [
+    100,
+    101,
+    512
+  ],
+  "units": "1",
+  "protected_weihai_hashes": {
+    "data\\processed\\.gitkeep": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "data\\processed\\weihai\\dataset_1024.npz": "c089b96c0e903cb19f6471c270bf81b17e3a581d23e1662fb62e57e55397460c",
+    "data\\processed\\weihai\\dataset_256.npz": "bb0314798a9b69c8461a5bf0cff8fd6676611c838d9cb14dc08b2d9643706d2c",
+    "data\\processed\\weihai\\dataset_512.npz": "089934fb1ea42e4e48281fcf0c8ba0961ecd1aa2bab402963041808265867c9c",
+    "data\\processed\\weihai\\weather.csv": "4124f87bba63d49a1cbbf4b6853fe8169d6676e126cd0932d6801c6fdf23585c",
+    "data\\processed\\weihai_temperature\\interpolation_comparison.png": "990d91d41644e1c1cc482906c1378cbcf5bbfc9361ba12245c2fdd9dde7d5731",
+    "data\\processed\\weihai_temperature\\lateral_diagnostics.npz": "24f714aec61e27cc9108172b6c166f36564ff47c0a34f09d2a300927f2c86327",
+    "data\\processed\\weihai_temperature\\lateral_report_before_reduction.json": "be9254f1b508434afce7fcba76de972f7eac4bda5cfef760705e349a9fa8b4e9",
+    "data\\processed\\weihai_temperature\\lateral_spread.png": "29d6d149333921e34cbea207685c6eb66ccbee34e89f3cd19b6617d0cdaddd96",
+    "data\\processed\\weihai_temperature\\nodes.png": "a0dd289232f2d7c115ce92c6bfa39e833c4b27148fd80a3f5787714f2fd45198",
+    "data\\processed\\weihai_temperature\\original_depth_mean.npz": "dedd47088af2b48759235089cbf960fecb93f65e271dbe24c4ba39d100e5b6d6",
+    "data\\processed\\weihai_temperature\\quality_report.json": "d5ce5f1115b47a044cba714c81fd37b7ec57f5ff8f14bcaf224c55ea1f2bcae9",
+    "data\\processed\\weihai_temperature\\report.json": "314bd67080754f5dcf496025ec635bc4a41f58881fa8069b5f7443cb7e780ed3",
+    "data\\processed\\weihai_temperature\\temperature_series.png": "5dd84aa3607c04624044d3acb548d8c3d98d485db67dfd81aedb2a79f376f4b9",
+    "data\\processed\\weihai_temperature\\uniform_1024.npz": "a606a5c76cb91e366b570e4f379dbcc60157011aba9664cae791a94dae7574a7",
+    "data\\processed\\weihai_temperature\\uniform_256.npz": "970568eb84b4424eac8e332ddbcfb0d491a62524d912b81e55d5d3681a7e3f8b",
+    "data\\processed\\weihai_temperature\\uniform_512.npz": "62e937a4e54351ca592beb4056e51fab7a930f72b5be9b75d9c880768055b2d5",
+    "data\\raw\\weihai\\Air-Temperature.txt": "28c65e0d53dd391a7249c8f42f9c62a8a00dc6e84806cef0cf81887b3b472491",
+    "data\\raw\\weihai\\Solar-Radiation.txt": "7909affb46d0ea225e69b8af7d86fd387f1c02f4c835c8ae0a9724acc1378881",
+    "data\\raw\\weihai\\Temperature_Field-Export.txt": "2c21c8a1d4c02047397bb87180cc2a2c48012d3aa7b0e644c6377abddbf5d786",
+    "data\\raw\\weihai\\Wind-Speed.txt": "d66be50195d2929cd9f880d3bfd47e157392e88c6da89a75f28591b88940b2c5",
+    "data\\README.md": "04825f737f262e4d0e00f3879395a08cd0dd56ce8178fa2029ada6dc34e395c9",
+    "results\\metrics\\weihai_dataset_construction.json": "74946a890cff26b2fd5307161c9103cb818ee72ce7295c66b059915a9f20634a",
+    "results\\metrics\\weihai_fno_data_validation.json": "e4c4e1e7683e87abe8924af20cd2de4a0d382f405e74482def4c6d50b4bf49f2",
+    "results\\metrics\\weihai_fno_model_validation.json": "31bc6301ef9b0559f6053e8a986f6f64dd05dfcfc1a2edb0ac14fcda05cc984e",
+    "results\\metrics\\weihai_fno_normalization.json": "104d91f72b8add9a83f32627a73fb7e717f7ca46bb8644a1aa30b65a7dbcbffe",
+    "results\\metrics\\weihai_fno_training_validation.json": "8a9dc9d817cff2a1ba4a0868b86aba25e8d3f37d1f534c30de3a81a6c5fffcc8",
+    "results\\metrics\\weihai_weather_preprocessing.json": "4e29eaaf00bd86d68b9c9618e77e374b82469445ed128bc0dbab1f06ae21ec1c"
+  }
+}
