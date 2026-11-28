@@ -6,4 +6,4 @@
 
 输出需关联实验记录或数据来源；避免静默覆盖已有结果。当前已有温度场和气象数据预处理报告，尚无训练实验结果。
 
-`metrics/weihai_dataset_construction.md` 及同名JSON记录已确认逐行配对的正式数据集构建结果；数值数据集本身位于 `data/processed/weihai/`。
+`metrics/weihai_dataset_construction.md` 及同名JSON记录按COMSOL全局计算修正后的物理时间映射和正式数据集检查结果；数值数据集本身位于 `data/processed/weihai/`。

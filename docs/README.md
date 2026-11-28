@@ -6,6 +6,6 @@
 
 气象文件的格式、编码、单位待确认项、独立预处理命令及威海运行结果见 [气象条件预处理](weather_preprocessing.md)。
 
-经用户确认后的一一配对规则、字段保留和正式数据集构建命令见 [统一数据集构建](dataset_construction.md)。
+COMSOL全局计算验证的物理时间映射、0 h初始常值外推、字段保留和构建命令见 [统一数据集构建](dataset_construction.md)。
 
 本次正式数据集的维度、字段保留与来源校验结果见 [威海数据集构建结果](../results/metrics/weihai_dataset_construction.md)。

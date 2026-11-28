@@ -1,13 +1,6 @@
 {
-  "mapping": "user_confirmed_ordered_one_to_one",
-  "weather_index_range": [
-    1,
-    8762
-  ],
-  "temperature_time_range_h": [
-    0.0,
-    8761.0
-  ],
+  "mapping": "comsol_hour_index_with_initial_constant_extrapolation",
+  "confirmed": true,
   "datasets": [
     {
       "path": "data\\processed\\weihai\\dataset_256.npz",
@@ -18,12 +11,70 @@
       "weather_shape_per_variable": [
         8762
       ],
-      "original_fields_preserved": 16,
-      "new_fields": 9,
-      "bytes": 16448116,
-      "missing_count": 0,
-      "nan_count": 0,
-      "inf_count": 0
+      "fields": 25,
+      "original_temperature_fields_preserved": 16,
+      "temperature_identical_to_previous_dataset": true,
+      "non_alignment_fields_and_dtypes_preserved": true,
+      "bytes": 16449098,
+      "quality": {
+        "temperature_shape": [
+          8762,
+          256
+        ],
+        "weather_shape_per_variable": [
+          8762
+        ],
+        "missing_count": 0,
+        "nan_count": 0,
+        "inf_count": 0,
+        "source_weather_duplicate_time_count": 0,
+        "aligned_weather_duplicate_index_count": 1,
+        "initial_duplicate_index_expected": true,
+        "temperature_duplicate_time_count": 0,
+        "aligned_weather_ranges": {
+          "air_temperature": {
+            "min": -13.66,
+            "max": 34.53
+          },
+          "wind_speed": {
+            "min": 0.031622777,
+            "max": 11.1397307
+          },
+          "solar_radiation": {
+            "min": 0.0,
+            "max": 976.2311111
+          }
+        },
+        "temperature_time_consistent_across_grids": true
+      },
+      "sources": {
+        "temperature_npz": {
+          "path": "D:\\Temperature Field\\data\\processed\\weihai_temperature\\uniform_256.npz",
+          "sha256": "970568eb84b4424eac8e332ddbcfb0d491a62524d912b81e55d5d3681a7e3f8b"
+        },
+        "weather_csv": {
+          "path": "D:\\Temperature Field\\data\\processed\\weihai\\weather.csv",
+          "sha256": "4124f87bba63d49a1cbbf4b6853fe8169d6676e126cd0932d6801c6fdf23585c"
+        },
+        "raw_weather_files": {
+          "air_temperature": {
+            "path": "D:\\Temperature Field\\data\\raw\\weihai\\Air-Temperature.txt",
+            "sha256": "28c65e0d53dd391a7249c8f42f9c62a8a00dc6e84806cef0cf81887b3b472491"
+          },
+          "wind_speed": {
+            "path": "D:\\Temperature Field\\data\\raw\\weihai\\Wind-Speed.txt",
+            "sha256": "d66be50195d2929cd9f880d3bfd47e157392e88c6da89a75f28591b88940b2c5"
+          },
+          "solar_radiation": {
+            "path": "D:\\Temperature Field\\data\\raw\\weihai\\Solar-Radiation.txt",
+            "sha256": "7909affb46d0ea225e69b8af7d86fd387f1c02f4c835c8ae0a9724acc1378881"
+          }
+        },
+        "raw_temperature_file": {
+          "path": "D:\\Temperature Field\\data\\raw\\weihai\\Temperature_Field-Export.txt",
+          "sha256": "2c21c8a1d4c02047397bb87180cc2a2c48012d3aa7b0e644c6377abddbf5d786"
+        }
+      }
     },
     {
       "path": "data\\processed\\weihai\\dataset_512.npz",
@@ -34,12 +85,70 @@
       "weather_shape_per_variable": [
         8762
       ],
-      "original_fields_preserved": 16,
-      "new_fields": 9,
-      "bytes": 32827983,
-      "missing_count": 0,
-      "nan_count": 0,
-      "inf_count": 0
+      "fields": 25,
+      "original_temperature_fields_preserved": 16,
+      "temperature_identical_to_previous_dataset": true,
+      "non_alignment_fields_and_dtypes_preserved": true,
+      "bytes": 32828966,
+      "quality": {
+        "temperature_shape": [
+          8762,
+          512
+        ],
+        "weather_shape_per_variable": [
+          8762
+        ],
+        "missing_count": 0,
+        "nan_count": 0,
+        "inf_count": 0,
+        "source_weather_duplicate_time_count": 0,
+        "aligned_weather_duplicate_index_count": 1,
+        "initial_duplicate_index_expected": true,
+        "temperature_duplicate_time_count": 0,
+        "aligned_weather_ranges": {
+          "air_temperature": {
+            "min": -13.66,
+            "max": 34.53
+          },
+          "wind_speed": {
+            "min": 0.031622777,
+            "max": 11.1397307
+          },
+          "solar_radiation": {
+            "min": 0.0,
+            "max": 976.2311111
+          }
+        },
+        "temperature_time_consistent_across_grids": true
+      },
+      "sources": {
+        "temperature_npz": {
+          "path": "D:\\Temperature Field\\data\\processed\\weihai_temperature\\uniform_512.npz",
+          "sha256": "62e937a4e54351ca592beb4056e51fab7a930f72b5be9b75d9c880768055b2d5"
+        },
+        "weather_csv": {
+          "path": "D:\\Temperature Field\\data\\processed\\weihai\\weather.csv",
+          "sha256": "4124f87bba63d49a1cbbf4b6853fe8169d6676e126cd0932d6801c6fdf23585c"
+        },
+        "raw_weather_files": {
+          "air_temperature": {
+            "path": "D:\\Temperature Field\\data\\raw\\weihai\\Air-Temperature.txt",
+            "sha256": "28c65e0d53dd391a7249c8f42f9c62a8a00dc6e84806cef0cf81887b3b472491"
+          },
+          "wind_speed": {
+            "path": "D:\\Temperature Field\\data\\raw\\weihai\\Wind-Speed.txt",
+            "sha256": "d66be50195d2929cd9f880d3bfd47e157392e88c6da89a75f28591b88940b2c5"
+          },
+          "solar_radiation": {
+            "path": "D:\\Temperature Field\\data\\raw\\weihai\\Solar-Radiation.txt",
+            "sha256": "7909affb46d0ea225e69b8af7d86fd387f1c02f4c835c8ae0a9724acc1378881"
+          }
+        },
+        "raw_temperature_file": {
+          "path": "D:\\Temperature Field\\data\\raw\\weihai\\Temperature_Field-Export.txt",
+          "sha256": "2c21c8a1d4c02047397bb87180cc2a2c48012d3aa7b0e644c6377abddbf5d786"
+        }
+      }
     },
     {
       "path": "data\\processed\\weihai\\dataset_1024.npz",
@@ -50,18 +159,183 @@
       "weather_shape_per_variable": [
         8762
       ],
-      "original_fields_preserved": 16,
-      "new_fields": 9,
-      "bytes": 66134246,
-      "missing_count": 0,
-      "nan_count": 0,
-      "inf_count": 0
+      "fields": 25,
+      "original_temperature_fields_preserved": 16,
+      "temperature_identical_to_previous_dataset": true,
+      "non_alignment_fields_and_dtypes_preserved": true,
+      "bytes": 66135225,
+      "quality": {
+        "temperature_shape": [
+          8762,
+          1024
+        ],
+        "weather_shape_per_variable": [
+          8762
+        ],
+        "missing_count": 0,
+        "nan_count": 0,
+        "inf_count": 0,
+        "source_weather_duplicate_time_count": 0,
+        "aligned_weather_duplicate_index_count": 1,
+        "initial_duplicate_index_expected": true,
+        "temperature_duplicate_time_count": 0,
+        "aligned_weather_ranges": {
+          "air_temperature": {
+            "min": -13.66,
+            "max": 34.53
+          },
+          "wind_speed": {
+            "min": 0.031622777,
+            "max": 11.1397307
+          },
+          "solar_radiation": {
+            "min": 0.0,
+            "max": 976.2311111
+          }
+        },
+        "temperature_time_consistent_across_grids": true
+      },
+      "sources": {
+        "temperature_npz": {
+          "path": "D:\\Temperature Field\\data\\processed\\weihai_temperature\\uniform_1024.npz",
+          "sha256": "a606a5c76cb91e366b570e4f379dbcc60157011aba9664cae791a94dae7574a7"
+        },
+        "weather_csv": {
+          "path": "D:\\Temperature Field\\data\\processed\\weihai\\weather.csv",
+          "sha256": "4124f87bba63d49a1cbbf4b6853fe8169d6676e126cd0932d6801c6fdf23585c"
+        },
+        "raw_weather_files": {
+          "air_temperature": {
+            "path": "D:\\Temperature Field\\data\\raw\\weihai\\Air-Temperature.txt",
+            "sha256": "28c65e0d53dd391a7249c8f42f9c62a8a00dc6e84806cef0cf81887b3b472491"
+          },
+          "wind_speed": {
+            "path": "D:\\Temperature Field\\data\\raw\\weihai\\Wind-Speed.txt",
+            "sha256": "d66be50195d2929cd9f880d3bfd47e157392e88c6da89a75f28591b88940b2c5"
+          },
+          "solar_radiation": {
+            "path": "D:\\Temperature Field\\data\\raw\\weihai\\Solar-Radiation.txt",
+            "sha256": "7909affb46d0ea225e69b8af7d86fd387f1c02f4c835c8ae0a9724acc1378881"
+          }
+        },
+        "raw_temperature_file": {
+          "path": "D:\\Temperature Field\\data\\raw\\weihai\\Temperature_Field-Export.txt",
+          "sha256": "2c21c8a1d4c02047397bb87180cc2a2c48012d3aa7b0e644c6377abddbf5d786"
+        }
+      }
     }
   ],
-  "original_fields_and_metadata_exactly_preserved": true,
-  "protected_source_files_unchanged": 19,
-  "tests_passed": 74,
-  "interpolation_applied": false,
-  "extrapolation_applied": false,
-  "weather_units_confirmed": false
+  "mapping_rule": "0 h -> index 1; 1..8761 h -> same original index",
+  "weather_record_8762_used": false,
+  "aligned_weather_index_range": [
+    1,
+    8761
+  ],
+  "temperature_time_range_h": [
+    0,
+    8761
+  ],
+  "comsol_global_evaluation": {
+    "time_h": [
+      0,
+      1,
+      2,
+      3,
+      4
+    ],
+    "air_temperature_K": [
+      278.19,
+      278.19,
+      279.44,
+      283.91,
+      284.0
+    ],
+    "wind_speed_m_s": [
+      0.8,
+      0.8,
+      0.80957,
+      1.5772,
+      2.3742
+    ],
+    "solar_radiation_W_m2": [
+      78.098,
+      78.098,
+      225.94,
+      346.51,
+      450.7
+    ],
+    "note": "原始COMSOL表格为显示舍入值；数据集继续保存CSV中的degC气温和原数值精度"
+  },
+  "matches_comsol_display_rounding": true,
+  "interior_interpolation_confirmed": false,
+  "initial_0h_extrapolation_confirmed": true,
+  "weather_units_confirmed": true,
+  "storage_units": {
+    "air_temperature": "degC",
+    "wind_speed": "m/s",
+    "solar_radiation": "W/m^2"
+  },
+  "protected_input_files_unchanged": 21,
+  "all_existing_temperature_fields_unchanged": true,
+  "cross_resolution_time_and_weather_identical": true,
+  "tests_passed": 82,
+  "comparison_first5_last3": [
+    {
+      "time_h": 0,
+      "weather_time_index": 1,
+      "air_temperature": 5.04,
+      "wind_speed": 0.8,
+      "solar_radiation": 78.09777778
+    },
+    {
+      "time_h": 1,
+      "weather_time_index": 1,
+      "air_temperature": 5.04,
+      "wind_speed": 0.8,
+      "solar_radiation": 78.09777778
+    },
+    {
+      "time_h": 2,
+      "weather_time_index": 2,
+      "air_temperature": 6.29,
+      "wind_speed": 0.809567786,
+      "solar_radiation": 225.9377778
+    },
+    {
+      "time_h": 3,
+      "weather_time_index": 3,
+      "air_temperature": 10.76,
+      "wind_speed": 1.577244433,
+      "solar_radiation": 346.5066667
+    },
+    {
+      "time_h": 4,
+      "weather_time_index": 4,
+      "air_temperature": 10.85,
+      "wind_speed": 2.37421566,
+      "solar_radiation": 450.7022222
+    },
+    {
+      "time_h": 8759,
+      "weather_time_index": 8759,
+      "air_temperature": 0.21,
+      "wind_speed": 2.068284313,
+      "solar_radiation": 0.0
+    },
+    {
+      "time_h": 8760,
+      "weather_time_index": 8760,
+      "air_temperature": 0.24,
+      "wind_speed": 1.902866259,
+      "solar_radiation": 2.435555556
+    },
+    {
+      "time_h": 8761,
+      "weather_time_index": 8761,
+      "air_temperature": 1.15,
+      "wind_speed": 1.652180378,
+      "solar_radiation": 86.80888889
+    }
+  ],
+  "metadata_note": "alignment_metadata_json remains a Unicode scalar; its string width changes with updated content"
 }

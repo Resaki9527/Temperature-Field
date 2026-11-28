@@ -4,7 +4,7 @@
 
 当前已实现 COMSOL 温度 TXT 读取、质量检查、横向统计、候选一维降维和均匀深度网格插值，尚未实现神经网络。真实文件验证及数据格式见 [温度预处理说明](docs/temperature_preprocessing.md)。
 
-气象条件已独立预处理，支持UTF-8/GBK、忽略附加文字列并保留原始数值精度，详见 [气象预处理说明](docs/weather_preprocessing.md)。用户确认威海数据按原顺序一一对应后，使用独立构建模块生成统一数据集，详见 [统一数据集说明](docs/dataset_construction.md)。当前不进行模型训练。
+气象条件已独立预处理，支持UTF-8/GBK、忽略附加文字列并保留原始数值精度，详见 [气象预处理说明](docs/weather_preprocessing.md)。统一数据集按COMSOL全局计算验证的物理时间映射构建：0 h使用气象编号1，1～8761 h使用同号记录，编号8762不使用，详见 [统一数据集说明](docs/dataset_construction.md)。当前不进行模型训练。
 
 ## 项目结构
 
@@ -72,17 +72,17 @@ uv run --locked python -m src.process data/raw/weihai/Temperature_Field-Export.t
 uv run --locked python -m src.process_weather --input-dir data/raw/weihai --output data/processed/weihai/weather.csv --count 8762
 ```
 
-CSV保存为 `data/processed/weihai/weather.csv`（8762行、4列，不含表头行）。报告默认写入 `results/metrics/weihai_weather_preprocessing.md`（与温度场相同风格的中文摘要）及同名JSON（完整精度统计和来源元数据），可用 `--report-dir` 指定其他报告目录。列顺序固定为 `time_index,air_temperature,wind_speed,solar_radiation`。时间编号保持1～8762，不减1、不赋予新的时间单位；保留数值文本，不插值、归一化或转换单位。气温℃、风速m/s、太阳辐射W/m²仅为暂定理解，须经原始来源及COMSOL设置确认。
+CSV保存为 `data/processed/weihai/weather.csv`（8762行、4列，不含表头行）。报告默认写入 `results/metrics/weihai_weather_preprocessing.md`（与温度场相同风格的中文摘要）及同名JSON（完整精度统计和来源元数据），可用 `--report-dir` 指定其他报告目录。列顺序固定为 `time_index,air_temperature,wind_speed,solar_radiation`。时间编号保持1～8762，不减1；保留数值文本，不插值、归一化或转换单位。已有气象预处理报告保留生成时的“单位待确认”状态，不改写历史报告；本次COMSOL全局计算已确认气温degC、风速m/s、太阳辐射W/m²，统一数据集的对齐元数据标记为已确认。
 
 数据及报告目录允许已有其他文件；默认拒绝覆盖CSV、JSON或Markdown，显式添加 `--overwrite` 才可覆盖本次三个目标。替换 `--input-dir` 与 `--output` 可处理其他城市相同格式的数据，无需新增依赖。两项预处理分别保留原时间轴，配对由align_data独立完成。
 
-温度结果现存于 `data/processed/weihai_temperature/`。统一数据集构建命令（必须已确认原顺序一一对应）：
+温度结果现存于 `data/processed/weihai_temperature/`。按已确认的COMSOL时间映射覆盖更新旧数据集：
 
 ```powershell
-uv run --locked python -m src.align_data --weather-csv data/processed/weihai/weather.csv --temperature-dir data/processed/weihai_temperature --output-dir data/processed/weihai --confirm-one-to-one
+uv run --locked python -m src.align_data --weather-csv data/processed/weihai/weather.csv --temperature-dir data/processed/weihai_temperature --output-dir data/processed/weihai --raw-weather-dir data/raw/weihai --confirm-comsol-mapping --overwrite
 ```
 
-生成 `dataset_256.npz`、`dataset_512.npz`、`dataset_1024.npz`。默认拒绝覆盖，重跑需显式添加 `--overwrite`。源温度NPZ全部字段和原metadata_json不变；新增气象数组形状为(time,)，原气象编号另存weather_time_index，对齐来源和规则另存alignment_metadata_json。此次依据用户明确确认逐行配对，不推断COMSOL在非采样时刻的插值或外推行为，不归一化、不划分训练集。
+生成 `dataset_256.npz`、`dataset_512.npz`、`dataset_1024.npz`。默认拒绝覆盖，重跑需显式添加 `--overwrite`。源温度NPZ全部字段和原metadata_json不变，气象数组形状为(time,)，weather_time_index为 `[1,1,2,…,8761]`。0 h复现已验证的初始常值外推；区间内部插值未确认，拒绝非整数时刻，不推断其他区间外行为。对齐元数据记录COMSOL验证表格、原始TXT及温度NPZ哈希。温度仍为degC，不归一化、不划分训练集。
 
 环境测试仅使用无量纲合成数据，验证基础库、数值计算、内存 HDF5 读写和无界面绘图，不验证 COMSOL 模型或科研预测精度。
 
