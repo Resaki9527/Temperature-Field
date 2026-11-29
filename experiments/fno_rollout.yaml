@@ -1,0 +1,13 @@
+# 第六阶段：已有冻结模型的自主递推，不训练。完整运行由用户独立启动。
+trained_run: results/experiments/formal/train_20261129_142000_d8241922
+single_step_evaluation: results/experiments/formal/train_20261129_142000_d8241922/evaluation/single_step_20261129_150600_5dd27475
+output_root: results/experiments/rollout
+test_start_h: 7446
+test_end_h: 8761
+test_horizons_h: [24, 72, 168, 720, 1315]
+starts_per_horizon: 5
+year_start_h: 0
+year_end_h: 8761
+bottom_boundary_deg_c: 13.0
+warmup_steps: 10
+smoke_steps: 4

@@ -1,0 +1,9 @@
+{
+  "status": "completed_with_nonfinite_cases",
+  "protected_files_unchanged": true,
+  "shared_input_load_and_verification_seconds": 7.12380150007084,
+  "prediction_session_seconds": 253.31794350012206,
+  "records": 44,
+  "model_state_unchanged": true,
+  "manual_scientific_acceptance": "pending"
+}

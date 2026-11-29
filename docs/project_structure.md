@@ -9,6 +9,7 @@
 | `src/` | 可复用科研实现及其命令行接口 | process、align_data、dataset、normalization、fno_official、losses、train |
 | `src/preflight.py` | 真实输入数据的只读训练前验收、来源及审核统计量校验 | 不训练，不重新拟合统计量 |
 | `src/evaluate.py` | 正式训练结束后，冻结最佳模型的独立测试集评价、图表及推理计时 | 不训练、不调参，不等同于pytest |
+| `src/rollout.py`及rollout_metrics/rollout_plots | 自主状态反馈、防真值泄露、事后指标与图表 | 复用已有冻结模型，不改训练代码 |
 | `experiments/` | 配置、特定研究算例与实验级验证入口 | fno_baseline.yaml、heat_equation.py、verify_fno_official.py |
 | `experiments/archive/` | 带固定日期/路径的一次性历史汇总脚本 | 原始代码留档，不作日常入口 |
 | `tests/` | 合成数据、数学手算及接口回归的自动化测试 | 临时目录输出，不依赖真实数据 |
@@ -25,6 +26,7 @@ results/
   experiments/
     formal/              正式路面训练；每次新建train_时间_后缀
     smoke_tests/         固定子集、短程流程及恢复验证，保留证据和Checkpoint
+    rollout/             冻结模型自主递推；每次独立目录，smoke与正式范围由配置明确记录
     preflight/           今后新生成的只读前置检查（运行时按需创建）
   benchmark/             解析热传导基准，数据/单位/归一化与路面分开
   metrics/               城市实例的预处理、验收及评价报告

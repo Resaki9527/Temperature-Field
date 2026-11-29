@@ -1,0 +1,4545 @@
+{
+  "stage": 6,
+  "source_run": "results\\experiments\\rollout\\rollout_20261129_162841_e8a08df2",
+  "status": "analyzed; annual rollout failed; manual scientific acceptance pending",
+  "formal_model_or_data_modified": false,
+  "training_or_prediction_repeated": false,
+  "independent_review": "results\\experiments\\rollout\\rollout_20261129_162841_e8a08df2\\review_20261129\\independent_review.json",
+  "independent_review_script": "results\\experiments\\rollout\\rollout_20261129_162841_e8a08df2\\review_20261129\\independent_review.py",
+  "verification": {
+    "protected_sources_current_hashes_match": true,
+    "protected_source_file_count": 53,
+    "original_run_files_unchanged_during_review": true,
+    "rollout_code_matches_run_snapshot": true,
+    "numeric_npz_arrays_finite": 421,
+    "independent_scalar_metric_checks": 4263
+  },
+  "execution_status": "completed_with_nonfinite_cases",
+  "completed_finite_test_trajectories": 42,
+  "attempted_model_trajectories": 44,
+  "horizon_results": [
+    {
+      "experiment": "E6-1",
+      "horizon_h": 24,
+      "method": "persistence",
+      "region": "global",
+      "trajectories_with_finite_steps": 5,
+      "whole_rmse_mean_k": 1.2463931415346476,
+      "whole_rmse_std_k": 0.13032430301464434,
+      "whole_rmse_worst_k": 1.4133249211021417,
+      "worst_case": "E6_1_s8737",
+      "pooled_rmse_k": 1.2531880494246905,
+      "completed_requested_horizons": 5,
+      "terminal_rmse_mean_k": 0.40551914960177643,
+      "terminal_rmse_std_k": 0.33297313308763876,
+      "terminal_rmse_worst_k": 1.0310502862063444,
+      "overlapping_windows": "not independent samples"
+    },
+    {
+      "experiment": "E6-1",
+      "horizon_h": 24,
+      "method": "persistence",
+      "region": "asphalt",
+      "trajectories_with_finite_steps": 5,
+      "whole_rmse_mean_k": 5.157440031720894,
+      "whole_rmse_std_k": 0.7047358666963609,
+      "whole_rmse_worst_k": 6.018008968939307,
+      "worst_case": "E6_1_s8737",
+      "pooled_rmse_k": 5.205366492630993,
+      "completed_requested_horizons": 5,
+      "terminal_rmse_mean_k": 1.2421991687115719,
+      "terminal_rmse_std_k": 1.386166072109474,
+      "terminal_rmse_worst_k": 3.8739677461007846,
+      "overlapping_windows": "not independent samples"
+    },
+    {
+      "experiment": "E6-1",
+      "horizon_h": 24,
+      "method": "teacher_forcing",
+      "region": "global",
+      "trajectories_with_finite_steps": 5,
+      "whole_rmse_mean_k": 0.014979271848279352,
+      "whole_rmse_std_k": 0.002403092034006528,
+      "whole_rmse_worst_k": 0.017066492208092587,
+      "worst_case": "E6_1_s8414",
+      "pooled_rmse_k": 0.015170808693954322,
+      "completed_requested_horizons": 5,
+      "terminal_rmse_mean_k": 0.009858978733778476,
+      "terminal_rmse_std_k": 0.004561863493864485,
+      "terminal_rmse_worst_k": 0.01731744700139613,
+      "overlapping_windows": "not independent samples"
+    },
+    {
+      "experiment": "E6-1",
+      "horizon_h": 24,
+      "method": "teacher_forcing",
+      "region": "asphalt",
+      "trajectories_with_finite_steps": 5,
+      "whole_rmse_mean_k": 0.052765499839813004,
+      "whole_rmse_std_k": 0.01461063806396317,
+      "whole_rmse_worst_k": 0.06655139849553342,
+      "worst_case": "E6_1_s8414",
+      "pooled_rmse_k": 0.0547509700186347,
+      "completed_requested_horizons": 5,
+      "terminal_rmse_mean_k": 0.027499987235566837,
+      "terminal_rmse_std_k": 0.01651323889952317,
+      "terminal_rmse_worst_k": 0.05678859352643882,
+      "overlapping_windows": "not independent samples"
+    },
+    {
+      "experiment": "E6-1",
+      "horizon_h": 24,
+      "method": "raw",
+      "region": "global",
+      "trajectories_with_finite_steps": 5,
+      "whole_rmse_mean_k": 0.06383760720054994,
+      "whole_rmse_std_k": 0.014458400615309069,
+      "whole_rmse_worst_k": 0.07738586633121126,
+      "worst_case": "E6_1_s8414",
+      "pooled_rmse_k": 0.0654544531826863,
+      "completed_requested_horizons": 5,
+      "terminal_rmse_mean_k": 0.08106908488427639,
+      "terminal_rmse_std_k": 0.014684449928107184,
+      "terminal_rmse_worst_k": 0.09903490440038329,
+      "overlapping_windows": "not independent samples"
+    },
+    {
+      "experiment": "E6-1",
+      "horizon_h": 24,
+      "method": "raw",
+      "region": "asphalt",
+      "trajectories_with_finite_steps": 5,
+      "whole_rmse_mean_k": 0.16090467088767918,
+      "whole_rmse_std_k": 0.05249483153655333,
+      "whole_rmse_worst_k": 0.2152244434089569,
+      "worst_case": "E6_1_s7768",
+      "pooled_rmse_k": 0.1692513528794481,
+      "completed_requested_horizons": 5,
+      "terminal_rmse_mean_k": 0.16568926292922448,
+      "terminal_rmse_std_k": 0.0931045096817728,
+      "terminal_rmse_worst_k": 0.32846655386938706,
+      "overlapping_windows": "not independent samples"
+    },
+    {
+      "experiment": "E6-1",
+      "horizon_h": 24,
+      "method": "bottom_bc",
+      "region": "global",
+      "trajectories_with_finite_steps": 5,
+      "whole_rmse_mean_k": 0.0637390606863029,
+      "whole_rmse_std_k": 0.014460351433125195,
+      "whole_rmse_worst_k": 0.07737562627719331,
+      "worst_case": "E6_1_s8414",
+      "pooled_rmse_k": 0.06535877615700657,
+      "completed_requested_horizons": 5,
+      "terminal_rmse_mean_k": 0.08101877022649887,
+      "terminal_rmse_std_k": 0.014698332471923748,
+      "terminal_rmse_worst_k": 0.09907404174035894,
+      "overlapping_windows": "not independent samples"
+    },
+    {
+      "experiment": "E6-1",
+      "horizon_h": 24,
+      "method": "bottom_bc",
+      "region": "asphalt",
+      "trajectories_with_finite_steps": 5,
+      "whole_rmse_mean_k": 0.16092823478428747,
+      "whole_rmse_std_k": 0.05246880175642807,
+      "whole_rmse_worst_k": 0.21506588662138978,
+      "worst_case": "E6_1_s7768",
+      "pooled_rmse_k": 0.16926568437974102,
+      "completed_requested_horizons": 5,
+      "terminal_rmse_mean_k": 0.1656513363411111,
+      "terminal_rmse_std_k": 0.09320299636290973,
+      "terminal_rmse_worst_k": 0.32868385684546436,
+      "overlapping_windows": "not independent samples"
+    },
+    {
+      "experiment": "E6-2",
+      "horizon_h": 72,
+      "method": "persistence",
+      "region": "global",
+      "trajectories_with_finite_steps": 5,
+      "whole_rmse_mean_k": 1.3075552939829087,
+      "whole_rmse_std_k": 0.10513784769255102,
+      "whole_rmse_worst_k": 1.4838324462262902,
+      "worst_case": "E6_2_s7756",
+      "pooled_rmse_k": 1.3117754433744189,
+      "completed_requested_horizons": 5,
+      "terminal_rmse_mean_k": 0.7401641284281159,
+      "terminal_rmse_std_k": 0.41465212473049573,
+      "terminal_rmse_worst_k": 1.5576886578362168,
+      "overlapping_windows": "not independent samples"
+    },
+    {
+      "experiment": "E6-2",
+      "horizon_h": 72,
+      "method": "persistence",
+      "region": "asphalt",
+      "trajectories_with_finite_steps": 5,
+      "whole_rmse_mean_k": 5.373070480835926,
+      "whole_rmse_std_k": 0.43477558933162436,
+      "whole_rmse_worst_k": 6.070830107981045,
+      "worst_case": "E6_2_s7756",
+      "pooled_rmse_k": 5.390632263947252,
+      "completed_requested_horizons": 5,
+      "terminal_rmse_mean_k": 2.3893922702914834,
+      "terminal_rmse_std_k": 2.2265721434118357,
+      "terminal_rmse_worst_k": 6.626912514181966,
+      "overlapping_windows": "not independent samples"
+    },
+    {
+      "experiment": "E6-2",
+      "horizon_h": 72,
+      "method": "teacher_forcing",
+      "region": "global",
+      "trajectories_with_finite_steps": 5,
+      "whole_rmse_mean_k": 0.014176692542380576,
+      "whole_rmse_std_k": 0.001982089357214071,
+      "whole_rmse_worst_k": 0.01724189134656414,
+      "worst_case": "E6_2_s8067",
+      "pooled_rmse_k": 0.014314583111679163,
+      "completed_requested_horizons": 5,
+      "terminal_rmse_mean_k": 0.014265034999455823,
+      "terminal_rmse_std_k": 0.005409630780760258,
+      "terminal_rmse_worst_k": 0.019964369568647673,
+      "overlapping_windows": "not independent samples"
+    },
+    {
+      "experiment": "E6-2",
+      "horizon_h": 72,
+      "method": "teacher_forcing",
+      "region": "asphalt",
+      "trajectories_with_finite_steps": 5,
+      "whole_rmse_mean_k": 0.04950543248268039,
+      "whole_rmse_std_k": 0.013770701717291445,
+      "whole_rmse_worst_k": 0.06527884781705594,
+      "worst_case": "E6_2_s8067",
+      "pooled_rmse_k": 0.051385017963253066,
+      "completed_requested_horizons": 5,
+      "terminal_rmse_mean_k": 0.04820181837522791,
+      "terminal_rmse_std_k": 0.025723593693732914,
+      "terminal_rmse_worst_k": 0.07920028782136394,
+      "overlapping_windows": "not independent samples"
+    },
+    {
+      "experiment": "E6-2",
+      "horizon_h": 72,
+      "method": "raw",
+      "region": "global",
+      "trajectories_with_finite_steps": 5,
+      "whole_rmse_mean_k": 0.10634932626621676,
+      "whole_rmse_std_k": 0.020679714154250416,
+      "whole_rmse_worst_k": 0.1290297701494779,
+      "worst_case": "E6_2_s8689",
+      "pooled_rmse_k": 0.10834126533680381,
+      "completed_requested_horizons": 5,
+      "terminal_rmse_mean_k": 0.15791416664194968,
+      "terminal_rmse_std_k": 0.04926672095371672,
+      "terminal_rmse_worst_k": 0.21008947309449363,
+      "overlapping_windows": "not independent samples"
+    },
+    {
+      "experiment": "E6-2",
+      "horizon_h": 72,
+      "method": "raw",
+      "region": "asphalt",
+      "trajectories_with_finite_steps": 5,
+      "whole_rmse_mean_k": 0.20911507243736507,
+      "whole_rmse_std_k": 0.05715517543838113,
+      "whole_rmse_worst_k": 0.29385274516233295,
+      "worst_case": "E6_2_s8067",
+      "pooled_rmse_k": 0.2167852107498954,
+      "completed_requested_horizons": 5,
+      "terminal_rmse_mean_k": 0.21401853104800556,
+      "terminal_rmse_std_k": 0.14737763618514776,
+      "terminal_rmse_worst_k": 0.5012573852973105,
+      "overlapping_windows": "not independent samples"
+    },
+    {
+      "experiment": "E6-2",
+      "horizon_h": 72,
+      "method": "bottom_bc",
+      "region": "global",
+      "trajectories_with_finite_steps": 5,
+      "whole_rmse_mean_k": 0.10613032336273434,
+      "whole_rmse_std_k": 0.020528460311878893,
+      "whole_rmse_worst_k": 0.12827517269338817,
+      "worst_case": "E6_2_s8689",
+      "pooled_rmse_k": 0.10809747092256572,
+      "completed_requested_horizons": 5,
+      "terminal_rmse_mean_k": 0.1576793195747728,
+      "terminal_rmse_std_k": 0.04907191095747011,
+      "terminal_rmse_worst_k": 0.20924071826227963,
+      "overlapping_windows": "not independent samples"
+    },
+    {
+      "experiment": "E6-2",
+      "horizon_h": 72,
+      "method": "bottom_bc",
+      "region": "asphalt",
+      "trajectories_with_finite_steps": 5,
+      "whole_rmse_mean_k": 0.20893568365594034,
+      "whole_rmse_std_k": 0.05726584998403356,
+      "whole_rmse_worst_k": 0.2939057518028432,
+      "worst_case": "E6_2_s8067",
+      "pooled_rmse_k": 0.21664140296621284,
+      "completed_requested_horizons": 5,
+      "terminal_rmse_mean_k": 0.21381146755919786,
+      "terminal_rmse_std_k": 0.14743558320927078,
+      "terminal_rmse_worst_k": 0.50152151305401,
+      "overlapping_windows": "not independent samples"
+    },
+    {
+      "experiment": "E6-3",
+      "horizon_h": 168,
+      "method": "persistence",
+      "region": "global",
+      "trajectories_with_finite_steps": 5,
+      "whole_rmse_mean_k": 1.4825651566658717,
+      "whole_rmse_std_k": 0.1674644178961831,
+      "whole_rmse_worst_k": 1.7466714298510615,
+      "worst_case": "E6_3_s8306",
+      "pooled_rmse_k": 1.4919932221766317,
+      "completed_requested_horizons": 5,
+      "terminal_rmse_mean_k": 1.3841529574398044,
+      "terminal_rmse_std_k": 0.49364859991516064,
+      "terminal_rmse_worst_k": 2.267644570386871,
+      "overlapping_windows": "not independent samples"
+    },
+    {
+      "experiment": "E6-3",
+      "horizon_h": 168,
+      "method": "persistence",
+      "region": "asphalt",
+      "trajectories_with_finite_steps": 5,
+      "whole_rmse_mean_k": 5.674638344924233,
+      "whole_rmse_std_k": 0.6810750588973049,
+      "whole_rmse_worst_k": 6.622201807833681,
+      "worst_case": "E6_3_s7732",
+      "pooled_rmse_k": 5.71536381882522,
+      "completed_requested_horizons": 5,
+      "terminal_rmse_mean_k": 4.049663940267953,
+      "terminal_rmse_std_k": 2.9022823814387393,
+      "terminal_rmse_worst_k": 9.6404389070013,
+      "overlapping_windows": "not independent samples"
+    },
+    {
+      "experiment": "E6-3",
+      "horizon_h": 168,
+      "method": "teacher_forcing",
+      "region": "global",
+      "trajectories_with_finite_steps": 5,
+      "whole_rmse_mean_k": 0.014345651721594794,
+      "whole_rmse_std_k": 0.001755768656096621,
+      "whole_rmse_worst_k": 0.016225203174788257,
+      "worst_case": "E6_3_s7732",
+      "pooled_rmse_k": 0.014452696872591876,
+      "completed_requested_horizons": 5,
+      "terminal_rmse_mean_k": 0.014925830543506966,
+      "terminal_rmse_std_k": 0.004856711942837992,
+      "terminal_rmse_worst_k": 0.024279917555185892,
+      "overlapping_windows": "not independent samples"
+    },
+    {
+      "experiment": "E6-3",
+      "horizon_h": 168,
+      "method": "teacher_forcing",
+      "region": "asphalt",
+      "trajectories_with_finite_steps": 5,
+      "whole_rmse_mean_k": 0.05086193592683195,
+      "whole_rmse_std_k": 0.010813194518538951,
+      "whole_rmse_worst_k": 0.0611325761959077,
+      "worst_case": "E6_3_s7732",
+      "pooled_rmse_k": 0.05199867019377437,
+      "completed_requested_horizons": 5,
+      "terminal_rmse_mean_k": 0.05675514051720929,
+      "terminal_rmse_std_k": 0.023276493632491475,
+      "terminal_rmse_worst_k": 0.09929651101148208,
+      "overlapping_windows": "not independent samples"
+    },
+    {
+      "experiment": "E6-3",
+      "horizon_h": 168,
+      "method": "raw",
+      "region": "global",
+      "trajectories_with_finite_steps": 5,
+      "whole_rmse_mean_k": 0.21205781607137802,
+      "whole_rmse_std_k": 0.05329026482548004,
+      "whole_rmse_worst_k": 0.27454832982328015,
+      "worst_case": "E6_3_s8306",
+      "pooled_rmse_k": 0.21865125127044707,
+      "completed_requested_horizons": 5,
+      "terminal_rmse_mean_k": 0.34407223817380567,
+      "terminal_rmse_std_k": 0.0890637732842131,
+      "terminal_rmse_worst_k": 0.46861081346710326,
+      "overlapping_windows": "not independent samples"
+    },
+    {
+      "experiment": "E6-3",
+      "horizon_h": 168,
+      "method": "raw",
+      "region": "asphalt",
+      "trajectories_with_finite_steps": 5,
+      "whole_rmse_mean_k": 0.23465151932762418,
+      "whole_rmse_std_k": 0.037187489193120225,
+      "whole_rmse_worst_k": 0.2717538149781931,
+      "worst_case": "E6_3_s8019",
+      "pooled_rmse_k": 0.23757997574553885,
+      "completed_requested_horizons": 5,
+      "terminal_rmse_mean_k": 0.29322028778704634,
+      "terminal_rmse_std_k": 0.034271373083756364,
+      "terminal_rmse_worst_k": 0.3448801012008217,
+      "overlapping_windows": "not independent samples"
+    },
+    {
+      "experiment": "E6-3",
+      "horizon_h": 168,
+      "method": "bottom_bc",
+      "region": "global",
+      "trajectories_with_finite_steps": 5,
+      "whole_rmse_mean_k": 0.21145970739081585,
+      "whole_rmse_std_k": 0.053026421096368535,
+      "whole_rmse_worst_k": 0.27434586128268557,
+      "worst_case": "E6_3_s8306",
+      "pooled_rmse_k": 0.21800690168914116,
+      "completed_requested_horizons": 5,
+      "terminal_rmse_mean_k": 0.3432687932811252,
+      "terminal_rmse_std_k": 0.0886497529075331,
+      "terminal_rmse_worst_k": 0.46834918009357285,
+      "overlapping_windows": "not independent samples"
+    },
+    {
+      "experiment": "E6-3",
+      "horizon_h": 168,
+      "method": "bottom_bc",
+      "region": "asphalt",
+      "trajectories_with_finite_steps": 5,
+      "whole_rmse_mean_k": 0.2339358794723752,
+      "whole_rmse_std_k": 0.03655412061816628,
+      "whole_rmse_worst_k": 0.27128031857789014,
+      "worst_case": "E6_3_s8019",
+      "pooled_rmse_k": 0.2367745751525723,
+      "completed_requested_horizons": 5,
+      "terminal_rmse_mean_k": 0.29209168060513385,
+      "terminal_rmse_std_k": 0.031922857289010995,
+      "terminal_rmse_worst_k": 0.33829950442918266,
+      "overlapping_windows": "not independent samples"
+    },
+    {
+      "experiment": "E6-4",
+      "horizon_h": 720,
+      "method": "persistence",
+      "region": "global",
+      "trajectories_with_finite_steps": 5,
+      "whole_rmse_mean_k": 3.184062154943913,
+      "whole_rmse_std_k": 0.6002907938400958,
+      "whole_rmse_worst_k": 4.171398484145118,
+      "worst_case": "E6_4_s7594",
+      "pooled_rmse_k": 3.240154447509447,
+      "completed_requested_horizons": 5,
+      "terminal_rmse_mean_k": 5.10194802962873,
+      "terminal_rmse_std_k": 0.8525680512278264,
+      "terminal_rmse_worst_k": 5.839457746360675,
+      "overlapping_windows": "not independent samples"
+    },
+    {
+      "experiment": "E6-4",
+      "horizon_h": 720,
+      "method": "persistence",
+      "region": "asphalt",
+      "trajectories_with_finite_steps": 5,
+      "whole_rmse_mean_k": 7.799474514687191,
+      "whole_rmse_std_k": 3.433412875607942,
+      "whole_rmse_worst_k": 14.456949083657333,
+      "worst_case": "E6_4_s7594",
+      "pooled_rmse_k": 8.521744344888866,
+      "completed_requested_horizons": 5,
+      "terminal_rmse_mean_k": 9.520905715410283,
+      "terminal_rmse_std_k": 4.079806057804609,
+      "terminal_rmse_worst_k": 14.453949223743043,
+      "overlapping_windows": "not independent samples"
+    },
+    {
+      "experiment": "E6-4",
+      "horizon_h": 720,
+      "method": "teacher_forcing",
+      "region": "global",
+      "trajectories_with_finite_steps": 5,
+      "whole_rmse_mean_k": 0.01489839786587362,
+      "whole_rmse_std_k": 0.00048636001449503454,
+      "whole_rmse_worst_k": 0.015368848880265403,
+      "worst_case": "E6_4_s7446",
+      "pooled_rmse_k": 0.01490633439292059,
+      "completed_requested_horizons": 5,
+      "terminal_rmse_mean_k": 0.009863665306508392,
+      "terminal_rmse_std_k": 0.002262233712828192,
+      "terminal_rmse_worst_k": 0.013004821098869275,
+      "overlapping_windows": "not independent samples"
+    },
+    {
+      "experiment": "E6-4",
+      "horizon_h": 720,
+      "method": "teacher_forcing",
+      "region": "asphalt",
+      "trajectories_with_finite_steps": 5,
+      "whole_rmse_mean_k": 0.054941303914969174,
+      "whole_rmse_std_k": 0.0023543240423431603,
+      "whole_rmse_worst_k": 0.05826191457745219,
+      "worst_case": "E6_4_s7446",
+      "pooled_rmse_k": 0.054991724082568666,
+      "completed_requested_horizons": 5,
+      "terminal_rmse_mean_k": 0.023299779122415626,
+      "terminal_rmse_std_k": 0.014251633790430988,
+      "terminal_rmse_worst_k": 0.045354234011062505,
+      "overlapping_windows": "not independent samples"
+    },
+    {
+      "experiment": "E6-4",
+      "horizon_h": 720,
+      "method": "raw",
+      "region": "global",
+      "trajectories_with_finite_steps": 5,
+      "whole_rmse_mean_k": 0.5984176784740407,
+      "whole_rmse_std_k": 0.1514835486573329,
+      "whole_rmse_worst_k": 0.8319609724471911,
+      "worst_case": "E6_4_s8041",
+      "pooled_rmse_k": 0.6172932718117692,
+      "completed_requested_horizons": 5,
+      "terminal_rmse_mean_k": 1.0730770034223518,
+      "terminal_rmse_std_k": 0.23585284614123547,
+      "terminal_rmse_worst_k": 1.34697220071597,
+      "overlapping_windows": "not independent samples"
+    },
+    {
+      "experiment": "E6-4",
+      "horizon_h": 720,
+      "method": "raw",
+      "region": "asphalt",
+      "trajectories_with_finite_steps": 5,
+      "whole_rmse_mean_k": 0.3305777759820065,
+      "whole_rmse_std_k": 0.08665607312865388,
+      "whole_rmse_worst_k": 0.4678602171225044,
+      "worst_case": "E6_4_s8041",
+      "pooled_rmse_k": 0.34174689608435116,
+      "completed_requested_horizons": 5,
+      "terminal_rmse_mean_k": 0.42994538004562166,
+      "terminal_rmse_std_k": 0.23719667868084926,
+      "terminal_rmse_worst_k": 0.7806509678995808,
+      "overlapping_windows": "not independent samples"
+    },
+    {
+      "experiment": "E6-4",
+      "horizon_h": 720,
+      "method": "bottom_bc",
+      "region": "global",
+      "trajectories_with_finite_steps": 5,
+      "whole_rmse_mean_k": 0.5905881935479145,
+      "whole_rmse_std_k": 0.14709004204915999,
+      "whole_rmse_worst_k": 0.8242019586302235,
+      "worst_case": "E6_4_s8041",
+      "pooled_rmse_k": 0.6086295218178399,
+      "completed_requested_horizons": 5,
+      "terminal_rmse_mean_k": 1.0492033221279542,
+      "terminal_rmse_std_k": 0.22174610602277345,
+      "terminal_rmse_worst_k": 1.320630612322215,
+      "overlapping_windows": "not independent samples"
+    },
+    {
+      "experiment": "E6-4",
+      "horizon_h": 720,
+      "method": "bottom_bc",
+      "region": "asphalt",
+      "trajectories_with_finite_steps": 5,
+      "whole_rmse_mean_k": 0.3238224734460748,
+      "whole_rmse_std_k": 0.07981080132467917,
+      "whole_rmse_worst_k": 0.4534180124605794,
+      "worst_case": "E6_4_s8041",
+      "pooled_rmse_k": 0.3335127558532376,
+      "completed_requested_horizons": 5,
+      "terminal_rmse_mean_k": 0.4058803992696121,
+      "terminal_rmse_std_k": 0.2206085901225141,
+      "terminal_rmse_worst_k": 0.7332345486796761,
+      "overlapping_windows": "not independent samples"
+    },
+    {
+      "experiment": "E6-5",
+      "horizon_h": 1315,
+      "method": "persistence",
+      "region": "global",
+      "trajectories_with_finite_steps": 1,
+      "whole_rmse_mean_k": 4.6637366744238,
+      "whole_rmse_std_k": 0.0,
+      "whole_rmse_worst_k": 4.6637366744238,
+      "worst_case": "E6_5_s7446",
+      "pooled_rmse_k": 4.6637366744238,
+      "completed_requested_horizons": 1,
+      "terminal_rmse_mean_k": 9.16304900474127,
+      "terminal_rmse_std_k": 0.0,
+      "terminal_rmse_worst_k": 9.16304900474127,
+      "overlapping_windows": "not independent samples"
+    },
+    {
+      "experiment": "E6-5",
+      "horizon_h": 1315,
+      "method": "persistence",
+      "region": "asphalt",
+      "trajectories_with_finite_steps": 1,
+      "whole_rmse_mean_k": 9.620832491461872,
+      "whole_rmse_std_k": 0.0,
+      "whole_rmse_worst_k": 9.620832491461872,
+      "worst_case": "E6_5_s7446",
+      "pooled_rmse_k": 9.620832491461872,
+      "completed_requested_horizons": 1,
+      "terminal_rmse_mean_k": 20.191795918207383,
+      "terminal_rmse_std_k": 0.0,
+      "terminal_rmse_worst_k": 20.191795918207383,
+      "overlapping_windows": "not independent samples"
+    },
+    {
+      "experiment": "E6-5",
+      "horizon_h": 1315,
+      "method": "teacher_forcing",
+      "region": "global",
+      "trajectories_with_finite_steps": 1,
+      "whole_rmse_mean_k": 0.015097173671394435,
+      "whole_rmse_std_k": 0.0,
+      "whole_rmse_worst_k": 0.015097173671394435,
+      "worst_case": "E6_5_s7446",
+      "pooled_rmse_k": 0.015097173671394435,
+      "completed_requested_horizons": 1,
+      "terminal_rmse_mean_k": 0.011627789502438937,
+      "terminal_rmse_std_k": 0.0,
+      "terminal_rmse_worst_k": 0.011627789502438937,
+      "overlapping_windows": "not independent samples"
+    },
+    {
+      "experiment": "E6-5",
+      "horizon_h": 1315,
+      "method": "teacher_forcing",
+      "region": "asphalt",
+      "trajectories_with_finite_steps": 1,
+      "whole_rmse_mean_k": 0.05542791091536957,
+      "whole_rmse_std_k": 0.0,
+      "whole_rmse_worst_k": 0.05542791091536957,
+      "worst_case": "E6_5_s7446",
+      "pooled_rmse_k": 0.05542791091536957,
+      "completed_requested_horizons": 1,
+      "terminal_rmse_mean_k": 0.0332731627477152,
+      "terminal_rmse_std_k": 0.0,
+      "terminal_rmse_worst_k": 0.0332731627477152,
+      "overlapping_windows": "not independent samples"
+    },
+    {
+      "experiment": "E6-5",
+      "horizon_h": 1315,
+      "method": "raw",
+      "region": "global",
+      "trajectories_with_finite_steps": 1,
+      "whole_rmse_mean_k": 0.9244813168552631,
+      "whole_rmse_std_k": 0.0,
+      "whole_rmse_worst_k": 0.9244813168552631,
+      "worst_case": "E6_5_s7446",
+      "pooled_rmse_k": 0.9244813168552631,
+      "completed_requested_horizons": 1,
+      "terminal_rmse_mean_k": 1.4689354058850945,
+      "terminal_rmse_std_k": 0.0,
+      "terminal_rmse_worst_k": 1.4689354058850945,
+      "overlapping_windows": "not independent samples"
+    },
+    {
+      "experiment": "E6-5",
+      "horizon_h": 1315,
+      "method": "raw",
+      "region": "asphalt",
+      "trajectories_with_finite_steps": 1,
+      "whole_rmse_mean_k": 0.2697489377954274,
+      "whole_rmse_std_k": 0.0,
+      "whole_rmse_worst_k": 0.2697489377954274,
+      "worst_case": "E6_5_s7446",
+      "pooled_rmse_k": 0.2697489377954274,
+      "completed_requested_horizons": 1,
+      "terminal_rmse_mean_k": 0.32701599602464326,
+      "terminal_rmse_std_k": 0.0,
+      "terminal_rmse_worst_k": 0.32701599602464326,
+      "overlapping_windows": "not independent samples"
+    },
+    {
+      "experiment": "E6-5",
+      "horizon_h": 1315,
+      "method": "bottom_bc",
+      "region": "global",
+      "trajectories_with_finite_steps": 1,
+      "whole_rmse_mean_k": 0.9066123165428915,
+      "whole_rmse_std_k": 0.0,
+      "whole_rmse_worst_k": 0.9066123165428915,
+      "worst_case": "E6_5_s7446",
+      "pooled_rmse_k": 0.9066123165428915,
+      "completed_requested_horizons": 1,
+      "terminal_rmse_mean_k": 1.4653555540978624,
+      "terminal_rmse_std_k": 0.0,
+      "terminal_rmse_worst_k": 1.4653555540978624,
+      "overlapping_windows": "not independent samples"
+    },
+    {
+      "experiment": "E6-5",
+      "horizon_h": 1315,
+      "method": "bottom_bc",
+      "region": "asphalt",
+      "trajectories_with_finite_steps": 1,
+      "whole_rmse_mean_k": 0.27194878135472417,
+      "whole_rmse_std_k": 0.0,
+      "whole_rmse_worst_k": 0.27194878135472417,
+      "worst_case": "E6_5_s7446",
+      "pooled_rmse_k": 0.27194878135472417,
+      "completed_requested_horizons": 1,
+      "terminal_rmse_mean_k": 0.34724071648824817,
+      "terminal_rmse_std_k": 0.0,
+      "terminal_rmse_worst_k": 0.34724071648824817,
+      "overlapping_windows": "not independent samples"
+    },
+    {
+      "experiment": "E6-6",
+      "horizon_h": 8761,
+      "method": "persistence",
+      "region": "global",
+      "trajectories_with_finite_steps": 1,
+      "whole_rmse_mean_k": 10.639351932423374,
+      "whole_rmse_std_k": 0.0,
+      "whole_rmse_worst_k": 10.639351932423374,
+      "worst_case": "E6_6_s0",
+      "pooled_rmse_k": 10.639351932423374,
+      "completed_requested_horizons": 1,
+      "terminal_rmse_mean_k": 4.748545883134698,
+      "terminal_rmse_std_k": 0.0,
+      "terminal_rmse_worst_k": 4.748545883134698,
+      "overlapping_windows": "not independent samples"
+    },
+    {
+      "experiment": "E6-6",
+      "horizon_h": 8761,
+      "method": "persistence",
+      "region": "asphalt",
+      "trajectories_with_finite_steps": 1,
+      "whole_rmse_mean_k": 19.249182148277693,
+      "whole_rmse_std_k": 0.0,
+      "whole_rmse_worst_k": 19.249182148277693,
+      "worst_case": "E6_6_s0",
+      "pooled_rmse_k": 19.249182148277693,
+      "completed_requested_horizons": 1,
+      "terminal_rmse_mean_k": 1.367787571610753,
+      "terminal_rmse_std_k": 0.0,
+      "terminal_rmse_worst_k": 1.367787571610753,
+      "overlapping_windows": "not independent samples"
+    },
+    {
+      "experiment": "E6-6",
+      "horizon_h": 8761,
+      "method": "raw",
+      "region": "global",
+      "trajectories_with_finite_steps": 1,
+      "whole_rmse_mean_k": 1.7289900683486726e+35,
+      "whole_rmse_std_k": 0.0,
+      "whole_rmse_worst_k": 1.7289900683486726e+35,
+      "worst_case": "E6_6_s0",
+      "pooled_rmse_k": 1.7289900683486726e+35,
+      "completed_requested_horizons": 0,
+      "terminal_rmse_mean_k": null,
+      "terminal_rmse_std_k": null,
+      "terminal_rmse_worst_k": null,
+      "overlapping_windows": "not independent samples"
+    },
+    {
+      "experiment": "E6-6",
+      "horizon_h": 8761,
+      "method": "raw",
+      "region": "asphalt",
+      "trajectories_with_finite_steps": 1,
+      "whole_rmse_mean_k": 2.2931767473602447e+35,
+      "whole_rmse_std_k": 0.0,
+      "whole_rmse_worst_k": 2.2931767473602447e+35,
+      "worst_case": "E6_6_s0",
+      "pooled_rmse_k": 2.2931767473602447e+35,
+      "completed_requested_horizons": 0,
+      "terminal_rmse_mean_k": null,
+      "terminal_rmse_std_k": null,
+      "terminal_rmse_worst_k": null,
+      "overlapping_windows": "not independent samples"
+    },
+    {
+      "experiment": "E6-6",
+      "horizon_h": 8761,
+      "method": "bottom_bc",
+      "region": "global",
+      "trajectories_with_finite_steps": 1,
+      "whole_rmse_mean_k": 1.7501900025264393e+35,
+      "whole_rmse_std_k": 0.0,
+      "whole_rmse_worst_k": 1.7501900025264393e+35,
+      "worst_case": "E6_6_s0",
+      "pooled_rmse_k": 1.7501900025264393e+35,
+      "completed_requested_horizons": 0,
+      "terminal_rmse_mean_k": null,
+      "terminal_rmse_std_k": null,
+      "terminal_rmse_worst_k": null,
+      "overlapping_windows": "not independent samples"
+    },
+    {
+      "experiment": "E6-6",
+      "horizon_h": 8761,
+      "method": "bottom_bc",
+      "region": "asphalt",
+      "trajectories_with_finite_steps": 1,
+      "whole_rmse_mean_k": 2.278658250256984e+35,
+      "whole_rmse_std_k": 0.0,
+      "whole_rmse_worst_k": 2.278658250256984e+35,
+      "worst_case": "E6_6_s0",
+      "pooled_rmse_k": 2.278658250256984e+35,
+      "completed_requested_horizons": 0,
+      "terminal_rmse_mean_k": null,
+      "terminal_rmse_std_k": null,
+      "terminal_rmse_worst_k": null,
+      "overlapping_windows": "not independent samples"
+    }
+  ],
+  "full_test_1315h": {
+    "persistence": {
+      "completed_steps": 1315,
+      "requested_steps": 1315,
+      "initial_excluded": true,
+      "requested_endpoint_reached": true,
+      "regions": {
+        "global": {
+          "whole_trajectory": {
+            "rmse_k": 4.6637366744238,
+            "mae_k": 3.22072559363676,
+            "bias_k": 3.104879106003706,
+            "max_absolute_error_k": 25.9608352744685,
+            "elements": 673280,
+            "p95_absolute_k": 10.403675827923161,
+            "p99_absolute_k": 13.75964002098406
+          },
+          "terminal": {
+            "rmse_k": 9.16304900474127,
+            "mae_k": 7.515084302364604,
+            "bias_k": 7.515084302364604,
+            "max_absolute_error_k": 24.00041759129678,
+            "elements": 512,
+            "p95_absolute_k": 16.70655043969157,
+            "p99_absolute_k": 22.186406075704298
+          },
+          "last_finite_state": {
+            "rmse_k": 9.16304900474127,
+            "mae_k": 7.515084302364604,
+            "bias_k": 7.515084302364604,
+            "max_absolute_error_k": 24.00041759129678,
+            "elements": 512,
+            "p95_absolute_k": 16.70655043969157,
+            "p99_absolute_k": 22.186406075704298
+          }
+        },
+        "asphalt": {
+          "whole_trajectory": {
+            "rmse_k": 9.620832491461872,
+            "mae_k": 8.01006258625933,
+            "bias_k": 6.515983063222026,
+            "max_absolute_error_k": 25.9608352744685,
+            "elements": 32875,
+            "p95_absolute_k": 17.59252019306968,
+            "p99_absolute_k": 21.27906658286585
+          },
+          "terminal": {
+            "rmse_k": 20.191795918207383,
+            "mae_k": 20.07411578849267,
+            "bias_k": 20.07411578849267,
+            "max_absolute_error_k": 24.00041759129678,
+            "elements": 25,
+            "p95_absolute_k": 23.597833330435204,
+            "p99_absolute_k": 23.920522515136163
+          },
+          "last_finite_state": {
+            "rmse_k": 20.191795918207383,
+            "mae_k": 20.07411578849267,
+            "bias_k": 20.07411578849267,
+            "max_absolute_error_k": 24.00041759129678,
+            "elements": 25,
+            "p95_absolute_k": 23.597833330435204,
+            "p99_absolute_k": 23.920522515136163
+          }
+        },
+        "SMA": {
+          "whole_trajectory": {
+            "rmse_k": 11.794751788210881,
+            "mae_k": 10.180528715404092,
+            "bias_k": 8.405586326020556,
+            "max_absolute_error_k": 25.9608352744685,
+            "elements": 7890,
+            "p95_absolute_k": 20.624421521947653,
+            "p99_absolute_k": 23.41338414408745
+          },
+          "terminal": {
+            "rmse_k": 23.136054971686537,
+            "mae_k": 23.128080533165644,
+            "bias_k": 23.128080533165644,
+            "max_absolute_error_k": 24.00041759129678,
+            "elements": 6,
+            "p95_absolute_k": 23.917193553629474,
+            "p99_absolute_k": 23.98377278376332
+          },
+          "last_finite_state": {
+            "rmse_k": 23.136054971686537,
+            "mae_k": 23.128080533165644,
+            "bias_k": 23.128080533165644,
+            "max_absolute_error_k": 24.00041759129678,
+            "elements": 6,
+            "p95_absolute_k": 23.917193553629474,
+            "p99_absolute_k": 23.98377278376332
+          }
+        },
+        "AC": {
+          "whole_trajectory": {
+            "rmse_k": 8.8237521176657,
+            "mae_k": 7.3246522296873,
+            "bias_k": 5.9192662433909105,
+            "max_absolute_error_k": 22.884270483576486,
+            "elements": 24985,
+            "p95_absolute_k": 16.20449560914956,
+            "p99_absolute_k": 19.188033315132177
+          },
+          "terminal": {
+            "rmse_k": 19.16830349979663,
+            "mae_k": 19.10970586912226,
+            "bias_k": 19.10970586912226,
+            "max_absolute_error_k": 21.85986500267611,
+            "elements": 19,
+            "p95_absolute_k": 21.532667739285145,
+            "p99_absolute_k": 21.794425549997918
+          },
+          "last_finite_state": {
+            "rmse_k": 19.16830349979663,
+            "mae_k": 19.10970586912226,
+            "bias_k": 19.10970586912226,
+            "max_absolute_error_k": 21.85986500267611,
+            "elements": 19,
+            "p95_absolute_k": 21.532667739285145,
+            "p99_absolute_k": 21.794425549997918
+          }
+        },
+        "surface": {
+          "whole_trajectory": {
+            "rmse_k": 12.701064724158014,
+            "mae_k": 11.063985639630493,
+            "bias_k": 9.109540775118935,
+            "max_absolute_error_k": 25.9608352744685,
+            "elements": 1315,
+            "p95_absolute_k": 21.73283720098848,
+            "p99_absolute_k": 24.620126704859253
+          },
+          "terminal": {
+            "rmse_k": 24.00041759129678,
+            "mae_k": 24.00041759129678,
+            "bias_k": 24.00041759129678,
+            "max_absolute_error_k": 24.00041759129678,
+            "elements": 1,
+            "p95_absolute_k": 24.00041759129678,
+            "p99_absolute_k": 24.00041759129678
+          },
+          "last_finite_state": {
+            "rmse_k": 24.00041759129678,
+            "mae_k": 24.00041759129678,
+            "bias_k": 24.00041759129678,
+            "max_absolute_error_k": 24.00041759129678,
+            "elements": 1,
+            "p95_absolute_k": 24.00041759129678,
+            "p99_absolute_k": 24.00041759129678
+          }
+        },
+        "bottom": {
+          "whole_trajectory": {
+            "rmse_k": 0.0,
+            "mae_k": 0.0,
+            "bias_k": 0.0,
+            "max_absolute_error_k": 0.0,
+            "elements": 1315,
+            "p95_absolute_k": 0.0,
+            "p99_absolute_k": 0.0
+          },
+          "terminal": {
+            "rmse_k": 0.0,
+            "mae_k": 0.0,
+            "bias_k": 0.0,
+            "max_absolute_error_k": 0.0,
+            "elements": 1,
+            "p95_absolute_k": 0.0,
+            "p99_absolute_k": 0.0
+          },
+          "last_finite_state": {
+            "rmse_k": 0.0,
+            "mae_k": 0.0,
+            "bias_k": 0.0,
+            "max_absolute_error_k": 0.0,
+            "elements": 1,
+            "p95_absolute_k": 0.0,
+            "p99_absolute_k": 0.0
+          }
+        },
+        "soil": {
+          "whole_trajectory": {
+            "rmse_k": 3.4735686807406565,
+            "mae_k": 2.4524906876680905,
+            "bias_k": 2.4524906876680905,
+            "max_absolute_error_k": 12.367304824552363,
+            "elements": 539150,
+            "p95_absolute_k": 7.77628712248385,
+            "p99_absolute_k": 10.100080570759278
+          },
+          "terminal": {
+            "rmse_k": 6.555806502354982,
+            "mae_k": 5.531577762511996,
+            "bias_k": 5.531577762511996,
+            "max_absolute_error_k": 12.367304824552363,
+            "elements": 410,
+            "p95_absolute_k": 11.497471739226626,
+            "p99_absolute_k": 12.196723576214643
+          },
+          "last_finite_state": {
+            "rmse_k": 6.555806502354982,
+            "mae_k": 5.531577762511996,
+            "bias_k": 5.531577762511996,
+            "max_absolute_error_k": 12.367304824552363,
+            "elements": 410,
+            "p95_absolute_k": 11.497471739226626,
+            "p99_absolute_k": 12.196723576214643
+          }
+        }
+      },
+      "bottom_vs_13_deg_c": {
+        "rmse_k": 0.0,
+        "mae_k": 0.0,
+        "bias_k": 0.0,
+        "max_absolute_error_k": 0.0,
+        "elements": 1315,
+        "p95_absolute_k": 0.0,
+        "p99_absolute_k": 0.0
+      },
+      "temperature_range_deg_c": [
+        13.0,
+        34.58902331510521
+      ],
+      "outside_observed_reference_range_count": 0,
+      "range_diagnostic_note": "outside reference range is diagnostic, not a physical acceptability threshold",
+      "maximum_error_location": {
+        "time_h": 8712.0,
+        "depth_m": 0.0,
+        "reference_deg_c": 8.628188040636708,
+        "prediction_deg_c": 34.58902331510521,
+        "signed_error_k": 25.9608352744685
+      },
+      "asphalt_gradient": {
+        "rmse_k_per_m": 46.073809363565736,
+        "maximum_absolute_error_k_per_m": 127.55036433159967,
+        "method": "finite difference within source asphalt nodes; not heat flux"
+      },
+      "spatial_extrema_count": {
+        "prediction": 2630,
+        "reference": 2088,
+        "roundoff_screen_k": 1e-09,
+        "interpretation": "diagnostic only; no automatic physical rejection"
+      },
+      "max_hourly_change_k": {
+        "prediction": 0.0,
+        "reference": 5.919395315832389
+      },
+      "deep_soil_mean_bias_k": 2.4524906876680905,
+      "error_trend_diagnostics": {
+        "block_steps": 24,
+        "first_block_global_rmse_k": 1.2509266062251942,
+        "last_block_global_rmse_k": 8.585998874314857,
+        "first_block_asphalt_rmse_k": 5.266156687411792,
+        "last_block_asphalt_rmse_k": 16.15915799157192,
+        "note": "descriptive early/late pooled errors, not proof of long-term stability"
+      }
+    },
+    "teacher_forcing": {
+      "completed_steps": 1315,
+      "requested_steps": 1315,
+      "initial_excluded": true,
+      "requested_endpoint_reached": true,
+      "regions": {
+        "global": {
+          "whole_trajectory": {
+            "rmse_k": 0.015097173671394435,
+            "mae_k": 0.00709087010928107,
+            "bias_k": 0.0004514897099079483,
+            "max_absolute_error_k": 0.6238827970847396,
+            "elements": 673280,
+            "p95_absolute_k": 0.019860242208077666,
+            "p99_absolute_k": 0.06256253804733171
+          },
+          "terminal": {
+            "rmse_k": 0.011627789502438937,
+            "mae_k": 0.008296763844773493,
+            "bias_k": -0.0018222170303240498,
+            "max_absolute_error_k": 0.04311155987815951,
+            "elements": 512,
+            "p95_absolute_k": 0.02852860454496664,
+            "p99_absolute_k": 0.039877082270375876
+          },
+          "last_finite_state": {
+            "rmse_k": 0.011627789502438937,
+            "mae_k": 0.008296763844773493,
+            "bias_k": -0.0018222170303240498,
+            "max_absolute_error_k": 0.04311155987815951,
+            "elements": 512,
+            "p95_absolute_k": 0.02852860454496664,
+            "p99_absolute_k": 0.039877082270375876
+          }
+        },
+        "asphalt": {
+          "whole_trajectory": {
+            "rmse_k": 0.05542791091536957,
+            "mae_k": 0.03329138307123773,
+            "bias_k": 0.0011658005576912853,
+            "max_absolute_error_k": 0.6238827970847396,
+            "elements": 32875,
+            "p95_absolute_k": 0.1240190260983656,
+            "p99_absolute_k": 0.20397663333946547
+          },
+          "terminal": {
+            "rmse_k": 0.0332731627477152,
+            "mae_k": 0.03246982060919962,
+            "bias_k": -0.03246982060919962,
+            "max_absolute_error_k": 0.04311155987815951,
+            "elements": 25,
+            "p95_absolute_k": 0.04280405668765539,
+            "p99_absolute_k": 0.04304864846434924
+          },
+          "last_finite_state": {
+            "rmse_k": 0.0332731627477152,
+            "mae_k": 0.03246982060919962,
+            "bias_k": -0.03246982060919962,
+            "max_absolute_error_k": 0.04311155987815951,
+            "elements": 25,
+            "p95_absolute_k": 0.04280405668765539,
+            "p99_absolute_k": 0.04304864846434924
+          }
+        },
+        "SMA": {
+          "whole_trajectory": {
+            "rmse_k": 0.06860306210786818,
+            "mae_k": 0.044533977555013766,
+            "bias_k": 6.996635581089906e-05,
+            "max_absolute_error_k": 0.6238827970847396,
+            "elements": 7890,
+            "p95_absolute_k": 0.15085316835302007,
+            "p99_absolute_k": 0.23238102071382555
+          },
+          "terminal": {
+            "rmse_k": 0.027411754616976636,
+            "mae_k": 0.02624516826370134,
+            "bias_k": -0.02624516826370134,
+            "max_absolute_error_k": 0.037898477654703555,
+            "elements": 6,
+            "p95_absolute_k": 0.0369259095981489,
+            "p99_absolute_k": 0.03770396404339262
+          },
+          "last_finite_state": {
+            "rmse_k": 0.027411754616976636,
+            "mae_k": 0.02624516826370134,
+            "bias_k": -0.02624516826370134,
+            "max_absolute_error_k": 0.037898477654703555,
+            "elements": 6,
+            "p95_absolute_k": 0.0369259095981489,
+            "p99_absolute_k": 0.03770396404339262
+          }
+        },
+        "AC": {
+          "whole_trajectory": {
+            "rmse_k": 0.050559007697414685,
+            "mae_k": 0.029741090076361085,
+            "bias_k": 0.0015118534635482493,
+            "max_absolute_error_k": 0.5101298844309987,
+            "elements": 24985,
+            "p95_absolute_k": 0.11387050772058836,
+            "p99_absolute_k": 0.1855268633198548
+          },
+          "terminal": {
+            "rmse_k": 0.03492032904665804,
+            "mae_k": 0.0344355002972517,
+            "bias_k": -0.0344355002972517,
+            "max_absolute_error_k": 0.04311155987815951,
+            "elements": 19,
+            "p95_absolute_k": 0.042875642076371,
+            "p99_absolute_k": 0.04306437631780181
+          },
+          "last_finite_state": {
+            "rmse_k": 0.03492032904665804,
+            "mae_k": 0.0344355002972517,
+            "bias_k": -0.0344355002972517,
+            "max_absolute_error_k": 0.04311155987815951,
+            "elements": 19,
+            "p95_absolute_k": 0.042875642076371,
+            "p99_absolute_k": 0.04306437631780181
+          }
+        },
+        "surface": {
+          "whole_trajectory": {
+            "rmse_k": 0.06957114261348768,
+            "mae_k": 0.04665588742452132,
+            "bias_k": -0.0006157197383858148,
+            "max_absolute_error_k": 0.615907513798426,
+            "elements": 1315,
+            "p95_absolute_k": 0.15208803206105442,
+            "p99_absolute_k": 0.23036591682701277
+          },
+          "terminal": {
+            "rmse_k": 0.017474002778243403,
+            "mae_k": 0.017474002778243403,
+            "bias_k": -0.017474002778243403,
+            "max_absolute_error_k": 0.017474002778243403,
+            "elements": 1,
+            "p95_absolute_k": 0.017474002778243403,
+            "p99_absolute_k": 0.017474002778243403
+          },
+          "last_finite_state": {
+            "rmse_k": 0.017474002778243403,
+            "mae_k": 0.017474002778243403,
+            "bias_k": -0.017474002778243403,
+            "max_absolute_error_k": 0.017474002778243403,
+            "elements": 1,
+            "p95_absolute_k": 0.017474002778243403,
+            "p99_absolute_k": 0.017474002778243403
+          }
+        },
+        "bottom": {
+          "whole_trajectory": {
+            "rmse_k": 0.018457089383615302,
+            "mae_k": 0.012076056940507972,
+            "bias_k": -0.0012903250347534529,
+            "max_absolute_error_k": 0.1159420363198862,
+            "elements": 1315,
+            "p95_absolute_k": 0.03990149710402715,
+            "p99_absolute_k": 0.05731892837620465
+          },
+          "terminal": {
+            "rmse_k": 0.004412429122421457,
+            "mae_k": 0.004412429122421457,
+            "bias_k": -0.004412429122421457,
+            "max_absolute_error_k": 0.004412429122421457,
+            "elements": 1,
+            "p95_absolute_k": 0.004412429122421457,
+            "p99_absolute_k": 0.004412429122421457
+          },
+          "last_finite_state": {
+            "rmse_k": 0.004412429122421457,
+            "mae_k": 0.004412429122421457,
+            "bias_k": -0.004412429122421457,
+            "max_absolute_error_k": 0.004412429122421457,
+            "elements": 1,
+            "p95_absolute_k": 0.004412429122421457,
+            "p99_absolute_k": 0.004412429122421457
+          }
+        },
+        "soil": {
+          "whole_trajectory": {
+            "rmse_k": 0.006232032339623411,
+            "mae_k": 0.004746440534797408,
+            "bias_k": 0.001035762377409829,
+            "max_absolute_error_k": 0.1159420363198862,
+            "elements": 539150,
+            "p95_absolute_k": 0.011751060325453632,
+            "p99_absolute_k": 0.01777675821061174
+          },
+          "terminal": {
+            "rmse_k": 0.008504619799302341,
+            "mae_k": 0.006906076708407864,
+            "bias_k": 0.001076280466732765,
+            "max_absolute_error_k": 0.019191729638215804,
+            "elements": 410,
+            "p95_absolute_k": 0.016844882711140128,
+            "p99_absolute_k": 0.018974361744854385
+          },
+          "last_finite_state": {
+            "rmse_k": 0.008504619799302341,
+            "mae_k": 0.006906076708407864,
+            "bias_k": 0.001076280466732765,
+            "max_absolute_error_k": 0.019191729638215804,
+            "elements": 410,
+            "p95_absolute_k": 0.016844882711140128,
+            "p99_absolute_k": 0.018974361744854385
+          }
+        }
+      },
+      "bottom_vs_13_deg_c": {
+        "rmse_k": 0.018457089383615302,
+        "mae_k": 0.012076056940507972,
+        "bias_k": -0.0012903250347534529,
+        "max_absolute_error_k": 0.1159420363198862,
+        "elements": 1315,
+        "p95_absolute_k": 0.03990149710402715,
+        "p99_absolute_k": 0.05731892837620465
+      },
+      "temperature_range_deg_c": [
+        8.660053476219629,
+        51.163180413917246
+      ],
+      "outside_observed_reference_range_count": 0,
+      "range_diagnostic_note": "outside reference range is diagnostic, not a physical acceptability threshold",
+      "maximum_error_location": {
+        "time_h": 8553.0,
+        "depth_m": 0.0073189823874755386,
+        "reference_deg_c": 26.525295057614613,
+        "prediction_deg_c": 25.901412260529874,
+        "signed_error_k": -0.6238827970847396
+      },
+      "asphalt_gradient": {
+        "rmse_k_per_m": 0.7236763512625969,
+        "maximum_absolute_error_k_per_m": 8.458370477874269,
+        "method": "finite difference within source asphalt nodes; not heat flux"
+      },
+      "spatial_extrema_count": {
+        "prediction": 2191,
+        "reference": 2088,
+        "roundoff_screen_k": 1e-09,
+        "interpretation": "diagnostic only; no automatic physical rejection"
+      },
+      "max_hourly_change_k": {
+        "prediction": 5.879794691788405,
+        "reference": 5.919395315832389
+      },
+      "deep_soil_mean_bias_k": 0.001035762377409829,
+      "error_trend_diagnostics": {
+        "block_steps": 24,
+        "first_block_global_rmse_k": 0.010813760223303912,
+        "last_block_global_rmse_k": 0.013753774882790093,
+        "first_block_asphalt_rmse_k": 0.03799283342092955,
+        "last_block_asphalt_rmse_k": 0.03244843493063463,
+        "note": "descriptive early/late pooled errors, not proof of long-term stability"
+      }
+    },
+    "raw": {
+      "completed_steps": 1315,
+      "requested_steps": 1315,
+      "initial_excluded": true,
+      "requested_endpoint_reached": true,
+      "regions": {
+        "global": {
+          "whole_trajectory": {
+            "rmse_k": 0.9244813168552631,
+            "mae_k": 0.5531766942008776,
+            "bias_k": 0.24574213582103588,
+            "max_absolute_error_k": 7.36065254212339,
+            "elements": 673280,
+            "p95_absolute_k": 2.370870581308194,
+            "p99_absolute_k": 3.2369616766091722
+          },
+          "terminal": {
+            "rmse_k": 1.4689354058850945,
+            "mae_k": 1.096650888845767,
+            "bias_k": 0.8317897300669117,
+            "max_absolute_error_k": 4.276313078729558,
+            "elements": 512,
+            "p95_absolute_k": 2.7018447939681116,
+            "p99_absolute_k": 3.5146045506032677
+          },
+          "last_finite_state": {
+            "rmse_k": 1.4689354058850945,
+            "mae_k": 1.096650888845767,
+            "bias_k": 0.8317897300669117,
+            "max_absolute_error_k": 4.276313078729558,
+            "elements": 512,
+            "p95_absolute_k": 2.7018447939681116,
+            "p99_absolute_k": 3.5146045506032677
+          }
+        },
+        "asphalt": {
+          "whole_trajectory": {
+            "rmse_k": 0.2697489377954274,
+            "mae_k": 0.2077123420612716,
+            "bias_k": -0.10020070049486109,
+            "max_absolute_error_k": 1.625329555334826,
+            "elements": 32875,
+            "p95_absolute_k": 0.5257709170197845,
+            "p99_absolute_k": 0.7790838225004261
+          },
+          "terminal": {
+            "rmse_k": 0.32701599602464326,
+            "mae_k": 0.2906780070848199,
+            "bias_k": -0.2906780070848199,
+            "max_absolute_error_k": 0.5455063086061234,
+            "elements": 25,
+            "p95_absolute_k": 0.5342347299108525,
+            "p99_absolute_k": 0.5428598958481837
+          },
+          "last_finite_state": {
+            "rmse_k": 0.32701599602464326,
+            "mae_k": 0.2906780070848199,
+            "bias_k": -0.2906780070848199,
+            "max_absolute_error_k": 0.5455063086061234,
+            "elements": 25,
+            "p95_absolute_k": 0.5342347299108525,
+            "p99_absolute_k": 0.5428598958481837
+          }
+        },
+        "SMA": {
+          "whole_trajectory": {
+            "rmse_k": 0.2949101958813036,
+            "mae_k": 0.23257613712458075,
+            "bias_k": -0.12114866685381662,
+            "max_absolute_error_k": 1.1547821108507534,
+            "elements": 7890,
+            "p95_absolute_k": 0.5847399255643978,
+            "p99_absolute_k": 0.7905224003675803
+          },
+          "terminal": {
+            "rmse_k": 0.5075317843161571,
+            "mae_k": 0.5061020396758703,
+            "bias_k": -0.5061020396758703,
+            "max_absolute_error_k": 0.5455063086061234,
+            "elements": 6,
+            "p95_absolute_k": 0.5427496286499363,
+            "p99_absolute_k": 0.5449549726148859
+          },
+          "last_finite_state": {
+            "rmse_k": 0.5075317843161571,
+            "mae_k": 0.5061020396758703,
+            "bias_k": -0.5061020396758703,
+            "max_absolute_error_k": 0.5455063086061234,
+            "elements": 6,
+            "p95_absolute_k": 0.5427496286499363,
+            "p99_absolute_k": 0.5449549726148859
+          }
+        },
+        "AC": {
+          "whole_trajectory": {
+            "rmse_k": 0.26130040125611637,
+            "mae_k": 0.19986061730443713,
+            "bias_k": -0.09358555322361198,
+            "max_absolute_error_k": 1.625329555334826,
+            "elements": 24985,
+            "p95_absolute_k": 0.5050888963961782,
+            "p99_absolute_k": 0.7712590362766919
+          },
+          "terminal": {
+            "rmse_k": 0.24365154895474497,
+            "mae_k": 0.2226493652139619,
+            "bias_k": -0.2226493652139619,
+            "max_absolute_error_k": 0.39443596243531154,
+            "elements": 19,
+            "p95_absolute_k": 0.3756192872321523,
+            "p99_absolute_k": 0.39067262739467973
+          },
+          "last_finite_state": {
+            "rmse_k": 0.24365154895474497,
+            "mae_k": 0.2226493652139619,
+            "bias_k": -0.2226493652139619,
+            "max_absolute_error_k": 0.39443596243531154,
+            "elements": 19,
+            "p95_absolute_k": 0.3756192872321523,
+            "p99_absolute_k": 0.39067262739467973
+          }
+        },
+        "surface": {
+          "whole_trajectory": {
+            "rmse_k": 0.33230653313561537,
+            "mae_k": 0.2557838687660684,
+            "bias_k": -0.11416435494021986,
+            "max_absolute_error_k": 1.1547821108507534,
+            "elements": 1315,
+            "p95_absolute_k": 0.6853933976753529,
+            "p99_absolute_k": 0.8617151019255705
+          },
+          "terminal": {
+            "rmse_k": 0.5332552944287627,
+            "mae_k": 0.5332552944287627,
+            "bias_k": -0.5332552944287627,
+            "max_absolute_error_k": 0.5332552944287627,
+            "elements": 1,
+            "p95_absolute_k": 0.5332552944287627,
+            "p99_absolute_k": 0.5332552944287627
+          },
+          "last_finite_state": {
+            "rmse_k": 0.5332552944287627,
+            "mae_k": 0.5332552944287627,
+            "bias_k": -0.5332552944287627,
+            "max_absolute_error_k": 0.5332552944287627,
+            "elements": 1,
+            "p95_absolute_k": 0.5332552944287627,
+            "p99_absolute_k": 0.5332552944287627
+          }
+        },
+        "bottom": {
+          "whole_trajectory": {
+            "rmse_k": 3.5652990750849516,
+            "mae_k": 2.6789642768286197,
+            "bias_k": 2.6447695298449836,
+            "max_absolute_error_k": 7.36065254212339,
+            "elements": 1315,
+            "p95_absolute_k": 6.702821996820585,
+            "p99_absolute_k": 7.199537674668728
+          },
+          "terminal": {
+            "rmse_k": 2.234445829805807,
+            "mae_k": 2.234445829805807,
+            "bias_k": 2.234445829805807,
+            "max_absolute_error_k": 2.234445829805807,
+            "elements": 1,
+            "p95_absolute_k": 2.234445829805807,
+            "p99_absolute_k": 2.234445829805807
+          },
+          "last_finite_state": {
+            "rmse_k": 2.234445829805807,
+            "mae_k": 2.234445829805807,
+            "bias_k": 2.234445829805807,
+            "max_absolute_error_k": 2.234445829805807,
+            "elements": 1,
+            "p95_absolute_k": 2.234445829805807,
+            "p99_absolute_k": 2.234445829805807
+          }
+        },
+        "soil": {
+          "whole_trajectory": {
+            "rmse_k": 1.0226607194429025,
+            "mae_k": 0.6295563135236228,
+            "bias_k": 0.35973299367106665,
+            "max_absolute_error_k": 7.36065254212339,
+            "elements": 539150,
+            "p95_absolute_k": 2.523670744678143,
+            "p99_absolute_k": 3.440552715829022
+          },
+          "terminal": {
+            "rmse_k": 1.6277546658964366,
+            "mae_k": 1.268161409249577,
+            "bias_k": 1.140037607538939,
+            "max_absolute_error_k": 4.276313078729558,
+            "elements": 410,
+            "p95_absolute_k": 2.711052383692495,
+            "p99_absolute_k": 3.785690420069669
+          },
+          "last_finite_state": {
+            "rmse_k": 1.6277546658964366,
+            "mae_k": 1.268161409249577,
+            "bias_k": 1.140037607538939,
+            "max_absolute_error_k": 4.276313078729558,
+            "elements": 410,
+            "p95_absolute_k": 2.711052383692495,
+            "p99_absolute_k": 3.785690420069669
+          }
+        }
+      },
+      "bottom_vs_13_deg_c": {
+        "rmse_k": 3.5652990750849516,
+        "mae_k": 2.6789642768286197,
+        "bias_k": 2.6447695298449836,
+        "max_absolute_error_k": 7.36065254212339,
+        "elements": 1315,
+        "p95_absolute_k": 6.702821996820585,
+        "p99_absolute_k": 7.199537674668728
+      },
+      "temperature_range_deg_c": [
+        8.215076678817956,
+        50.91182076281264
+      ],
+      "outside_observed_reference_range_count": 3,
+      "range_diagnostic_note": "outside reference range is diagnostic, not a physical acceptability threshold",
+      "maximum_error_location": {
+        "time_h": 8455.0,
+        "depth_m": 3.74,
+        "reference_deg_c": 13.0,
+        "prediction_deg_c": 20.36065254212339,
+        "signed_error_k": 7.36065254212339
+      },
+      "asphalt_gradient": {
+        "rmse_k_per_m": 3.448300847115794,
+        "maximum_absolute_error_k_per_m": 24.140825657204232,
+        "method": "finite difference within source asphalt nodes; not heat flux"
+      },
+      "spatial_extrema_count": {
+        "prediction": 23089,
+        "reference": 2088,
+        "roundoff_screen_k": 1e-09,
+        "interpretation": "diagnostic only; no automatic physical rejection"
+      },
+      "max_hourly_change_k": {
+        "prediction": 5.823965847577469,
+        "reference": 5.919395315832389
+      },
+      "deep_soil_mean_bias_k": 0.35973299367106665,
+      "error_trend_diagnostics": {
+        "block_steps": 24,
+        "first_block_global_rmse_k": 0.03798893330734162,
+        "last_block_global_rmse_k": 1.4713310633983043,
+        "first_block_asphalt_rmse_k": 0.07739776618426866,
+        "last_block_asphalt_rmse_k": 0.38542731681967324,
+        "note": "descriptive early/late pooled errors, not proof of long-term stability"
+      }
+    },
+    "bottom_bc": {
+      "completed_steps": 1315,
+      "requested_steps": 1315,
+      "initial_excluded": true,
+      "requested_endpoint_reached": true,
+      "regions": {
+        "global": {
+          "whole_trajectory": {
+            "rmse_k": 0.9066123165428915,
+            "mae_k": 0.5478164568091156,
+            "bias_k": 0.24092468477712903,
+            "max_absolute_error_k": 5.0637186675981525,
+            "elements": 673280,
+            "p95_absolute_k": 2.343744653882145,
+            "p99_absolute_k": 3.133863220512009
+          },
+          "terminal": {
+            "rmse_k": 1.4653555540978624,
+            "mae_k": 1.0987258673825044,
+            "bias_k": 0.8309392625708159,
+            "max_absolute_error_k": 4.209013704089468,
+            "elements": 512,
+            "p95_absolute_k": 2.706450122221191,
+            "p99_absolute_k": 3.5257939398605633
+          },
+          "last_finite_state": {
+            "rmse_k": 1.4653555540978624,
+            "mae_k": 1.0987258673825044,
+            "bias_k": 0.8309392625708159,
+            "max_absolute_error_k": 4.209013704089468,
+            "elements": 512,
+            "p95_absolute_k": 2.706450122221191,
+            "p99_absolute_k": 3.5257939398605633
+          }
+        },
+        "asphalt": {
+          "whole_trajectory": {
+            "rmse_k": 0.27194878135472417,
+            "mae_k": 0.20941202723163793,
+            "bias_k": -0.1162049059616464,
+            "max_absolute_error_k": 1.6262361508576895,
+            "elements": 32875,
+            "p95_absolute_k": 0.5256224310964291,
+            "p99_absolute_k": 0.7656210951733031
+          },
+          "terminal": {
+            "rmse_k": 0.34724071648824817,
+            "mae_k": 0.3191361779822976,
+            "bias_k": -0.3191361779822976,
+            "max_absolute_error_k": 0.5391971051581912,
+            "elements": 25,
+            "p95_absolute_k": 0.5348309547378448,
+            "p99_absolute_k": 0.5389238590182839
+          },
+          "last_finite_state": {
+            "rmse_k": 0.34724071648824817,
+            "mae_k": 0.3191361779822976,
+            "bias_k": -0.3191361779822976,
+            "max_absolute_error_k": 0.5391971051581912,
+            "elements": 25,
+            "p95_absolute_k": 0.5348309547378448,
+            "p99_absolute_k": 0.5389238590182839
+          }
+        },
+        "SMA": {
+          "whole_trajectory": {
+            "rmse_k": 0.2898244586374434,
+            "mae_k": 0.2276968228245128,
+            "bias_k": -0.13033247234481316,
+            "max_absolute_error_k": 1.1992204566863407,
+            "elements": 7890,
+            "p95_absolute_k": 0.5701890171413103,
+            "p99_absolute_k": 0.7617967025913598
+          },
+          "terminal": {
+            "rmse_k": 0.5134807343664372,
+            "mae_k": 0.5128399763959844,
+            "bias_k": -0.5128399763959844,
+            "max_absolute_error_k": 0.5391971051581912,
+            "elements": 6,
+            "p95_absolute_k": 0.5389124737624544,
+            "p99_absolute_k": 0.5391401788790439
+          },
+          "last_finite_state": {
+            "rmse_k": 0.5134807343664372,
+            "mae_k": 0.5128399763959844,
+            "bias_k": -0.5128399763959844,
+            "max_absolute_error_k": 0.5391971051581912,
+            "elements": 6,
+            "p95_absolute_k": 0.5389124737624544,
+            "p99_absolute_k": 0.5391401788790439
+          }
+        },
+        "AC": {
+          "whole_trajectory": {
+            "rmse_k": 0.26605442568066157,
+            "mae_k": 0.2036378812549406,
+            "bias_k": -0.11174356920906744,
+            "max_absolute_error_k": 1.6262361508576895,
+            "elements": 24985,
+            "p95_absolute_k": 0.5095550537477571,
+            "p99_absolute_k": 0.7690143838377451
+          },
+          "terminal": {
+            "rmse_k": 0.274574128835416,
+            "mae_k": 0.257966557430607,
+            "bias_k": -0.257966557430607,
+            "max_absolute_error_k": 0.4283960923741219,
+            "elements": 19,
+            "p95_absolute_k": 0.39660036250044906,
+            "p99_absolute_k": 0.4220369463993874
+          },
+          "last_finite_state": {
+            "rmse_k": 0.274574128835416,
+            "mae_k": 0.257966557430607,
+            "bias_k": -0.257966557430607,
+            "max_absolute_error_k": 0.4283960923741219,
+            "elements": 19,
+            "p95_absolute_k": 0.39660036250044906,
+            "p99_absolute_k": 0.4220369463993874
+          }
+        },
+        "surface": {
+          "whole_trajectory": {
+            "rmse_k": 0.316787881223515,
+            "mae_k": 0.24538781606825885,
+            "bias_k": -0.11064087914349492,
+            "max_absolute_error_k": 1.1992204566863407,
+            "elements": 1315,
+            "p95_absolute_k": 0.648780781270317,
+            "p99_absolute_k": 0.819031417258153
+          },
+          "terminal": {
+            "rmse_k": 0.5157939708323482,
+            "mae_k": 0.5157939708323482,
+            "bias_k": -0.5157939708323482,
+            "max_absolute_error_k": 0.5157939708323482,
+            "elements": 1,
+            "p95_absolute_k": 0.5157939708323482,
+            "p99_absolute_k": 0.5157939708323482
+          },
+          "last_finite_state": {
+            "rmse_k": 0.5157939708323482,
+            "mae_k": 0.5157939708323482,
+            "bias_k": -0.5157939708323482,
+            "max_absolute_error_k": 0.5157939708323482,
+            "elements": 1,
+            "p95_absolute_k": 0.5157939708323482,
+            "p99_absolute_k": 0.5157939708323482
+          }
+        },
+        "bottom": {
+          "whole_trajectory": {
+            "rmse_k": 1.7459602474900748e-07,
+            "mae_k": 1.7459602474900748e-07,
+            "bias_k": 1.7459602474900748e-07,
+            "max_absolute_error_k": 1.7459602474900748e-07,
+            "elements": 1315,
+            "p95_absolute_k": 1.7459602474900748e-07,
+            "p99_absolute_k": 1.7459602474900748e-07
+          },
+          "terminal": {
+            "rmse_k": 1.7459602474900748e-07,
+            "mae_k": 1.7459602474900748e-07,
+            "bias_k": 1.7459602474900748e-07,
+            "max_absolute_error_k": 1.7459602474900748e-07,
+            "elements": 1,
+            "p95_absolute_k": 1.7459602474900748e-07,
+            "p99_absolute_k": 1.7459602474900748e-07
+          },
+          "last_finite_state": {
+            "rmse_k": 1.7459602474900748e-07,
+            "mae_k": 1.7459602474900748e-07,
+            "bias_k": 1.7459602474900748e-07,
+            "max_absolute_error_k": 1.7459602474900748e-07,
+            "elements": 1,
+            "p95_absolute_k": 1.7459602474900748e-07,
+            "p99_absolute_k": 1.7459602474900748e-07
+          }
+        },
+        "soil": {
+          "whole_trajectory": {
+            "rmse_k": 1.0021132433151778,
+            "mae_k": 0.6217627106144952,
+            "bias_k": 0.3558357329350109,
+            "max_absolute_error_k": 5.0637186675981525,
+            "elements": 539150,
+            "p95_absolute_k": 2.4912438418524983,
+            "p99_absolute_k": 3.3152993404934827
+          },
+          "terminal": {
+            "rmse_k": 1.6226669468599717,
+            "mae_k": 1.2662401506280716,
+            "bias_k": 1.1434880116550992,
+            "max_absolute_error_k": 4.209013704089468,
+            "elements": 410,
+            "p95_absolute_k": 2.7108244633681324,
+            "p99_absolute_k": 3.6957900357917928
+          },
+          "last_finite_state": {
+            "rmse_k": 1.6226669468599717,
+            "mae_k": 1.2662401506280716,
+            "bias_k": 1.1434880116550992,
+            "max_absolute_error_k": 4.209013704089468,
+            "elements": 410,
+            "p95_absolute_k": 2.7108244633681324,
+            "p99_absolute_k": 3.6957900357917928
+          }
+        }
+      },
+      "bottom_vs_13_deg_c": {
+        "rmse_k": 1.7459602474900748e-07,
+        "mae_k": 1.7459602474900748e-07,
+        "bias_k": 1.7459602474900748e-07,
+        "max_absolute_error_k": 1.7459602474900748e-07,
+        "elements": 1315,
+        "p95_absolute_k": 1.7459602474900748e-07,
+        "p99_absolute_k": 1.7459602474900748e-07
+      },
+      "temperature_range_deg_c": [
+        8.224071547100218,
+        50.90977725006063
+      ],
+      "outside_observed_reference_range_count": 3,
+      "range_diagnostic_note": "outside reference range is diagnostic, not a physical acceptability threshold",
+      "maximum_error_location": {
+        "time_h": 8456.0,
+        "depth_m": 3.7034050880626226,
+        "reference_deg_c": 13.183522512921666,
+        "prediction_deg_c": 18.24724118051982,
+        "signed_error_k": 5.0637186675981525
+      },
+      "asphalt_gradient": {
+        "rmse_k_per_m": 3.237015990322925,
+        "maximum_absolute_error_k_per_m": 21.684164696280277,
+        "method": "finite difference within source asphalt nodes; not heat flux"
+      },
+      "spatial_extrema_count": {
+        "prediction": 22380,
+        "reference": 2088,
+        "roundoff_screen_k": 1e-09,
+        "interpretation": "diagnostic only; no automatic physical rejection"
+      },
+      "max_hourly_change_k": {
+        "prediction": 5.824078638865728,
+        "reference": 5.919395315832389
+      },
+      "deep_soil_mean_bias_k": 0.3558357329350109,
+      "error_trend_diagnostics": {
+        "block_steps": 24,
+        "first_block_global_rmse_k": 0.03786417273627231,
+        "last_block_global_rmse_k": 1.4665115047261774,
+        "first_block_asphalt_rmse_k": 0.0774425657142793,
+        "last_block_asphalt_rmse_k": 0.40330968800893185,
+        "note": "descriptive early/late pooled errors, not proof of long-term stability"
+      }
+    }
+  },
+  "annual_failures": [
+    {
+      "case_id": "E6_6_s0",
+      "method": "raw",
+      "failure": {
+        "step": 5026,
+        "reason": "nonfinite model output; no clipping or truth reset",
+        "nan_count": 512,
+        "inf_count": 0
+      }
+    },
+    {
+      "case_id": "E6_6_s0",
+      "method": "bottom_bc",
+      "failure": {
+        "step": 5039,
+        "reason": "nonfinite model output; no clipping or truth reset",
+        "nan_count": 512,
+        "inf_count": 0
+      }
+    }
+  ],
+  "physical_diagnostics": {
+    "E6-5_teacher_forcing": {
+      "regions": {
+        "global": {
+          "rmse_k": 0.015097173671394437,
+          "mae_k": 0.007090870109281072,
+          "bias_k": 0.0004514897099079485,
+          "max_absolute_error_k": 0.6238827970847396,
+          "elements": 673280,
+          "p95_absolute_k": 0.019860242208077666,
+          "p99_absolute_k": 0.06256253804733171
+        },
+        "asphalt": {
+          "rmse_k": 0.05542791091536957,
+          "mae_k": 0.033291383071237725,
+          "bias_k": 0.001165800557691285,
+          "max_absolute_error_k": 0.6238827970847396,
+          "elements": 32875,
+          "p95_absolute_k": 0.1240190260983656,
+          "p99_absolute_k": 0.20397663333946547
+        },
+        "SMA": {
+          "rmse_k": 0.06860306210786818,
+          "mae_k": 0.044533977555013766,
+          "bias_k": 6.996635581089906e-05,
+          "max_absolute_error_k": 0.6238827970847396,
+          "elements": 7890,
+          "p95_absolute_k": 0.15085316835302007,
+          "p99_absolute_k": 0.23238102071382555
+        },
+        "AC": {
+          "rmse_k": 0.050559007697414685,
+          "mae_k": 0.029741090076361085,
+          "bias_k": 0.0015118534635482491,
+          "max_absolute_error_k": 0.5101298844309987,
+          "elements": 24985,
+          "p95_absolute_k": 0.11387050772058836,
+          "p99_absolute_k": 0.1855268633198548
+        },
+        "surface": {
+          "rmse_k": 0.06957114261348768,
+          "mae_k": 0.04665588742452132,
+          "bias_k": -0.0006157197383858148,
+          "max_absolute_error_k": 0.615907513798426,
+          "elements": 1315,
+          "p95_absolute_k": 0.15208803206105442,
+          "p99_absolute_k": 0.23036591682701277
+        },
+        "bottom": {
+          "rmse_k": 0.0184570893836153,
+          "mae_k": 0.012076056940507972,
+          "bias_k": -0.0012903250347534529,
+          "max_absolute_error_k": 0.1159420363198862,
+          "elements": 1315,
+          "p95_absolute_k": 0.03990149710402715,
+          "p99_absolute_k": 0.05731892837620465
+        },
+        "soil": {
+          "rmse_k": 0.00623203233962341,
+          "mae_k": 0.004746440534797408,
+          "bias_k": 0.0010357623774098293,
+          "max_absolute_error_k": 0.1159420363198862,
+          "elements": 539150,
+          "p95_absolute_k": 0.011751060325453632,
+          "p99_absolute_k": 0.01777675821061174
+        }
+      },
+      "soil_fraction_of_total_squared_error": 0.13645265503210668,
+      "temperature_range_deg_c": [
+        8.660053476219629,
+        51.163180413917246
+      ],
+      "first24_global_rmse_k": 0.01081376022330391,
+      "last24_global_rmse_k": 0.013753774882790096,
+      "known_8553": {
+        "time_h": 8553,
+        "depth_m": 0.0073189823874755386,
+        "reference_deg_c": 26.525295057614613,
+        "prediction_deg_c": 25.901412260529874,
+        "error_k": -0.6238827970847396,
+        "weather_previous_and_current": {
+          "air_temperature": [
+            11.77,
+            9.31
+          ],
+          "wind_speed": [
+            1.231665539,
+            1.350296264
+          ],
+          "solar_radiation": [
+            308.7288889,
+            149.9733333
+          ]
+        },
+        "weather_units": {
+          "air_temperature": "degC",
+          "wind_speed": "m/s",
+          "solar_radiation": "W/m^2"
+        }
+      },
+      "spatial_extrema": {
+        "prediction": 2191,
+        "reference": 2088,
+        "roundoff_screen_k": 1e-09,
+        "interpretation": "diagnostic only; no automatic physical rejection"
+      },
+      "asphalt_gradient": {
+        "rmse_k_per_m": 0.7236763512625969,
+        "maximum_absolute_error_k_per_m": 8.458370477874269,
+        "method": "finite difference within source asphalt nodes; not heat flux"
+      },
+      "maximum_error": {
+        "time_h": 8553.0,
+        "depth_m": 0.0073189823874755386,
+        "reference_deg_c": 26.525295057614613,
+        "prediction_deg_c": 25.901412260529874,
+        "signed_error_k": -0.6238827970847396
+      },
+      "daily_features": [
+        {
+          "depth_m": 0.0,
+          "complete_24h_blocks": 54,
+          "amplitude_bias_k": 0.0319712571382459,
+          "amplitude_mae_k": 0.07494844727361845,
+          "reference_mean_amplitude_k": 20.949868839785186,
+          "peak_time_mae_h": 0.0,
+          "peak_within_1h_fraction": 1.0
+        },
+        {
+          "depth_m": 0.021956947162426615,
+          "complete_24h_blocks": 54,
+          "amplitude_bias_k": 0.06359648139169981,
+          "amplitude_mae_k": 0.10078652756260993,
+          "reference_mean_amplitude_k": 18.0423096581215,
+          "peak_time_mae_h": 0.0,
+          "peak_within_1h_fraction": 1.0
+        },
+        {
+          "depth_m": 0.10246575342465754,
+          "complete_24h_blocks": 54,
+          "amplitude_bias_k": 0.05982473936227281,
+          "amplitude_mae_k": 0.09812438040839255,
+          "reference_mean_amplitude_k": 10.60551802491665,
+          "peak_time_mae_h": 0.018518518518518517,
+          "peak_within_1h_fraction": 1.0
+        },
+        {
+          "depth_m": 0.17565557729941292,
+          "complete_24h_blocks": 54,
+          "amplitude_bias_k": 0.05259884829869782,
+          "amplitude_mae_k": 0.07201172493157461,
+          "reference_mean_amplitude_k": 7.09743321183526,
+          "peak_time_mae_h": 0.037037037037037035,
+          "peak_within_1h_fraction": 1.0
+        }
+      ],
+      "chronological_blocks_up_to_168h": [
+        {
+          "first_target_h": 7447,
+          "last_target_h": 7614,
+          "global": 0.015330827106968644,
+          "asphalt": 0.0570006294301019,
+          "SMA": 0.0697242111518383,
+          "AC": 0.052344003909973034,
+          "surface": 0.06771171507962205,
+          "bottom": 0.0152349109572962,
+          "soil": 0.005873343708341357
+        },
+        {
+          "first_target_h": 7615,
+          "last_target_h": 7782,
+          "global": 0.014705503667461402,
+          "asphalt": 0.05710730227378522,
+          "SMA": 0.06751707966064953,
+          "AC": 0.053400060639292354,
+          "surface": 0.06546013915074882,
+          "bottom": 0.014114323921835701,
+          "soil": 0.005081176961911934
+        },
+        {
+          "first_target_h": 7783,
+          "last_target_h": 7950,
+          "global": 0.01615155891177703,
+          "asphalt": 0.06086393624772163,
+          "SMA": 0.07528685337660077,
+          "AC": 0.05553652503252128,
+          "surface": 0.07249346615062956,
+          "bottom": 0.02074318269672379,
+          "soil": 0.007044832636278626
+        },
+        {
+          "first_target_h": 7951,
+          "last_target_h": 8118,
+          "global": 0.01532639496151759,
+          "asphalt": 0.05808512065602666,
+          "SMA": 0.07348798362872504,
+          "AC": 0.05228672399362999,
+          "surface": 0.07400861346586611,
+          "bottom": 0.017972530633445685,
+          "soil": 0.00590905084667388
+        },
+        {
+          "first_target_h": 8119,
+          "last_target_h": 8286,
+          "global": 0.012492064198492308,
+          "asphalt": 0.043650084495924495,
+          "SMA": 0.05543998491703408,
+          "AC": 0.03919700266932874,
+          "surface": 0.05690832904585358,
+          "bottom": 0.018087454301081596,
+          "soil": 0.005940490777910427
+        },
+        {
+          "first_target_h": 8287,
+          "last_target_h": 8454,
+          "global": 0.012357761992076895,
+          "asphalt": 0.0416680518754858,
+          "SMA": 0.05347363499263431,
+          "AC": 0.037168949860915304,
+          "surface": 0.057320353435937624,
+          "bottom": 0.019175633807783615,
+          "soil": 0.006221358610466378
+        },
+        {
+          "first_target_h": 8455,
+          "last_target_h": 8622,
+          "global": 0.0203018762997373,
+          "asphalt": 0.07742628864381482,
+          "SMA": 0.09636478315320947,
+          "AC": 0.07039502290117897,
+          "surface": 0.10095320130693879,
+          "bottom": 0.018969604654822465,
+          "soil": 0.006843847876741508
+        },
+        {
+          "first_target_h": 8623,
+          "last_target_h": 8761,
+          "global": 0.011843915405137209,
+          "asphalt": 0.03153309484548373,
+          "SMA": 0.0369695588330663,
+          "AC": 0.02960966421314385,
+          "surface": 0.043525347185101246,
+          "bottom": 0.022722669535004594,
+          "soil": 0.006804392480730584
+        }
+      ]
+    },
+    "E6-5_raw": {
+      "regions": {
+        "global": {
+          "rmse_k": 0.9244813168552631,
+          "mae_k": 0.5531766942008776,
+          "bias_k": 0.2457421358210359,
+          "max_absolute_error_k": 7.36065254212339,
+          "elements": 673280,
+          "p95_absolute_k": 2.370870581308194,
+          "p99_absolute_k": 3.2369616766091722
+        },
+        "asphalt": {
+          "rmse_k": 0.2697489377954274,
+          "mae_k": 0.2077123420612716,
+          "bias_k": -0.10020070049486109,
+          "max_absolute_error_k": 1.625329555334826,
+          "elements": 32875,
+          "p95_absolute_k": 0.5257709170197845,
+          "p99_absolute_k": 0.7790838225004261
+        },
+        "SMA": {
+          "rmse_k": 0.2949101958813036,
+          "mae_k": 0.23257613712458075,
+          "bias_k": -0.12114866685381663,
+          "max_absolute_error_k": 1.1547821108507534,
+          "elements": 7890,
+          "p95_absolute_k": 0.5847399255643978,
+          "p99_absolute_k": 0.7905224003675803
+        },
+        "AC": {
+          "rmse_k": 0.26130040125611637,
+          "mae_k": 0.19986061730443713,
+          "bias_k": -0.09358555322361198,
+          "max_absolute_error_k": 1.625329555334826,
+          "elements": 24985,
+          "p95_absolute_k": 0.5050888963961782,
+          "p99_absolute_k": 0.7712590362766919
+        },
+        "surface": {
+          "rmse_k": 0.3323065331356153,
+          "mae_k": 0.2557838687660684,
+          "bias_k": -0.11416435494021986,
+          "max_absolute_error_k": 1.1547821108507534,
+          "elements": 1315,
+          "p95_absolute_k": 0.6853933976753529,
+          "p99_absolute_k": 0.8617151019255705
+        },
+        "bottom": {
+          "rmse_k": 3.565299075084951,
+          "mae_k": 2.6789642768286197,
+          "bias_k": 2.6447695298449836,
+          "max_absolute_error_k": 7.36065254212339,
+          "elements": 1315,
+          "p95_absolute_k": 6.702821996820585,
+          "p99_absolute_k": 7.199537674668728
+        },
+        "soil": {
+          "rmse_k": 1.0226607194429025,
+          "mae_k": 0.6295563135236228,
+          "bias_k": 0.35973299367106654,
+          "max_absolute_error_k": 7.36065254212339,
+          "elements": 539150,
+          "p95_absolute_k": 2.523670744678143,
+          "p99_absolute_k": 3.440552715829022
+        }
+      },
+      "soil_fraction_of_total_squared_error": 0.979897767180753,
+      "temperature_range_deg_c": [
+        8.215076678817956,
+        50.91182076281264
+      ],
+      "first24_global_rmse_k": 0.03798893330734162,
+      "last24_global_rmse_k": 1.4713310633983043,
+      "known_8553": {
+        "time_h": 8553,
+        "depth_m": 0.0073189823874755386,
+        "reference_deg_c": 26.525295057614613,
+        "prediction_deg_c": 25.382539160624695,
+        "error_k": -1.142755896989918,
+        "weather_previous_and_current": {
+          "air_temperature": [
+            11.77,
+            9.31
+          ],
+          "wind_speed": [
+            1.231665539,
+            1.350296264
+          ],
+          "solar_radiation": [
+            308.7288889,
+            149.9733333
+          ]
+        },
+        "weather_units": {
+          "air_temperature": "degC",
+          "wind_speed": "m/s",
+          "solar_radiation": "W/m^2"
+        }
+      },
+      "spatial_extrema": {
+        "prediction": 23089,
+        "reference": 2088,
+        "roundoff_screen_k": 1e-09,
+        "interpretation": "diagnostic only; no automatic physical rejection"
+      },
+      "asphalt_gradient": {
+        "rmse_k_per_m": 3.448300847115794,
+        "maximum_absolute_error_k_per_m": 24.140825657204232,
+        "method": "finite difference within source asphalt nodes; not heat flux"
+      },
+      "maximum_error": {
+        "time_h": 8455.0,
+        "depth_m": 3.74,
+        "reference_deg_c": 13.0,
+        "prediction_deg_c": 20.36065254212339,
+        "signed_error_k": 7.36065254212339
+      },
+      "daily_features": [
+        {
+          "depth_m": 0.0,
+          "complete_24h_blocks": 54,
+          "amplitude_bias_k": -0.24079879736636442,
+          "amplitude_mae_k": 0.28844670336543926,
+          "reference_mean_amplitude_k": 20.949868839785186,
+          "peak_time_mae_h": 0.42592592592592593,
+          "peak_within_1h_fraction": 0.9814814814814815
+        },
+        {
+          "depth_m": 0.021956947162426615,
+          "complete_24h_blocks": 54,
+          "amplitude_bias_k": -0.11839775993574089,
+          "amplitude_mae_k": 0.20301170959845974,
+          "reference_mean_amplitude_k": 18.0423096581215,
+          "peak_time_mae_h": 0.42592592592592593,
+          "peak_within_1h_fraction": 0.9814814814814815
+        },
+        {
+          "depth_m": 0.10246575342465754,
+          "complete_24h_blocks": 54,
+          "amplitude_bias_k": -0.08287717363734295,
+          "amplitude_mae_k": 0.26175833290907513,
+          "reference_mean_amplitude_k": 10.60551802491665,
+          "peak_time_mae_h": 0.16666666666666666,
+          "peak_within_1h_fraction": 1.0
+        },
+        {
+          "depth_m": 0.17565557729941292,
+          "complete_24h_blocks": 54,
+          "amplitude_bias_k": -0.12059242165449643,
+          "amplitude_mae_k": 0.21363100274251387,
+          "reference_mean_amplitude_k": 7.09743321183526,
+          "peak_time_mae_h": 0.14814814814814814,
+          "peak_within_1h_fraction": 1.0
+        }
+      ],
+      "chronological_blocks_up_to_168h": [
+        {
+          "first_target_h": 7447,
+          "last_target_h": 7614,
+          "global": 0.14234818644008027,
+          "asphalt": 0.19109172653717224,
+          "SMA": 0.18338091200279766,
+          "AC": 0.19346288171827805,
+          "surface": 0.16535521642615017,
+          "bottom": 0.09569889371918297,
+          "soil": 0.13867702415211702
+        },
+        {
+          "first_target_h": 7615,
+          "last_target_h": 7782,
+          "global": 0.283083185908159,
+          "asphalt": 0.1849690866108441,
+          "SMA": 0.17567945043173983,
+          "AC": 0.1878072162754108,
+          "surface": 0.1690582033240606,
+          "bottom": 0.20441747863612877,
+          "soil": 0.3041412942491232
+        },
+        {
+          "first_target_h": 7783,
+          "last_target_h": 7950,
+          "global": 0.47784830229342595,
+          "asphalt": 0.25022872067114094,
+          "SMA": 0.24878574300772804,
+          "AC": 0.25068267219885926,
+          "surface": 0.2424213489743846,
+          "bottom": 0.684926644494176,
+          "soil": 0.5180067027042111
+        },
+        {
+          "first_target_h": 7951,
+          "last_target_h": 8118,
+          "global": 0.6488410092248059,
+          "asphalt": 0.30144803605006365,
+          "SMA": 0.3260231711785304,
+          "AC": 0.2932599271069932,
+          "surface": 0.32464623318346136,
+          "bottom": 1.662933397982004,
+          "soil": 0.7025039555436984
+        },
+        {
+          "first_target_h": 8119,
+          "last_target_h": 8286,
+          "global": 0.8568044548579338,
+          "asphalt": 0.31196432190259704,
+          "SMA": 0.3061294850342208,
+          "AC": 0.31378436141131066,
+          "surface": 0.3314515887922122,
+          "bottom": 3.861310147027459,
+          "soil": 0.9392341424053635
+        },
+        {
+          "first_target_h": 8287,
+          "last_target_h": 8454,
+          "global": 1.1807219402090028,
+          "asphalt": 0.20772204553836723,
+          "SMA": 0.301009052050885,
+          "AC": 0.167814513607114,
+          "surface": 0.3952077986769605,
+          "bottom": 6.16793409587797,
+          "soil": 1.3153292443352211
+        },
+        {
+          "first_target_h": 8455,
+          "last_target_h": 8622,
+          "global": 1.4015295726698007,
+          "asphalt": 0.3536224138144981,
+          "SMA": 0.3568325714536787,
+          "AC": 0.3526026080222933,
+          "surface": 0.42769428823909195,
+          "bottom": 5.724374775743647,
+          "soil": 1.557525323704846
+        },
+        {
+          "first_target_h": 8623,
+          "last_target_h": 8761,
+          "global": 1.4943291915096018,
+          "asphalt": 0.31060398005149575,
+          "SMA": 0.4060781624404302,
+          "AC": 0.27361844029594923,
+          "surface": 0.48584702753334036,
+          "bottom": 3.5606334373974287,
+          "soil": 1.657998238469421
+        }
+      ]
+    },
+    "E6-5_bottom_bc": {
+      "regions": {
+        "global": {
+          "rmse_k": 0.9066123165428916,
+          "mae_k": 0.5478164568091156,
+          "bias_k": 0.24092468477712906,
+          "max_absolute_error_k": 5.0637186675981525,
+          "elements": 673280,
+          "p95_absolute_k": 2.343744653882145,
+          "p99_absolute_k": 3.133863220512009
+        },
+        "asphalt": {
+          "rmse_k": 0.27194878135472417,
+          "mae_k": 0.20941202723163796,
+          "bias_k": -0.1162049059616464,
+          "max_absolute_error_k": 1.6262361508576895,
+          "elements": 32875,
+          "p95_absolute_k": 0.5256224310964291,
+          "p99_absolute_k": 0.7656210951733031
+        },
+        "SMA": {
+          "rmse_k": 0.2898244586374434,
+          "mae_k": 0.2276968228245128,
+          "bias_k": -0.1303324723448131,
+          "max_absolute_error_k": 1.1992204566863407,
+          "elements": 7890,
+          "p95_absolute_k": 0.5701890171413103,
+          "p99_absolute_k": 0.7617967025913598
+        },
+        "AC": {
+          "rmse_k": 0.26605442568066157,
+          "mae_k": 0.2036378812549406,
+          "bias_k": -0.11174356920906744,
+          "max_absolute_error_k": 1.6262361508576895,
+          "elements": 24985,
+          "p95_absolute_k": 0.5095550537477571,
+          "p99_absolute_k": 0.7690143838377451
+        },
+        "surface": {
+          "rmse_k": 0.316787881223515,
+          "mae_k": 0.24538781606825885,
+          "bias_k": -0.11064087914349492,
+          "max_absolute_error_k": 1.1992204566863407,
+          "elements": 1315,
+          "p95_absolute_k": 0.648780781270317,
+          "p99_absolute_k": 0.819031417258153
+        },
+        "bottom": {
+          "rmse_k": 1.7459602474900735e-07,
+          "mae_k": 1.7459602474900748e-07,
+          "bias_k": 1.7459602474900748e-07,
+          "max_absolute_error_k": 1.7459602474900748e-07,
+          "elements": 1315,
+          "p95_absolute_k": 1.7459602474900748e-07,
+          "p99_absolute_k": 1.7459602474900748e-07
+        },
+        "soil": {
+          "rmse_k": 1.0021132433151778,
+          "mae_k": 0.6217627106144952,
+          "bias_k": 0.3558357329350109,
+          "max_absolute_error_k": 5.0637186675981525,
+          "elements": 539150,
+          "p95_absolute_k": 2.4912438418524983,
+          "p99_absolute_k": 3.3152993404934827
+        }
+      },
+      "soil_fraction_of_total_squared_error": 0.978372572579776,
+      "temperature_range_deg_c": [
+        8.224071547100218,
+        50.90977725006063
+      ],
+      "first24_global_rmse_k": 0.0378641727362723,
+      "last24_global_rmse_k": 1.4665115047261774,
+      "known_8553": {
+        "time_h": 8553,
+        "depth_m": 0.0073189823874755386,
+        "reference_deg_c": 26.525295057614613,
+        "prediction_deg_c": 25.333801002358918,
+        "error_k": -1.1914940552556956,
+        "weather_previous_and_current": {
+          "air_temperature": [
+            11.77,
+            9.31
+          ],
+          "wind_speed": [
+            1.231665539,
+            1.350296264
+          ],
+          "solar_radiation": [
+            308.7288889,
+            149.9733333
+          ]
+        },
+        "weather_units": {
+          "air_temperature": "degC",
+          "wind_speed": "m/s",
+          "solar_radiation": "W/m^2"
+        }
+      },
+      "spatial_extrema": {
+        "prediction": 22380,
+        "reference": 2088,
+        "roundoff_screen_k": 1e-09,
+        "interpretation": "diagnostic only; no automatic physical rejection"
+      },
+      "asphalt_gradient": {
+        "rmse_k_per_m": 3.237015990322925,
+        "maximum_absolute_error_k_per_m": 21.684164696280277,
+        "method": "finite difference within source asphalt nodes; not heat flux"
+      },
+      "maximum_error": {
+        "time_h": 8456.0,
+        "depth_m": 3.7034050880626226,
+        "reference_deg_c": 13.183522512921666,
+        "prediction_deg_c": 18.24724118051982,
+        "signed_error_k": 5.0637186675981525
+      },
+      "daily_features": [
+        {
+          "depth_m": 0.0,
+          "complete_24h_blocks": 54,
+          "amplitude_bias_k": -0.21686451199694418,
+          "amplitude_mae_k": 0.26675457049425233,
+          "reference_mean_amplitude_k": 20.949868839785186,
+          "peak_time_mae_h": 0.42592592592592593,
+          "peak_within_1h_fraction": 0.9814814814814815
+        },
+        {
+          "depth_m": 0.021956947162426615,
+          "complete_24h_blocks": 54,
+          "amplitude_bias_k": -0.09194495044637659,
+          "amplitude_mae_k": 0.1817752211493516,
+          "reference_mean_amplitude_k": 18.0423096581215,
+          "peak_time_mae_h": 0.42592592592592593,
+          "peak_within_1h_fraction": 0.9814814814814815
+        },
+        {
+          "depth_m": 0.10246575342465754,
+          "complete_24h_blocks": 54,
+          "amplitude_bias_k": -0.05268922753046636,
+          "amplitude_mae_k": 0.23581031945026737,
+          "reference_mean_amplitude_k": 10.60551802491665,
+          "peak_time_mae_h": 0.16666666666666666,
+          "peak_within_1h_fraction": 1.0
+        },
+        {
+          "depth_m": 0.17565557729941292,
+          "complete_24h_blocks": 54,
+          "amplitude_bias_k": -0.0909613748542597,
+          "amplitude_mae_k": 0.1891735129520312,
+          "reference_mean_amplitude_k": 7.09743321183526,
+          "peak_time_mae_h": 0.12962962962962962,
+          "peak_within_1h_fraction": 1.0
+        }
+      ],
+      "chronological_blocks_up_to_168h": [
+        {
+          "first_target_h": 7447,
+          "last_target_h": 7614,
+          "global": 0.14228087960342162,
+          "asphalt": 0.1911976565984742,
+          "SMA": 0.18348353290146893,
+          "AC": 0.19356983727390492,
+          "surface": 0.16545378946327766,
+          "bottom": 1.7459602474900746e-07,
+          "soil": 0.1385669599622495
+        },
+        {
+          "first_target_h": 7615,
+          "last_target_h": 7782,
+          "global": 0.2830693361496405,
+          "asphalt": 0.1849082392581206,
+          "SMA": 0.1756447344961058,
+          "AC": 0.18773861828297547,
+          "surface": 0.16888711154123962,
+          "bottom": 1.7459602474900746e-07,
+          "soil": 0.30409690482447854
+        },
+        {
+          "first_target_h": 7783,
+          "last_target_h": 7950,
+          "global": 0.47653098530963967,
+          "asphalt": 0.25046840410065085,
+          "SMA": 0.24778247844941068,
+          "AC": 0.2513106273078019,
+          "surface": 0.23926367953957217,
+          "bottom": 1.7459602474900746e-07,
+          "soil": 0.5165149378675609
+        },
+        {
+          "first_target_h": 7951,
+          "last_target_h": 8118,
+          "global": 0.642354672776442,
+          "asphalt": 0.30058086585267324,
+          "SMA": 0.3212130860195325,
+          "AC": 0.29376452646164164,
+          "surface": 0.312057381098454,
+          "bottom": 1.7459602474900746e-07,
+          "soil": 0.6952182607902878
+        },
+        {
+          "first_target_h": 8119,
+          "last_target_h": 8286,
+          "global": 0.8341438552006117,
+          "asphalt": 0.3113234636736764,
+          "SMA": 0.29465677532718737,
+          "AC": 0.3164042870465331,
+          "surface": 0.30814880432906455,
+          "bottom": 1.7459602474900746e-07,
+          "soil": 0.9134911420425076
+        },
+        {
+          "first_target_h": 8287,
+          "last_target_h": 8454,
+          "global": 1.140471464946135,
+          "asphalt": 0.18555912186952261,
+          "SMA": 0.2649776370710294,
+          "AC": 0.1520951578588795,
+          "surface": 0.353059421135962,
+          "bottom": 1.7459602474900746e-07,
+          "soil": 1.2702177756855562
+        },
+        {
+          "first_target_h": 8455,
+          "last_target_h": 8622,
+          "global": 1.3710600997506461,
+          "asphalt": 0.3621909072136698,
+          "SMA": 0.35165932087012086,
+          "AC": 0.3654536232350954,
+          "surface": 0.4042494148988832,
+          "bottom": 1.7459602474900746e-07,
+          "soil": 1.5223207223048327
+        },
+        {
+          "first_target_h": 8623,
+          "last_target_h": 8761,
+          "global": 1.4820557192304933,
+          "asphalt": 0.334390497304151,
+          "SMA": 0.4225029279818628,
+          "AC": 0.301258131339349,
+          "surface": 0.4816788931680381,
+          "bottom": 1.7459602474900743e-07,
+          "soil": 1.6429463195526635
+        }
+      ]
+    },
+    "E6-6_raw": {
+      "regions": {
+        "global": {
+          "rmse_k": 1.7289900683486726e+35,
+          "mae_k": 1.2267930507634627e+34,
+          "bias_k": -5.322833671242961e+33,
+          "max_absolute_error_k": 8.124958018891767e+36,
+          "elements": 2572800,
+          "p95_absolute_k": 1.3439320140721092e+31,
+          "p99_absolute_k": 1.7111612922109885e+35
+        },
+        "asphalt": {
+          "rmse_k": 2.2931767473602447e+35,
+          "mae_k": 1.9939764421146445e+34,
+          "bias_k": -4.583251410653959e+33,
+          "max_absolute_error_k": 7.096283738199242e+36,
+          "elements": 125625,
+          "p95_absolute_k": 2.8653483010716435e+30,
+          "p99_absolute_k": 3.771343940529974e+35
+        },
+        "SMA": {
+          "rmse_k": 2.710617855556606e+35,
+          "mae_k": 2.293550803008379e+34,
+          "bias_k": -2.1031400934728276e+34,
+          "max_absolute_error_k": 7.096283738199242e+36,
+          "elements": 30150,
+          "p95_absolute_k": 3.8743455423534817e+30,
+          "p99_absolute_k": 2.599614760656029e+35
+        },
+        "AC": {
+          "rmse_k": 2.1445376745370773e+35,
+          "mae_k": 1.899374012358728e+34,
+          "bias_k": 6.109010706326686e+32,
+          "max_absolute_error_k": 5.358237090650565e+36,
+          "elements": 95475,
+          "p95_absolute_k": 2.7276171325393377e+30,
+          "p99_absolute_k": 3.973005945723359e+35
+        },
+        "surface": {
+          "rmse_k": 2.953405178950822e+35,
+          "mae_k": 2.4674990899599897e+34,
+          "bias_k": -2.3554331964336576e+34,
+          "max_absolute_error_k": 7.096283738199242e+36,
+          "elements": 5025,
+          "p95_absolute_k": 3.733139180192688e+30,
+          "p99_absolute_k": 4.824877196636577e+35
+        },
+        "bottom": {
+          "rmse_k": 3.0714764269507814e+35,
+          "mae_k": 2.5509054529169575e+34,
+          "bias_k": -2.4582653703216786e+34,
+          "max_absolute_error_k": 7.3807569881084e+36,
+          "elements": 5025,
+          "p95_absolute_k": 3.3878962623131247e+30,
+          "p99_absolute_k": 5.393636368524611e+35
+        },
+        "soil": {
+          "rmse_k": 1.474157688470148e+35,
+          "mae_k": 9.861315255091446e+33,
+          "bias_k": -5.240232956387255e+33,
+          "max_absolute_error_k": 8.124958018891767e+36,
+          "elements": 2060250,
+          "p95_absolute_k": 1.8079124284158475e+31,
+          "p99_absolute_k": 1.355366696742722e+35
+        }
+      },
+      "soil_fraction_of_total_squared_error": 0.5821257121199805,
+      "temperature_range_deg_c": [
+        -8.124958018891767e+36,
+        7.26444894246573e+36
+      ],
+      "first24_global_rmse_k": 0.07284842622749664,
+      "last24_global_rmse_k": 2.3654157243684185e+36,
+      "known_8553": null,
+      "spatial_extrema": {
+        "prediction": 172754,
+        "reference": 6776,
+        "roundoff_screen_k": 1e-09,
+        "interpretation": "diagnostic only; no automatic physical rejection"
+      },
+      "asphalt_gradient": {
+        "rmse_k_per_m": 4.658320363467044e+36,
+        "maximum_absolute_error_k_per_m": 1.7388422264762433e+38,
+        "method": "finite difference within source asphalt nodes; not heat flux"
+      },
+      "maximum_error": {
+        "time_h": 5025.0,
+        "depth_m": 3.7034050880626226,
+        "reference_deg_c": 13.219064778408201,
+        "prediction_deg_c": -8.124958018891767e+36,
+        "signed_error_k": -8.124958018891767e+36
+      },
+      "first_time_per_time_global_rmse_exceeds_diagnostic_k": {
+        "1": 2555,
+        "5": 3081,
+        "10": 3173,
+        "100": 3314,
+        "1000": 3368
+      },
+      "selected_prefixes": {
+        "24": {
+          "global": {
+            "rmse_k": 0.07284842622749664,
+            "mae_k": 0.0410269537585265,
+            "bias_k": -0.01075629710622865,
+            "max_absolute_error_k": 0.48452048620415766,
+            "elements": 12288,
+            "p95_absolute_k": 0.14650562471214051,
+            "p99_absolute_k": 0.33130835536981296
+          },
+          "asphalt": {
+            "rmse_k": 0.2008911407795978,
+            "mae_k": 0.1673830288178966,
+            "bias_k": -0.08799437791583098,
+            "max_absolute_error_k": 0.48452048620415766,
+            "elements": 600,
+            "p95_absolute_k": 0.41130082942221896,
+            "p99_absolute_k": 0.46479988274709755
+          }
+        },
+        "72": {
+          "global": {
+            "rmse_k": 0.08926194248430565,
+            "mae_k": 0.05649042357807835,
+            "bias_k": -0.0011836752257587332,
+            "max_absolute_error_k": 0.6528778804207285,
+            "elements": 36864,
+            "p95_absolute_k": 0.19590949671772018,
+            "p99_absolute_k": 0.33927649251094544
+          },
+          "asphalt": {
+            "rmse_k": 0.22009397509721537,
+            "mae_k": 0.17602463858458078,
+            "bias_k": -0.04338498818179657,
+            "max_absolute_error_k": 0.6528778804207285,
+            "elements": 1800,
+            "p95_absolute_k": 0.4632732426181849,
+            "p99_absolute_k": 0.6081117121519165
+          }
+        },
+        "168": {
+          "global": {
+            "rmse_k": 0.13845146523303223,
+            "mae_k": 0.09121450699499341,
+            "bias_k": 0.018266963834133447,
+            "max_absolute_error_k": 0.8114753889831441,
+            "elements": 86016,
+            "p95_absolute_k": 0.2976766417480974,
+            "p99_absolute_k": 0.5335681734944572
+          },
+          "asphalt": {
+            "rmse_k": 0.22742179200636617,
+            "mae_k": 0.17352275070447415,
+            "bias_k": 0.001901833975490463,
+            "max_absolute_error_k": 0.8114753889831441,
+            "elements": 4200,
+            "p95_absolute_k": 0.4705827091997914,
+            "p99_absolute_k": 0.658000760613023
+          }
+        },
+        "720": {
+          "global": {
+            "rmse_k": 0.2514204809021087,
+            "mae_k": 0.18927099024213392,
+            "bias_k": 0.1150028646148336,
+            "max_absolute_error_k": 1.3429757486341423,
+            "elements": 368640,
+            "p95_absolute_k": 0.46763203147433424,
+            "p99_absolute_k": 0.8224812904099965
+          },
+          "asphalt": {
+            "rmse_k": 0.21268563837321378,
+            "mae_k": 0.16511378421642733,
+            "bias_k": -0.061808032001379604,
+            "max_absolute_error_k": 0.8114753889831441,
+            "elements": 18000,
+            "p95_absolute_k": 0.42063035378532326,
+            "p99_absolute_k": 0.5764937169260818
+          }
+        },
+        "1315": {
+          "global": {
+            "rmse_k": 0.2762441599601061,
+            "mae_k": 0.22694002046396805,
+            "bias_k": 0.1804677756385471,
+            "max_absolute_error_k": 1.3429757486341423,
+            "elements": 673280,
+            "p95_absolute_k": 0.4678844460295005,
+            "p99_absolute_k": 0.6614046496542589
+          },
+          "asphalt": {
+            "rmse_k": 0.22672832363096457,
+            "mae_k": 0.17635033596165253,
+            "bias_k": 0.026160803413472142,
+            "max_absolute_error_k": 0.874062216401291,
+            "elements": 32875,
+            "p95_absolute_k": 0.4523991251687743,
+            "p99_absolute_k": 0.6311003292575371
+          }
+        },
+        "2000": {
+          "global": {
+            "rmse_k": 0.25702493455607794,
+            "mae_k": 0.20327287512629577,
+            "bias_k": 0.10104991063154672,
+            "max_absolute_error_k": 1.5418891140230588,
+            "elements": 1024000,
+            "p95_absolute_k": 0.46142409720970323,
+            "p99_absolute_k": 0.7245868056006018
+          },
+          "asphalt": {
+            "rmse_k": 0.25112150980451947,
+            "mae_k": 0.19072273307408955,
+            "bias_k": -0.041356212657911055,
+            "max_absolute_error_k": 1.5418891140230588,
+            "elements": 50000,
+            "p95_absolute_k": 0.4986436913019207,
+            "p99_absolute_k": 0.7359310293201263
+          }
+        },
+        "3000": {
+          "global": {
+            "rmse_k": 0.6947539094802745,
+            "mae_k": 0.2814767726994836,
+            "bias_k": 0.032195434163887815,
+            "max_absolute_error_k": 22.330293653657552,
+            "elements": 1536000,
+            "p95_absolute_k": 0.6095545080617694,
+            "p99_absolute_k": 1.9777587527144784
+          },
+          "asphalt": {
+            "rmse_k": 0.43297390489243365,
+            "mae_k": 0.28261534441922254,
+            "bias_k": -8.517957588571031e-06,
+            "max_absolute_error_k": 3.2098160417517256,
+            "elements": 75000,
+            "p95_absolute_k": 0.9256537164554121,
+            "p99_absolute_k": 1.6936835077671943
+          }
+        },
+        "4000": {
+          "global": {
+            "rmse_k": 299796098709385.75,
+            "mae_k": 23848049610057.816,
+            "bias_k": -10350605863410.268,
+            "max_absolute_error_k": 1.2590593257329948e+16,
+            "elements": 2048000,
+            "p95_absolute_k": 229144865704.7978,
+            "p99_absolute_k": 438103181567326.6
+          },
+          "asphalt": {
+            "rmse_k": 144427328372945.66,
+            "mae_k": 10187917074044.5,
+            "bias_k": -8331467653875.706,
+            "max_absolute_error_k": 5437283604174315.0,
+            "elements": 100000,
+            "p95_absolute_k": 151154592100.37805,
+            "p99_absolute_k": 107293772931828.98
+          }
+        },
+        "4500": {
+          "global": {
+            "rmse_k": 4.0051156463771954e+24,
+            "mae_k": 2.998109554410939e+23,
+            "bias_k": -1.2971892378502349e+23,
+            "max_absolute_error_k": 1.7366870120083147e+26,
+            "elements": 2304000,
+            "p95_absolute_k": 1.0109632897376641e+21,
+            "p99_absolute_k": 4.927184757005123e+24
+          },
+          "asphalt": {
+            "rmse_k": 4.497053232467092e+24,
+            "mae_k": 3.589941198708914e+23,
+            "bias_k": -2.0573621300952253e+23,
+            "max_absolute_error_k": 1.2658347266326405e+26,
+            "elements": 112500,
+            "p95_absolute_k": 3.937389606419389e+20,
+            "p99_absolute_k": 4.781589830047337e+24
+          }
+        },
+        "5000": {
+          "global": {
+            "rmse_k": 5.387301508476846e+34,
+            "mae_k": 3.8327312321853026e+33,
+            "bias_k": -1.6565137774452796e+33,
+            "max_absolute_error_k": 2.476992574755441e+36,
+            "elements": 2560000,
+            "p95_absolute_k": 4.387839553945743e+30,
+            "p99_absolute_k": 5.327700856475971e+34
+          },
+          "asphalt": {
+            "rmse_k": 7.779387777970283e+34,
+            "mae_k": 6.349098844851834e+33,
+            "bias_k": 2.5065060287643526e+33,
+            "max_absolute_error_k": 2.2452113093282212e+36,
+            "elements": 125000,
+            "p95_absolute_k": 1.8654703942275568e+30,
+            "p99_absolute_k": 1.0223252448002646e+35
+          }
+        }
+      }
+    },
+    "E6-6_bottom_bc": {
+      "regions": {
+        "global": {
+          "rmse_k": 1.7501900025264393e+35,
+          "mae_k": 1.2440451067244107e+34,
+          "bias_k": -5.393917286237005e+33,
+          "max_absolute_error_k": 8.21660082667392e+36,
+          "elements": 2579456,
+          "p95_absolute_k": 1.3390794489831047e+31,
+          "p99_absolute_k": 1.7086692539514203e+35
+        },
+        "asphalt": {
+          "rmse_k": 2.278658250256984e+35,
+          "mae_k": 2.016999152277687e+34,
+          "bias_k": -4.453476660306444e+33,
+          "max_absolute_error_k": 7.117549198541352e+36,
+          "elements": 125950,
+          "p95_absolute_k": 1.9908188988305608e+30,
+          "p99_absolute_k": 4.0751601417932194e+35
+        },
+        "SMA": {
+          "rmse_k": 2.7253787930176164e+35,
+          "mae_k": 2.320636236620845e+34,
+          "bias_k": -2.1004321541336696e+34,
+          "max_absolute_error_k": 7.117549198541352e+36,
+          "elements": 30228,
+          "p95_absolute_k": 2.620508378172722e+30,
+          "p99_absolute_k": 2.7511605699367934e+35
+        },
+        "AC": {
+          "rmse_k": 2.1181042683944446e+35,
+          "mae_k": 1.921113757221953e+34,
+          "bias_k": 7.731059337031126e+32,
+          "max_absolute_error_k": 5.2805952936381196e+36,
+          "elements": 95722,
+          "p95_absolute_k": 1.8324869711660416e+30,
+          "p99_absolute_k": 4.2225208982578325e+35
+        },
+        "surface": {
+          "rmse_k": 2.999646851490799e+35,
+          "mae_k": 2.523427746298149e+34,
+          "bias_k": -2.3880611578077333e+34,
+          "max_absolute_error_k": 7.117549198541352e+36,
+          "elements": 5038,
+          "p95_absolute_k": 2.865152319423252e+30,
+          "p99_absolute_k": 5.0237628900895956e+35
+        },
+        "bottom": {
+          "rmse_k": 1.74596024749007e-07,
+          "mae_k": 1.7459602474900748e-07,
+          "bias_k": 1.7459602474900748e-07,
+          "max_absolute_error_k": 1.7459602474900748e-07,
+          "elements": 5038,
+          "p95_absolute_k": 1.7459602474900748e-07,
+          "p99_absolute_k": 1.7459602474900748e-07
+        },
+        "soil": {
+          "rmse_k": 1.5447740239104313e+35,
+          "mae_k": 1.0257265618558678e+34,
+          "bias_k": -5.410735376946178e+33,
+          "max_absolute_error_k": 8.21660082667392e+36,
+          "elements": 2065580,
+          "p95_absolute_k": 1.7015688119967208e+31,
+          "p99_absolute_k": 1.3183079564060577e+35
+        }
+      },
+      "soil_fraction_of_total_squared_error": 0.6238402821010025,
+      "temperature_range_deg_c": [
+        -8.21660082667392e+36,
+        7.335487725220638e+36
+      ],
+      "first24_global_rmse_k": 0.07267409078010681,
+      "last24_global_rmse_k": 2.3960834742786976e+36,
+      "known_8553": null,
+      "spatial_extrema": {
+        "prediction": 175232,
+        "reference": 6788,
+        "roundoff_screen_k": 1e-09,
+        "interpretation": "diagnostic only; no automatic physical rejection"
+      },
+      "asphalt_gradient": {
+        "rmse_k_per_m": 4.586779494274358e+36,
+        "maximum_absolute_error_k_per_m": 1.717031288645269e+38,
+        "method": "finite difference within source asphalt nodes; not heat flux"
+      },
+      "maximum_error": {
+        "time_h": 5038.0,
+        "depth_m": 3.7034050880626226,
+        "reference_deg_c": 13.220062481629796,
+        "prediction_deg_c": -8.21660082667392e+36,
+        "signed_error_k": -8.21660082667392e+36
+      },
+      "first_time_per_time_global_rmse_exceeds_diagnostic_k": {
+        "1": 2572,
+        "5": 3101,
+        "10": 3188,
+        "100": 3325,
+        "1000": 3379
+      },
+      "selected_prefixes": {
+        "24": {
+          "global": {
+            "rmse_k": 0.07267409078010681,
+            "mae_k": 0.04081902759506101,
+            "bias_k": -0.01102606539081459,
+            "max_absolute_error_k": 0.48432938079663046,
+            "elements": 12288,
+            "p95_absolute_k": 0.14422268049472084,
+            "p99_absolute_k": 0.3313268605412915
+          },
+          "asphalt": {
+            "rmse_k": 0.20129270817625905,
+            "mae_k": 0.16809215990968668,
+            "bias_k": -0.08868305808300171,
+            "max_absolute_error_k": 0.48432938079663046,
+            "elements": 600,
+            "p95_absolute_k": 0.4110064643011625,
+            "p99_absolute_k": 0.4646499319424007
+          }
+        },
+        "72": {
+          "global": {
+            "rmse_k": 0.08891510402716621,
+            "mae_k": 0.05619863389757925,
+            "bias_k": -0.001585238355084299,
+            "max_absolute_error_k": 0.6491420244318427,
+            "elements": 36864,
+            "p95_absolute_k": 0.1955346600165111,
+            "p99_absolute_k": 0.33996497073719795
+          },
+          "asphalt": {
+            "rmse_k": 0.22000107605202907,
+            "mae_k": 0.17633080754672228,
+            "bias_k": -0.04471085398785484,
+            "max_absolute_error_k": 0.6491420244318427,
+            "elements": 1800,
+            "p95_absolute_k": 0.463126137068516,
+            "p99_absolute_k": 0.6040028543619098
+          }
+        },
+        "168": {
+          "global": {
+            "rmse_k": 0.13820394008224432,
+            "mae_k": 0.09089430904287157,
+            "bias_k": 0.017760810956975247,
+            "max_absolute_error_k": 0.8049969986028227,
+            "elements": 86016,
+            "p95_absolute_k": 0.29706213047700114,
+            "p99_absolute_k": 0.5324769933650975
+          },
+          "asphalt": {
+            "rmse_k": 0.22675674761510384,
+            "mae_k": 0.17318199487824848,
+            "bias_k": -0.0001517058900266477,
+            "max_absolute_error_k": 0.8049969986028227,
+            "elements": 4200,
+            "p95_absolute_k": 0.4674918915072472,
+            "p99_absolute_k": 0.6511539645026365
+          }
+        },
+        "720": {
+          "global": {
+            "rmse_k": 0.2508679648069835,
+            "mae_k": 0.18869215258840685,
+            "bias_k": 0.11526684230738474,
+            "max_absolute_error_k": 1.3388318535730193,
+            "elements": 368640,
+            "p95_absolute_k": 0.467102987492069,
+            "p99_absolute_k": 0.8208077158564457
+          },
+          "asphalt": {
+            "rmse_k": 0.21217202143501204,
+            "mae_k": 0.16508960396447553,
+            "bias_k": -0.061210150374639685,
+            "max_absolute_error_k": 0.8049969986028227,
+            "elements": 18000,
+            "p95_absolute_k": 0.41886522414068716,
+            "p99_absolute_k": 0.5740186053797554
+          }
+        },
+        "1315": {
+          "global": {
+            "rmse_k": 0.2750873349361925,
+            "mae_k": 0.22582144026474787,
+            "bias_k": 0.17962503750881334,
+            "max_absolute_error_k": 1.3388318535730193,
+            "elements": 673280,
+            "p95_absolute_k": 0.4674410458062447,
+            "p99_absolute_k": 0.6330970844312894
+          },
+          "asphalt": {
+            "rmse_k": 0.22358958239503438,
+            "mae_k": 0.1737669271830383,
+            "bias_k": 0.021408599311026916,
+            "max_absolute_error_k": 0.8695804472588975,
+            "elements": 32875,
+            "p95_absolute_k": 0.4469449087486779,
+            "p99_absolute_k": 0.6227075053721755
+          }
+        },
+        "2000": {
+          "global": {
+            "rmse_k": 0.25537624084721544,
+            "mae_k": 0.20204879644216975,
+            "bias_k": 0.1005451779992797,
+            "max_absolute_error_k": 1.537776971131322,
+            "elements": 1024000,
+            "p95_absolute_k": 0.46005928779857685,
+            "p99_absolute_k": 0.7018138854970712
+          },
+          "asphalt": {
+            "rmse_k": 0.2497718566198147,
+            "mae_k": 0.1897065106349051,
+            "bias_k": -0.04586397543585968,
+            "max_absolute_error_k": 1.537776971131322,
+            "elements": 50000,
+            "p95_absolute_k": 0.49578106528043536,
+            "p99_absolute_k": 0.7329485619941666
+          }
+        },
+        "3000": {
+          "global": {
+            "rmse_k": 0.6673258220396682,
+            "mae_k": 0.2771548400782006,
+            "bias_k": 0.033046402464638185,
+            "max_absolute_error_k": 20.86006963727146,
+            "elements": 1536000,
+            "p95_absolute_k": 0.599891091938602,
+            "p99_absolute_k": 1.8720217907061207
+          },
+          "asphalt": {
+            "rmse_k": 0.4244605438107304,
+            "mae_k": 0.2790060342361778,
+            "bias_k": -0.008834409287242044,
+            "max_absolute_error_k": 3.0303376151771637,
+            "elements": 75000,
+            "p95_absolute_k": 0.921876150401545,
+            "p99_absolute_k": 1.6432763476156185
+          }
+        },
+        "4000": {
+          "global": {
+            "rmse_k": 194827901208722.06,
+            "mae_k": 15492402587079.648,
+            "bias_k": -6723847393539.35,
+            "max_absolute_error_k": 8190413524271608.0,
+            "elements": 2048000,
+            "p95_absolute_k": 147201062764.23886,
+            "p99_absolute_k": 284157262991692.6
+          },
+          "asphalt": {
+            "rmse_k": 111790448261166.62,
+            "mae_k": 7750919188290.426,
+            "bias_k": -6361759496194.104,
+            "max_absolute_error_k": 4210182807141233.5,
+            "elements": 100000,
+            "p95_absolute_k": 91474972761.47609,
+            "p99_absolute_k": 75547138122069.95
+          }
+        },
+        "4500": {
+          "global": {
+            "rmse_k": 2.408761775139782e+24,
+            "mae_k": 1.7992842555522948e+23,
+            "bias_k": -7.77800002594531e+22,
+            "max_absolute_error_k": 1.049859546680364e+26,
+            "elements": 2304000,
+            "p95_absolute_k": 5.957815469723542e+20,
+            "p99_absolute_k": 2.934452813745546e+24
+          },
+          "asphalt": {
+            "rmse_k": 2.7419107375484247e+24,
+            "mae_k": 2.1983331017296716e+23,
+            "bias_k": -4.722614134780133e+22,
+            "max_absolute_error_k": 7.4927365509367765e+25,
+            "elements": 112500,
+            "p95_absolute_k": 2.5269601453752815e+20,
+            "p99_absolute_k": 2.7655437294791823e+24
+          }
+        },
+        "5000": {
+          "global": {
+            "rmse_k": 2.9906166960825557e+34,
+            "mae_k": 2.124035822793294e+33,
+            "bias_k": -9.226512379962576e+32,
+            "max_absolute_error_k": 1.397917710493189e+36,
+            "elements": 2560000,
+            "p95_absolute_k": 2.439305712043365e+30,
+            "p99_absolute_k": 2.9541022777548754e+34
+          },
+          "asphalt": {
+            "rmse_k": 4.417951433885652e+34,
+            "mae_k": 3.58520884995425e+33,
+            "bias_k": 2.093433853512518e+33,
+            "max_absolute_error_k": 1.255219576921893e+36,
+            "elements": 125000,
+            "p95_absolute_k": 1.1055734614091572e+30,
+            "p99_absolute_k": 6.182140604421235e+34
+          }
+        }
+      }
+    }
+  },
+  "relative_change_bc_vs_raw_1315h": {
+    "global": -0.01932867650928327,
+    "asphalt": 0.008155151887808687,
+    "surface": -0.04669980985828881,
+    "soil": -0.020092173031656113
+  },
+  "autoregressive_to_teacher_forcing_1315h_ratio": {
+    "global": 61.235389946327246,
+    "asphalt": 4.866662541319574,
+    "surface": 4.776499575144127
+  },
+  "surface_peak_block_outlier": {
+    "first_target_time_h": 8383,
+    "peak_time_error_h": -23,
+    "methods": [
+      "raw",
+      "bottom_bc"
+    ],
+    "interpretation": "24 h block maximum switches to opposite edge; not evidence of uniform 23 h phase shift"
+  },
+  "timing": {
+    "trajectories": [
+      {
+        "case_id": "E6_1_s7446",
+        "experiment": "E6-1",
+        "method": "raw",
+        "start_h": 7446,
+        "requested_steps": 24,
+        "completed_steps": 24,
+        "attempted_model_forwards": 24,
+        "batch_trajectories": 1,
+        "warmup_steps": 10,
+        "model_forward_seconds": 0.226644606590271,
+        "autoregressive_loop_seconds": 0.2498377999290824,
+        "final_device_to_host_seconds": 0.0004336999263614416,
+        "mean_completed_step_seconds": 0.010409908330378434,
+        "completed_state_updates_per_second": 96.06232526388125,
+        "gpu_peak_allocated_bytes": 37970432,
+        "gpu_peak_reserved_bytes": 58720256,
+        "pure_timing_method": "CUDA Event per forward, sync at loop end",
+        "multi_trajectory_parallel_throughput": "not measured by CLI; one trajectory at a time",
+        "forecast_preparation_through_prediction_save_seconds": 0.6489339999388903,
+        "timing_scope": "single trajectory incl normalization/H2D/warmup/loop/D2H/compressed shard save; excludes shared input load",
+        "shared_case_postprocess_and_figures_seconds": 7.931730499956757
+      },
+      {
+        "case_id": "E6_1_s7446",
+        "experiment": "E6-1",
+        "method": "bottom_bc",
+        "start_h": 7446,
+        "requested_steps": 24,
+        "completed_steps": 24,
+        "attempted_model_forwards": 24,
+        "batch_trajectories": 1,
+        "warmup_steps": 10,
+        "model_forward_seconds": 0.23568489742279053,
+        "autoregressive_loop_seconds": 0.26881160004995763,
+        "final_device_to_host_seconds": 0.00037640007212758064,
+        "mean_completed_step_seconds": 0.011200483335414901,
+        "completed_state_updates_per_second": 89.28186133165269,
+        "gpu_peak_allocated_bytes": 37970432,
+        "gpu_peak_reserved_bytes": 58720256,
+        "pure_timing_method": "CUDA Event per forward, sync at loop end",
+        "multi_trajectory_parallel_throughput": "not measured by CLI; one trajectory at a time",
+        "forecast_preparation_through_prediction_save_seconds": 0.39203300001099706,
+        "timing_scope": "single trajectory incl normalization/H2D/warmup/loop/D2H/compressed shard save; excludes shared input load",
+        "shared_case_postprocess_and_figures_seconds": 7.931731899967417
+      },
+      {
+        "case_id": "E6_1_s7768",
+        "experiment": "E6-1",
+        "method": "raw",
+        "start_h": 7768,
+        "requested_steps": 24,
+        "completed_steps": 24,
+        "attempted_model_forwards": 24,
+        "batch_trajectories": 1,
+        "warmup_steps": 10,
+        "model_forward_seconds": 0.23409206295013427,
+        "autoregressive_loop_seconds": 0.2575433000456542,
+        "final_device_to_host_seconds": 0.00035530002787709236,
+        "mean_completed_step_seconds": 0.01073097083523559,
+        "completed_state_updates_per_second": 93.18821338293627,
+        "gpu_peak_allocated_bytes": 37970432,
+        "gpu_peak_reserved_bytes": 58720256,
+        "pure_timing_method": "CUDA Event per forward, sync at loop end",
+        "multi_trajectory_parallel_throughput": "not measured by CLI; one trajectory at a time",
+        "forecast_preparation_through_prediction_save_seconds": 0.36949210008606315,
+        "timing_scope": "single trajectory incl normalization/H2D/warmup/loop/D2H/compressed shard save; excludes shared input load",
+        "shared_case_postprocess_and_figures_seconds": 0.7009244000073522
+      },
+      {
+        "case_id": "E6_1_s7768",
+        "experiment": "E6-1",
+        "method": "bottom_bc",
+        "start_h": 7768,
+        "requested_steps": 24,
+        "completed_steps": 24,
+        "attempted_model_forwards": 24,
+        "batch_trajectories": 1,
+        "warmup_steps": 10,
+        "model_forward_seconds": 0.21452147006988526,
+        "autoregressive_loop_seconds": 0.24404640006832778,
+        "final_device_to_host_seconds": 0.0003550001420080662,
+        "mean_completed_step_seconds": 0.010168600002846992,
+        "completed_state_updates_per_second": 98.34195461715687,
+        "gpu_peak_allocated_bytes": 37970432,
+        "gpu_peak_reserved_bytes": 58720256,
+        "pure_timing_method": "CUDA Event per forward, sync at loop end",
+        "multi_trajectory_parallel_throughput": "not measured by CLI; one trajectory at a time",
+        "forecast_preparation_through_prediction_save_seconds": 0.3536413998808712,
+        "timing_scope": "single trajectory incl normalization/H2D/warmup/loop/D2H/compressed shard save; excludes shared input load",
+        "shared_case_postprocess_and_figures_seconds": 0.7009253001306206
+      },
+      {
+        "case_id": "E6_1_s8091",
+        "experiment": "E6-1",
+        "method": "raw",
+        "start_h": 8091,
+        "requested_steps": 24,
+        "completed_steps": 24,
+        "attempted_model_forwards": 24,
+        "batch_trajectories": 1,
+        "warmup_steps": 10,
+        "model_forward_seconds": 0.21729542350769043,
+        "autoregressive_loop_seconds": 0.24562589987181127,
+        "final_device_to_host_seconds": 0.0003633000887930393,
+        "mean_completed_step_seconds": 0.010234412494658804,
+        "completed_state_updates_per_second": 97.70956569533288,
+        "gpu_peak_allocated_bytes": 37970432,
+        "gpu_peak_reserved_bytes": 58720256,
+        "pure_timing_method": "CUDA Event per forward, sync at loop end",
+        "multi_trajectory_parallel_throughput": "not measured by CLI; one trajectory at a time",
+        "forecast_preparation_through_prediction_save_seconds": 0.34700029995292425,
+        "timing_scope": "single trajectory incl normalization/H2D/warmup/loop/D2H/compressed shard save; excludes shared input load",
+        "shared_case_postprocess_and_figures_seconds": 0.7042133000213653
+      },
+      {
+        "case_id": "E6_1_s8091",
+        "experiment": "E6-1",
+        "method": "bottom_bc",
+        "start_h": 8091,
+        "requested_steps": 24,
+        "completed_steps": 24,
+        "attempted_model_forwards": 24,
+        "batch_trajectories": 1,
+        "warmup_steps": 10,
+        "model_forward_seconds": 0.21375734329223633,
+        "autoregressive_loop_seconds": 0.24349769996479154,
+        "final_device_to_host_seconds": 0.00035390001721680164,
+        "mean_completed_step_seconds": 0.01014573749853298,
+        "completed_state_updates_per_second": 98.56355934150619,
+        "gpu_peak_allocated_bytes": 37970432,
+        "gpu_peak_reserved_bytes": 58720256,
+        "pure_timing_method": "CUDA Event per forward, sync at loop end",
+        "multi_trajectory_parallel_throughput": "not measured by CLI; one trajectory at a time",
+        "forecast_preparation_through_prediction_save_seconds": 0.3514644999522716,
+        "timing_scope": "single trajectory incl normalization/H2D/warmup/loop/D2H/compressed shard save; excludes shared input load",
+        "shared_case_postprocess_and_figures_seconds": 0.704214499797672
+      },
+      {
+        "case_id": "E6_1_s8414",
+        "experiment": "E6-1",
+        "method": "raw",
+        "start_h": 8414,
+        "requested_steps": 24,
+        "completed_steps": 24,
+        "attempted_model_forwards": 24,
+        "batch_trajectories": 1,
+        "warmup_steps": 10,
+        "model_forward_seconds": 0.2179756774902344,
+        "autoregressive_loop_seconds": 0.2395556999836117,
+        "final_device_to_host_seconds": 0.0004042000509798527,
+        "mean_completed_step_seconds": 0.009981487499317154,
+        "completed_state_updates_per_second": 100.18546835513357,
+        "gpu_peak_allocated_bytes": 37970432,
+        "gpu_peak_reserved_bytes": 58720256,
+        "pure_timing_method": "CUDA Event per forward, sync at loop end",
+        "multi_trajectory_parallel_throughput": "not measured by CLI; one trajectory at a time",
+        "forecast_preparation_through_prediction_save_seconds": 0.3486847998574376,
+        "timing_scope": "single trajectory incl normalization/H2D/warmup/loop/D2H/compressed shard save; excludes shared input load",
+        "shared_case_postprocess_and_figures_seconds": 0.7192813002038747
+      },
+      {
+        "case_id": "E6_1_s8414",
+        "experiment": "E6-1",
+        "method": "bottom_bc",
+        "start_h": 8414,
+        "requested_steps": 24,
+        "completed_steps": 24,
+        "attempted_model_forwards": 24,
+        "batch_trajectories": 1,
+        "warmup_steps": 10,
+        "model_forward_seconds": 0.21948617458343506,
+        "autoregressive_loop_seconds": 0.25051299994811416,
+        "final_device_to_host_seconds": 0.00038819992914795876,
+        "mean_completed_step_seconds": 0.010438041664504757,
+        "completed_state_updates_per_second": 95.80341141965025,
+        "gpu_peak_allocated_bytes": 37970432,
+        "gpu_peak_reserved_bytes": 58720256,
+        "pure_timing_method": "CUDA Event per forward, sync at loop end",
+        "multi_trajectory_parallel_throughput": "not measured by CLI; one trajectory at a time",
+        "forecast_preparation_through_prediction_save_seconds": 0.35212400020100176,
+        "timing_scope": "single trajectory incl normalization/H2D/warmup/loop/D2H/compressed shard save; excludes shared input load",
+        "shared_case_postprocess_and_figures_seconds": 0.7192824000958353
+      },
+      {
+        "case_id": "E6_1_s8737",
+        "experiment": "E6-1",
+        "method": "raw",
+        "start_h": 8737,
+        "requested_steps": 24,
+        "completed_steps": 24,
+        "attempted_model_forwards": 24,
+        "batch_trajectories": 1,
+        "warmup_steps": 10,
+        "model_forward_seconds": 0.23921407890319824,
+        "autoregressive_loop_seconds": 0.26185390003956854,
+        "final_device_to_host_seconds": 0.0003697001375257969,
+        "mean_completed_step_seconds": 0.010910579168315357,
+        "completed_state_updates_per_second": 91.65416286094413,
+        "gpu_peak_allocated_bytes": 37970432,
+        "gpu_peak_reserved_bytes": 58720256,
+        "pure_timing_method": "CUDA Event per forward, sync at loop end",
+        "multi_trajectory_parallel_throughput": "not measured by CLI; one trajectory at a time",
+        "forecast_preparation_through_prediction_save_seconds": 0.3710692999884486,
+        "timing_scope": "single trajectory incl normalization/H2D/warmup/loop/D2H/compressed shard save; excludes shared input load",
+        "shared_case_postprocess_and_figures_seconds": 0.7019829999189824
+      },
+      {
+        "case_id": "E6_1_s8737",
+        "experiment": "E6-1",
+        "method": "bottom_bc",
+        "start_h": 8737,
+        "requested_steps": 24,
+        "completed_steps": 24,
+        "attempted_model_forwards": 24,
+        "batch_trajectories": 1,
+        "warmup_steps": 10,
+        "model_forward_seconds": 0.2260840005874634,
+        "autoregressive_loop_seconds": 0.2576210000552237,
+        "final_device_to_host_seconds": 0.00037170015275478363,
+        "mean_completed_step_seconds": 0.010734208335634321,
+        "completed_state_updates_per_second": 93.16010726942041,
+        "gpu_peak_allocated_bytes": 37970432,
+        "gpu_peak_reserved_bytes": 58720256,
+        "pure_timing_method": "CUDA Event per forward, sync at loop end",
+        "multi_trajectory_parallel_throughput": "not measured by CLI; one trajectory at a time",
+        "forecast_preparation_through_prediction_save_seconds": 0.3721437999047339,
+        "timing_scope": "single trajectory incl normalization/H2D/warmup/loop/D2H/compressed shard save; excludes shared input load",
+        "shared_case_postprocess_and_figures_seconds": 0.7019841999281198
+      },
+      {
+        "case_id": "E6_2_s7446",
+        "experiment": "E6-2",
+        "method": "raw",
+        "start_h": 7446,
+        "requested_steps": 72,
+        "completed_steps": 72,
+        "attempted_model_forwards": 72,
+        "batch_trajectories": 1,
+        "warmup_steps": 10,
+        "model_forward_seconds": 0.6659297904968262,
+        "autoregressive_loop_seconds": 0.7325137001462281,
+        "final_device_to_host_seconds": 0.0005504000000655651,
+        "mean_completed_step_seconds": 0.010173801390919834,
+        "completed_state_updates_per_second": 98.29167698246053,
+        "gpu_peak_allocated_bytes": 38069248,
+        "gpu_peak_reserved_bytes": 58720256,
+        "pure_timing_method": "CUDA Event per forward, sync at loop end",
+        "multi_trajectory_parallel_throughput": "not measured by CLI; one trajectory at a time",
+        "forecast_preparation_through_prediction_save_seconds": 0.8434468999039382,
+        "timing_scope": "single trajectory incl normalization/H2D/warmup/loop/D2H/compressed shard save; excludes shared input load",
+        "shared_case_postprocess_and_figures_seconds": 8.557621999876574
+      },
+      {
+        "case_id": "E6_2_s7446",
+        "experiment": "E6-2",
+        "method": "bottom_bc",
+        "start_h": 7446,
+        "requested_steps": 72,
+        "completed_steps": 72,
+        "attempted_model_forwards": 72,
+        "batch_trajectories": 1,
+        "warmup_steps": 10,
+        "model_forward_seconds": 0.7105358419418335,
+        "autoregressive_loop_seconds": 0.8045463000889868,
+        "final_device_to_host_seconds": 0.0005059000104665756,
+        "mean_completed_step_seconds": 0.011174254167902594,
+        "completed_state_updates_per_second": 89.49143137198747,
+        "gpu_peak_allocated_bytes": 38069248,
+        "gpu_peak_reserved_bytes": 58720256,
+        "pure_timing_method": "CUDA Event per forward, sync at loop end",
+        "multi_trajectory_parallel_throughput": "not measured by CLI; one trajectory at a time",
+        "forecast_preparation_through_prediction_save_seconds": 0.9318520000670105,
+        "timing_scope": "single trajectory incl normalization/H2D/warmup/loop/D2H/compressed shard save; excludes shared input load",
+        "shared_case_postprocess_and_figures_seconds": 8.557623300002888
+      },
+      {
+        "case_id": "E6_2_s7756",
+        "experiment": "E6-2",
+        "method": "raw",
+        "start_h": 7756,
+        "requested_steps": 72,
+        "completed_steps": 72,
+        "attempted_model_forwards": 72,
+        "batch_trajectories": 1,
+        "warmup_steps": 10,
+        "model_forward_seconds": 0.6758304929733276,
+        "autoregressive_loop_seconds": 0.7469989000819623,
+        "final_device_to_host_seconds": 0.0004984999541193247,
+        "mean_completed_step_seconds": 0.010374984723360589,
+        "completed_state_updates_per_second": 96.38568409150268,
+        "gpu_peak_allocated_bytes": 38069248,
+        "gpu_peak_reserved_bytes": 58720256,
+        "pure_timing_method": "CUDA Event per forward, sync at loop end",
+        "multi_trajectory_parallel_throughput": "not measured by CLI; one trajectory at a time",
+        "forecast_preparation_through_prediction_save_seconds": 0.8695148001424968,
+        "timing_scope": "single trajectory incl normalization/H2D/warmup/loop/D2H/compressed shard save; excludes shared input load",
+        "shared_case_postprocess_and_figures_seconds": 0.8614567997865379
+      },
+      {
+        "case_id": "E6_2_s7756",
+        "experiment": "E6-2",
+        "method": "bottom_bc",
+        "start_h": 7756,
+        "requested_steps": 72,
+        "completed_steps": 72,
+        "attempted_model_forwards": 72,
+        "batch_trajectories": 1,
+        "warmup_steps": 10,
+        "model_forward_seconds": 0.6509334392547608,
+        "autoregressive_loop_seconds": 0.7427120998036116,
+        "final_device_to_host_seconds": 0.0005121000576764345,
+        "mean_completed_step_seconds": 0.010315445830605717,
+        "completed_state_updates_per_second": 96.94200487515725,
+        "gpu_peak_allocated_bytes": 38069248,
+        "gpu_peak_reserved_bytes": 58720256,
+        "pure_timing_method": "CUDA Event per forward, sync at loop end",
+        "multi_trajectory_parallel_throughput": "not measured by CLI; one trajectory at a time",
+        "forecast_preparation_through_prediction_save_seconds": 0.8508913998957723,
+        "timing_scope": "single trajectory incl normalization/H2D/warmup/loop/D2H/compressed shard save; excludes shared input load",
+        "shared_case_postprocess_and_figures_seconds": 0.8614578999113292
+      },
+      {
+        "case_id": "E6_2_s8067",
+        "experiment": "E6-2",
+        "method": "raw",
+        "start_h": 8067,
+        "requested_steps": 72,
+        "completed_steps": 72,
+        "attempted_model_forwards": 72,
+        "batch_trajectories": 1,
+        "warmup_steps": 10,
+        "model_forward_seconds": 0.6893439321517945,
+        "autoregressive_loop_seconds": 0.7692158999852836,
+        "final_device_to_host_seconds": 0.0005110001657158136,
+        "mean_completed_step_seconds": 0.010683554166462272,
+        "completed_state_updates_per_second": 93.60180932476497,
+        "gpu_peak_allocated_bytes": 38069248,
+        "gpu_peak_reserved_bytes": 58720256,
+        "pure_timing_method": "CUDA Event per forward, sync at loop end",
+        "multi_trajectory_parallel_throughput": "not measured by CLI; one trajectory at a time",
+        "forecast_preparation_through_prediction_save_seconds": 0.8870400998275727,
+        "timing_scope": "single trajectory incl normalization/H2D/warmup/loop/D2H/compressed shard save; excludes shared input load",
+        "shared_case_postprocess_and_figures_seconds": 0.8827655001077801
+      },
+      {
+        "case_id": "E6_2_s8067",
+        "experiment": "E6-2",
+        "method": "bottom_bc",
+        "start_h": 8067,
+        "requested_steps": 72,
+        "completed_steps": 72,
+        "attempted_model_forwards": 72,
+        "batch_trajectories": 1,
+        "warmup_steps": 10,
+        "model_forward_seconds": 0.6558360958099365,
+        "autoregressive_loop_seconds": 0.7446955000050366,
+        "final_device_to_host_seconds": 0.0005088998004794121,
+        "mean_completed_step_seconds": 0.010342993055625508,
+        "completed_state_updates_per_second": 96.6838123763512,
+        "gpu_peak_allocated_bytes": 38069248,
+        "gpu_peak_reserved_bytes": 58720256,
+        "pure_timing_method": "CUDA Event per forward, sync at loop end",
+        "multi_trajectory_parallel_throughput": "not measured by CLI; one trajectory at a time",
+        "forecast_preparation_through_prediction_save_seconds": 0.8554756999947131,
+        "timing_scope": "single trajectory incl normalization/H2D/warmup/loop/D2H/compressed shard save; excludes shared input load",
+        "shared_case_postprocess_and_figures_seconds": 0.8827665999997407
+      },
+      {
+        "case_id": "E6_2_s8378",
+        "experiment": "E6-2",
+        "method": "raw",
+        "start_h": 8378,
+        "requested_steps": 72,
+        "completed_steps": 72,
+        "attempted_model_forwards": 72,
+        "batch_trajectories": 1,
+        "warmup_steps": 10,
+        "model_forward_seconds": 0.6533106546401978,
+        "autoregressive_loop_seconds": 0.7197745000012219,
+        "final_device_to_host_seconds": 0.0004921997897326946,
+        "mean_completed_step_seconds": 0.009996868055572527,
+        "completed_state_updates_per_second": 100.03132925642375,
+        "gpu_peak_allocated_bytes": 38069248,
+        "gpu_peak_reserved_bytes": 58720256,
+        "pure_timing_method": "CUDA Event per forward, sync at loop end",
+        "multi_trajectory_parallel_throughput": "not measured by CLI; one trajectory at a time",
+        "forecast_preparation_through_prediction_save_seconds": 0.8277877999935299,
+        "timing_scope": "single trajectory incl normalization/H2D/warmup/loop/D2H/compressed shard save; excludes shared input load",
+        "shared_case_postprocess_and_figures_seconds": 0.8618930999655277
+      },
+      {
+        "case_id": "E6_2_s8378",
+        "experiment": "E6-2",
+        "method": "bottom_bc",
+        "start_h": 8378,
+        "requested_steps": 72,
+        "completed_steps": 72,
+        "attempted_model_forwards": 72,
+        "batch_trajectories": 1,
+        "warmup_steps": 10,
+        "model_forward_seconds": 0.6683852205276489,
+        "autoregressive_loop_seconds": 0.7654434000141919,
+        "final_device_to_host_seconds": 0.0005795999895781279,
+        "mean_completed_step_seconds": 0.010631158333530443,
+        "completed_state_updates_per_second": 94.06312733072761,
+        "gpu_peak_allocated_bytes": 38069248,
+        "gpu_peak_reserved_bytes": 58720256,
+        "pure_timing_method": "CUDA Event per forward, sync at loop end",
+        "multi_trajectory_parallel_throughput": "not measured by CLI; one trajectory at a time",
+        "forecast_preparation_through_prediction_save_seconds": 0.8832330999430269,
+        "timing_scope": "single trajectory incl normalization/H2D/warmup/loop/D2H/compressed shard save; excludes shared input load",
+        "shared_case_postprocess_and_figures_seconds": 0.8618940999731421
+      },
+      {
+        "case_id": "E6_2_s8689",
+        "experiment": "E6-2",
+        "method": "raw",
+        "start_h": 8689,
+        "requested_steps": 72,
+        "completed_steps": 72,
+        "attempted_model_forwards": 72,
+        "batch_trajectories": 1,
+        "warmup_steps": 10,
+        "model_forward_seconds": 0.6555498208999634,
+        "autoregressive_loop_seconds": 0.7259615000803024,
+        "final_device_to_host_seconds": 0.0005197999998927116,
+        "mean_completed_step_seconds": 0.010082798612226421,
+        "completed_state_updates_per_second": 99.17881319055584,
+        "gpu_peak_allocated_bytes": 38069248,
+        "gpu_peak_reserved_bytes": 58720256,
+        "pure_timing_method": "CUDA Event per forward, sync at loop end",
+        "multi_trajectory_parallel_throughput": "not measured by CLI; one trajectory at a time",
+        "forecast_preparation_through_prediction_save_seconds": 0.8475047000683844,
+        "timing_scope": "single trajectory incl normalization/H2D/warmup/loop/D2H/compressed shard save; excludes shared input load",
+        "shared_case_postprocess_and_figures_seconds": 0.8796294999774545
+      },
+      {
+        "case_id": "E6_2_s8689",
+        "experiment": "E6-2",
+        "method": "bottom_bc",
+        "start_h": 8689,
+        "requested_steps": 72,
+        "completed_steps": 72,
+        "attempted_model_forwards": 72,
+        "batch_trajectories": 1,
+        "warmup_steps": 10,
+        "model_forward_seconds": 0.6529563207626343,
+        "autoregressive_loop_seconds": 0.740727299824357,
+        "final_device_to_host_seconds": 0.0005022999830543995,
+        "mean_completed_step_seconds": 0.01028787916422718,
+        "completed_state_updates_per_second": 97.20176374905151,
+        "gpu_peak_allocated_bytes": 38069248,
+        "gpu_peak_reserved_bytes": 58720256,
+        "pure_timing_method": "CUDA Event per forward, sync at loop end",
+        "multi_trajectory_parallel_throughput": "not measured by CLI; one trajectory at a time",
+        "forecast_preparation_through_prediction_save_seconds": 0.8610049998387694,
+        "timing_scope": "single trajectory incl normalization/H2D/warmup/loop/D2H/compressed shard save; excludes shared input load",
+        "shared_case_postprocess_and_figures_seconds": 0.879630499985069
+      },
+      {
+        "case_id": "E6_3_s7446",
+        "experiment": "E6-3",
+        "method": "raw",
+        "start_h": 7446,
+        "requested_steps": 168,
+        "completed_steps": 168,
+        "attempted_model_forwards": 168,
+        "batch_trajectories": 1,
+        "warmup_steps": 10,
+        "model_forward_seconds": 1.6837016925811767,
+        "autoregressive_loop_seconds": 1.8647917001508176,
+        "final_device_to_host_seconds": 0.0006094998680055141,
+        "mean_completed_step_seconds": 0.011099950596135819,
+        "completed_state_updates_per_second": 90.09049106471933,
+        "gpu_peak_allocated_bytes": 38267904,
+        "gpu_peak_reserved_bytes": 60817408,
+        "pure_timing_method": "CUDA Event per forward, sync at loop end",
+        "multi_trajectory_parallel_throughput": "not measured by CLI; one trajectory at a time",
+        "forecast_preparation_through_prediction_save_seconds": 2.007020900025964,
+        "timing_scope": "single trajectory incl normalization/H2D/warmup/loop/D2H/compressed shard save; excludes shared input load",
+        "shared_case_postprocess_and_figures_seconds": 9.795899800024927
+      },
+      {
+        "case_id": "E6_3_s7446",
+        "experiment": "E6-3",
+        "method": "bottom_bc",
+        "start_h": 7446,
+        "requested_steps": 168,
+        "completed_steps": 168,
+        "attempted_model_forwards": 168,
+        "batch_trajectories": 1,
+        "warmup_steps": 10,
+        "model_forward_seconds": 1.5611029472351075,
+        "autoregressive_loop_seconds": 1.7715421000029892,
+        "final_device_to_host_seconds": 0.0005566999316215515,
+        "mean_completed_step_seconds": 0.010544893452398745,
+        "completed_state_updates_per_second": 94.83263197624066,
+        "gpu_peak_allocated_bytes": 38267904,
+        "gpu_peak_reserved_bytes": 60817408,
+        "pure_timing_method": "CUDA Event per forward, sync at loop end",
+        "multi_trajectory_parallel_throughput": "not measured by CLI; one trajectory at a time",
+        "forecast_preparation_through_prediction_save_seconds": 1.9110793001018465,
+        "timing_scope": "single trajectory incl normalization/H2D/warmup/loop/D2H/compressed shard save; excludes shared input load",
+        "shared_case_postprocess_and_figures_seconds": 9.79590079979971
+      },
+      {
+        "case_id": "E6_3_s7732",
+        "experiment": "E6-3",
+        "method": "raw",
+        "start_h": 7732,
+        "requested_steps": 168,
+        "completed_steps": 168,
+        "attempted_model_forwards": 168,
+        "batch_trajectories": 1,
+        "warmup_steps": 10,
+        "model_forward_seconds": 1.5546131219863892,
+        "autoregressive_loop_seconds": 1.7174849999137223,
+        "final_device_to_host_seconds": 0.000566400121897459,
+        "mean_completed_step_seconds": 0.010223124999486442,
+        "completed_state_updates_per_second": 97.81744819223427,
+        "gpu_peak_allocated_bytes": 38267904,
+        "gpu_peak_reserved_bytes": 60817408,
+        "pure_timing_method": "CUDA Event per forward, sync at loop end",
+        "multi_trajectory_parallel_throughput": "not measured by CLI; one trajectory at a time",
+        "forecast_preparation_through_prediction_save_seconds": 1.8538087999913841,
+        "timing_scope": "single trajectory incl normalization/H2D/warmup/loop/D2H/compressed shard save; excludes shared input load",
+        "shared_case_postprocess_and_figures_seconds": 1.1600472000427544
+      },
+      {
+        "case_id": "E6_3_s7732",
+        "experiment": "E6-3",
+        "method": "bottom_bc",
+        "start_h": 7732,
+        "requested_steps": 168,
+        "completed_steps": 168,
+        "attempted_model_forwards": 168,
+        "batch_trajectories": 1,
+        "warmup_steps": 10,
+        "model_forward_seconds": 1.6383471374511718,
+        "autoregressive_loop_seconds": 1.8624078000430018,
+        "final_device_to_host_seconds": 0.0005781999789178371,
+        "mean_completed_step_seconds": 0.011085760714541678,
+        "completed_state_updates_per_second": 90.20580776998517,
+        "gpu_peak_allocated_bytes": 38267904,
+        "gpu_peak_reserved_bytes": 60817408,
+        "pure_timing_method": "CUDA Event per forward, sync at loop end",
+        "multi_trajectory_parallel_throughput": "not measured by CLI; one trajectory at a time",
+        "forecast_preparation_through_prediction_save_seconds": 1.9873819001950324,
+        "timing_scope": "single trajectory incl normalization/H2D/warmup/loop/D2H/compressed shard save; excludes shared input load",
+        "shared_case_postprocess_and_figures_seconds": 1.1600492000579834
+      },
+      {
+        "case_id": "E6_3_s8019",
+        "experiment": "E6-3",
+        "method": "raw",
+        "start_h": 8019,
+        "requested_steps": 168,
+        "completed_steps": 168,
+        "attempted_model_forwards": 168,
+        "batch_trajectories": 1,
+        "warmup_steps": 10,
+        "model_forward_seconds": 1.5273349432945251,
+        "autoregressive_loop_seconds": 1.6903941000346094,
+        "final_device_to_host_seconds": 0.0005999000277370214,
+        "mean_completed_step_seconds": 0.01006186964306315,
+        "completed_state_updates_per_second": 99.38510788493662,
+        "gpu_peak_allocated_bytes": 38267904,
+        "gpu_peak_reserved_bytes": 60817408,
+        "pure_timing_method": "CUDA Event per forward, sync at loop end",
+        "multi_trajectory_parallel_throughput": "not measured by CLI; one trajectory at a time",
+        "forecast_preparation_through_prediction_save_seconds": 1.8262406999710947,
+        "timing_scope": "single trajectory incl normalization/H2D/warmup/loop/D2H/compressed shard save; excludes shared input load",
+        "shared_case_postprocess_and_figures_seconds": 1.1397474999539554
+      },
+      {
+        "case_id": "E6_3_s8019",
+        "experiment": "E6-3",
+        "method": "bottom_bc",
+        "start_h": 8019,
+        "requested_steps": 168,
+        "completed_steps": 168,
+        "attempted_model_forwards": 168,
+        "batch_trajectories": 1,
+        "warmup_steps": 10,
+        "model_forward_seconds": 1.5419370584487915,
+        "autoregressive_loop_seconds": 1.7507060000207275,
+        "final_device_to_host_seconds": 0.0005504000000655651,
+        "mean_completed_step_seconds": 0.010420869047742426,
+        "completed_state_updates_per_second": 95.9612864741487,
+        "gpu_peak_allocated_bytes": 38267904,
+        "gpu_peak_reserved_bytes": 60817408,
+        "pure_timing_method": "CUDA Event per forward, sync at loop end",
+        "multi_trajectory_parallel_throughput": "not measured by CLI; one trajectory at a time",
+        "forecast_preparation_through_prediction_save_seconds": 1.8941331000532955,
+        "timing_scope": "single trajectory incl normalization/H2D/warmup/loop/D2H/compressed shard save; excludes shared input load",
+        "shared_case_postprocess_and_figures_seconds": 1.1397486000787467
+      },
+      {
+        "case_id": "E6_3_s8306",
+        "experiment": "E6-3",
+        "method": "raw",
+        "start_h": 8306,
+        "requested_steps": 168,
+        "completed_steps": 168,
+        "attempted_model_forwards": 168,
+        "batch_trajectories": 1,
+        "warmup_steps": 10,
+        "model_forward_seconds": 1.5592158427238465,
+        "autoregressive_loop_seconds": 1.7228900000918657,
+        "final_device_to_host_seconds": 0.0005552999209612608,
+        "mean_completed_step_seconds": 0.010255297619594438,
+        "completed_state_updates_per_second": 97.51057815127032,
+        "gpu_peak_allocated_bytes": 38267904,
+        "gpu_peak_reserved_bytes": 60817408,
+        "pure_timing_method": "CUDA Event per forward, sync at loop end",
+        "multi_trajectory_parallel_throughput": "not measured by CLI; one trajectory at a time",
+        "forecast_preparation_through_prediction_save_seconds": 1.8738275999203324,
+        "timing_scope": "single trajectory incl normalization/H2D/warmup/loop/D2H/compressed shard save; excludes shared input load",
+        "shared_case_postprocess_and_figures_seconds": 1.1395987998694181
+      },
+      {
+        "case_id": "E6_3_s8306",
+        "experiment": "E6-3",
+        "method": "bottom_bc",
+        "start_h": 8306,
+        "requested_steps": 168,
+        "completed_steps": 168,
+        "attempted_model_forwards": 168,
+        "batch_trajectories": 1,
+        "warmup_steps": 10,
+        "model_forward_seconds": 1.5822821083068848,
+        "autoregressive_loop_seconds": 1.8060945000033826,
+        "final_device_to_host_seconds": 0.0006506999488919973,
+        "mean_completed_step_seconds": 0.010750562500020135,
+        "completed_state_updates_per_second": 93.01838857251676,
+        "gpu_peak_allocated_bytes": 38267904,
+        "gpu_peak_reserved_bytes": 60817408,
+        "pure_timing_method": "CUDA Event per forward, sync at loop end",
+        "multi_trajectory_parallel_throughput": "not measured by CLI; one trajectory at a time",
+        "forecast_preparation_through_prediction_save_seconds": 1.941154700005427,
+        "timing_scope": "single trajectory incl normalization/H2D/warmup/loop/D2H/compressed shard save; excludes shared input load",
+        "shared_case_postprocess_and_figures_seconds": 1.1395998999942094
+      },
+      {
+        "case_id": "E6_3_s8593",
+        "experiment": "E6-3",
+        "method": "raw",
+        "start_h": 8593,
+        "requested_steps": 168,
+        "completed_steps": 168,
+        "attempted_model_forwards": 168,
+        "batch_trajectories": 1,
+        "warmup_steps": 10,
+        "model_forward_seconds": 1.5759897966384888,
+        "autoregressive_loop_seconds": 1.7426819000393152,
+        "final_device_to_host_seconds": 0.000636399956420064,
+        "mean_completed_step_seconds": 0.010373106547853067,
+        "completed_state_updates_per_second": 96.40313587706964,
+        "gpu_peak_allocated_bytes": 38267904,
+        "gpu_peak_reserved_bytes": 60817408,
+        "pure_timing_method": "CUDA Event per forward, sync at loop end",
+        "multi_trajectory_parallel_throughput": "not measured by CLI; one trajectory at a time",
+        "forecast_preparation_through_prediction_save_seconds": 1.8683074000291526,
+        "timing_scope": "single trajectory incl normalization/H2D/warmup/loop/D2H/compressed shard save; excludes shared input load",
+        "shared_case_postprocess_and_figures_seconds": 1.1642079001758248
+      },
+      {
+        "case_id": "E6_3_s8593",
+        "experiment": "E6-3",
+        "method": "bottom_bc",
+        "start_h": 8593,
+        "requested_steps": 168,
+        "completed_steps": 168,
+        "attempted_model_forwards": 168,
+        "batch_trajectories": 1,
+        "warmup_steps": 10,
+        "model_forward_seconds": 1.548045606136322,
+        "autoregressive_loop_seconds": 1.762453599832952,
+        "final_device_to_host_seconds": 0.0006500000599771738,
+        "mean_completed_step_seconds": 0.010490795237100906,
+        "completed_state_updates_per_second": 95.32165840616926,
+        "gpu_peak_allocated_bytes": 38267904,
+        "gpu_peak_reserved_bytes": 60817408,
+        "pure_timing_method": "CUDA Event per forward, sync at loop end",
+        "multi_trajectory_parallel_throughput": "not measured by CLI; one trajectory at a time",
+        "forecast_preparation_through_prediction_save_seconds": 1.9010823999997228,
+        "timing_scope": "single trajectory incl normalization/H2D/warmup/loop/D2H/compressed shard save; excludes shared input load",
+        "shared_case_postprocess_and_figures_seconds": 1.1642090000677854
+      },
+      {
+        "case_id": "E6_4_s7446",
+        "experiment": "E6-4",
+        "method": "raw",
+        "start_h": 7446,
+        "requested_steps": 720,
+        "completed_steps": 720,
+        "attempted_model_forwards": 720,
+        "batch_trajectories": 1,
+        "warmup_steps": 10,
+        "model_forward_seconds": 6.750313685417176,
+        "autoregressive_loop_seconds": 7.524017699994147,
+        "final_device_to_host_seconds": 0.0018695001490414143,
+        "mean_completed_step_seconds": 0.010450024583325205,
+        "completed_state_updates_per_second": 95.69355478796389,
+        "gpu_peak_allocated_bytes": 39409152,
+        "gpu_peak_reserved_bytes": 60817408,
+        "pure_timing_method": "CUDA Event per forward, sync at loop end",
+        "multi_trajectory_parallel_throughput": "not measured by CLI; one trajectory at a time",
+        "forecast_preparation_through_prediction_save_seconds": 7.754897200036794,
+        "timing_scope": "single trajectory incl normalization/H2D/warmup/loop/D2H/compressed shard save; excludes shared input load",
+        "shared_case_postprocess_and_figures_seconds": 12.649840800091624
+      },
+      {
+        "case_id": "E6_4_s7446",
+        "experiment": "E6-4",
+        "method": "bottom_bc",
+        "start_h": 7446,
+        "requested_steps": 720,
+        "completed_steps": 720,
+        "attempted_model_forwards": 720,
+        "batch_trajectories": 1,
+        "warmup_steps": 10,
+        "model_forward_seconds": 6.601535492897034,
+        "autoregressive_loop_seconds": 7.536204000003636,
+        "final_device_to_host_seconds": 0.001442299922928214,
+        "mean_completed_step_seconds": 0.01046695000000505,
+        "completed_state_updates_per_second": 95.53881503203107,
+        "gpu_peak_allocated_bytes": 39409152,
+        "gpu_peak_reserved_bytes": 60817408,
+        "pure_timing_method": "CUDA Event per forward, sync at loop end",
+        "multi_trajectory_parallel_throughput": "not measured by CLI; one trajectory at a time",
+        "forecast_preparation_through_prediction_save_seconds": 7.781305399956182,
+        "timing_scope": "single trajectory incl normalization/H2D/warmup/loop/D2H/compressed shard save; excludes shared input load",
+        "shared_case_postprocess_and_figures_seconds": 12.649842000100762
+      },
+      {
+        "case_id": "E6_4_s7594",
+        "experiment": "E6-4",
+        "method": "raw",
+        "start_h": 7594,
+        "requested_steps": 720,
+        "completed_steps": 720,
+        "attempted_model_forwards": 720,
+        "batch_trajectories": 1,
+        "warmup_steps": 10,
+        "model_forward_seconds": 6.736594327926635,
+        "autoregressive_loop_seconds": 7.487926000030711,
+        "final_device_to_host_seconds": 0.0015302000101655722,
+        "mean_completed_step_seconds": 0.010399897222264877,
+        "completed_state_updates_per_second": 96.15479640117263,
+        "gpu_peak_allocated_bytes": 39409152,
+        "gpu_peak_reserved_bytes": 60817408,
+        "pure_timing_method": "CUDA Event per forward, sync at loop end",
+        "multi_trajectory_parallel_throughput": "not measured by CLI; one trajectory at a time",
+        "forecast_preparation_through_prediction_save_seconds": 7.7207850001286715,
+        "timing_scope": "single trajectory incl normalization/H2D/warmup/loop/D2H/compressed shard save; excludes shared input load",
+        "shared_case_postprocess_and_figures_seconds": 2.9542024999391288
+      },
+      {
+        "case_id": "E6_4_s7594",
+        "experiment": "E6-4",
+        "method": "bottom_bc",
+        "start_h": 7594,
+        "requested_steps": 720,
+        "completed_steps": 720,
+        "attempted_model_forwards": 720,
+        "batch_trajectories": 1,
+        "warmup_steps": 10,
+        "model_forward_seconds": 6.522960742950439,
+        "autoregressive_loop_seconds": 7.435019199969247,
+        "final_device_to_host_seconds": 0.0015442001167684793,
+        "mean_completed_step_seconds": 0.010326415555512843,
+        "completed_state_updates_per_second": 96.8390236306287,
+        "gpu_peak_allocated_bytes": 39409152,
+        "gpu_peak_reserved_bytes": 60817408,
+        "pure_timing_method": "CUDA Event per forward, sync at loop end",
+        "multi_trajectory_parallel_throughput": "not measured by CLI; one trajectory at a time",
+        "forecast_preparation_through_prediction_save_seconds": 7.665730299893767,
+        "timing_scope": "single trajectory incl normalization/H2D/warmup/loop/D2H/compressed shard save; excludes shared input load",
+        "shared_case_postprocess_and_figures_seconds": 2.954203899949789
+      },
+      {
+        "case_id": "E6_4_s7743",
+        "experiment": "E6-4",
+        "method": "raw",
+        "start_h": 7743,
+        "requested_steps": 720,
+        "completed_steps": 720,
+        "attempted_model_forwards": 720,
+        "batch_trajectories": 1,
+        "warmup_steps": 10,
+        "model_forward_seconds": 6.627783840656281,
+        "autoregressive_loop_seconds": 7.3173477000091225,
+        "final_device_to_host_seconds": 0.001666500000283122,
+        "mean_completed_step_seconds": 0.010162982916679338,
+        "completed_state_updates_per_second": 98.3963082687874,
+        "gpu_peak_allocated_bytes": 39409152,
+        "gpu_peak_reserved_bytes": 60817408,
+        "pure_timing_method": "CUDA Event per forward, sync at loop end",
+        "multi_trajectory_parallel_throughput": "not measured by CLI; one trajectory at a time",
+        "forecast_preparation_through_prediction_save_seconds": 7.542553799925372,
+        "timing_scope": "single trajectory incl normalization/H2D/warmup/loop/D2H/compressed shard save; excludes shared input load",
+        "shared_case_postprocess_and_figures_seconds": 2.92962220008485
+      },
+      {
+        "case_id": "E6_4_s7743",
+        "experiment": "E6-4",
+        "method": "bottom_bc",
+        "start_h": 7743,
+        "requested_steps": 720,
+        "completed_steps": 720,
+        "attempted_model_forwards": 720,
+        "batch_trajectories": 1,
+        "warmup_steps": 10,
+        "model_forward_seconds": 6.885927684783936,
+        "autoregressive_loop_seconds": 7.825130000011995,
+        "final_device_to_host_seconds": 0.0013906999956816435,
+        "mean_completed_step_seconds": 0.010868236111127772,
+        "completed_state_updates_per_second": 92.01125093115338,
+        "gpu_peak_allocated_bytes": 39409152,
+        "gpu_peak_reserved_bytes": 60817408,
+        "pure_timing_method": "CUDA Event per forward, sync at loop end",
+        "multi_trajectory_parallel_throughput": "not measured by CLI; one trajectory at a time",
+        "forecast_preparation_through_prediction_save_seconds": 8.063471699832007,
+        "timing_scope": "single trajectory incl normalization/H2D/warmup/loop/D2H/compressed shard save; excludes shared input load",
+        "shared_case_postprocess_and_figures_seconds": 2.929623299976811
+      },
+      {
+        "case_id": "E6_4_s7892",
+        "experiment": "E6-4",
+        "method": "raw",
+        "start_h": 7892,
+        "requested_steps": 720,
+        "completed_steps": 720,
+        "attempted_model_forwards": 720,
+        "batch_trajectories": 1,
+        "warmup_steps": 10,
+        "model_forward_seconds": 6.905214873313904,
+        "autoregressive_loop_seconds": 7.636158500099555,
+        "final_device_to_host_seconds": 0.0017423001118004322,
+        "mean_completed_step_seconds": 0.010605775694582716,
+        "completed_state_updates_per_second": 94.28824715864832,
+        "gpu_peak_allocated_bytes": 39409152,
+        "gpu_peak_reserved_bytes": 60817408,
+        "pure_timing_method": "CUDA Event per forward, sync at loop end",
+        "multi_trajectory_parallel_throughput": "not measured by CLI; one trajectory at a time",
+        "forecast_preparation_through_prediction_save_seconds": 7.885439599864185,
+        "timing_scope": "single trajectory incl normalization/H2D/warmup/loop/D2H/compressed shard save; excludes shared input load",
+        "shared_case_postprocess_and_figures_seconds": 2.947417200077325
+      },
+      {
+        "case_id": "E6_4_s7892",
+        "experiment": "E6-4",
+        "method": "bottom_bc",
+        "start_h": 7892,
+        "requested_steps": 720,
+        "completed_steps": 720,
+        "attempted_model_forwards": 720,
+        "batch_trajectories": 1,
+        "warmup_steps": 10,
+        "model_forward_seconds": 6.807757480621338,
+        "autoregressive_loop_seconds": 7.77012740005739,
+        "final_device_to_host_seconds": 0.001377300126478076,
+        "mean_completed_step_seconds": 0.010791843611190819,
+        "completed_state_updates_per_second": 92.6625733311248,
+        "gpu_peak_allocated_bytes": 39409152,
+        "gpu_peak_reserved_bytes": 60817408,
+        "pure_timing_method": "CUDA Event per forward, sync at loop end",
+        "multi_trajectory_parallel_throughput": "not measured by CLI; one trajectory at a time",
+        "forecast_preparation_through_prediction_save_seconds": 7.99841869994998,
+        "timing_scope": "single trajectory incl normalization/H2D/warmup/loop/D2H/compressed shard save; excludes shared input load",
+        "shared_case_postprocess_and_figures_seconds": 2.9474182000849396
+      },
+      {
+        "case_id": "E6_4_s8041",
+        "experiment": "E6-4",
+        "method": "raw",
+        "start_h": 8041,
+        "requested_steps": 720,
+        "completed_steps": 720,
+        "attempted_model_forwards": 720,
+        "batch_trajectories": 1,
+        "warmup_steps": 10,
+        "model_forward_seconds": 6.8166233620643615,
+        "autoregressive_loop_seconds": 7.555146900005639,
+        "final_device_to_host_seconds": 0.0014037000946700573,
+        "mean_completed_step_seconds": 0.010493259583341165,
+        "completed_state_updates_per_second": 95.29927207629314,
+        "gpu_peak_allocated_bytes": 39409152,
+        "gpu_peak_reserved_bytes": 60817408,
+        "pure_timing_method": "CUDA Event per forward, sync at loop end",
+        "multi_trajectory_parallel_throughput": "not measured by CLI; one trajectory at a time",
+        "forecast_preparation_through_prediction_save_seconds": 7.794085100060329,
+        "timing_scope": "single trajectory incl normalization/H2D/warmup/loop/D2H/compressed shard save; excludes shared input load",
+        "shared_case_postprocess_and_figures_seconds": 2.992615799885243
+      },
+      {
+        "case_id": "E6_4_s8041",
+        "experiment": "E6-4",
+        "method": "bottom_bc",
+        "start_h": 8041,
+        "requested_steps": 720,
+        "completed_steps": 720,
+        "attempted_model_forwards": 720,
+        "batch_trajectories": 1,
+        "warmup_steps": 10,
+        "model_forward_seconds": 6.905255144119263,
+        "autoregressive_loop_seconds": 7.865228699985892,
+        "final_device_to_host_seconds": 0.0016925998497754335,
+        "mean_completed_step_seconds": 0.010923928749980405,
+        "completed_state_updates_per_second": 91.54215693706294,
+        "gpu_peak_allocated_bytes": 39409152,
+        "gpu_peak_reserved_bytes": 60817408,
+        "pure_timing_method": "CUDA Event per forward, sync at loop end",
+        "multi_trajectory_parallel_throughput": "not measured by CLI; one trajectory at a time",
+        "forecast_preparation_through_prediction_save_seconds": 8.110048699891195,
+        "timing_scope": "single trajectory incl normalization/H2D/warmup/loop/D2H/compressed shard save; excludes shared input load",
+        "shared_case_postprocess_and_figures_seconds": 2.9926169998943806
+      },
+      {
+        "case_id": "E6_5_s7446",
+        "experiment": "E6-5",
+        "method": "raw",
+        "start_h": 7446,
+        "requested_steps": 1315,
+        "completed_steps": 1315,
+        "attempted_model_forwards": 1315,
+        "batch_trajectories": 1,
+        "warmup_steps": 10,
+        "model_forward_seconds": 12.475505667209625,
+        "autoregressive_loop_seconds": 13.845264100003988,
+        "final_device_to_host_seconds": 0.0026802001520991325,
+        "mean_completed_step_seconds": 0.010528717946771094,
+        "completed_state_updates_per_second": 94.97832547662426,
+        "gpu_peak_allocated_bytes": 40640000,
+        "gpu_peak_reserved_bytes": 60817408,
+        "pure_timing_method": "CUDA Event per forward, sync at loop end",
+        "multi_trajectory_parallel_throughput": "not measured by CLI; one trajectory at a time",
+        "forecast_preparation_through_prediction_save_seconds": 14.212246099952608,
+        "timing_scope": "single trajectory incl normalization/H2D/warmup/loop/D2H/compressed shard save; excludes shared input load",
+        "shared_case_postprocess_and_figures_seconds": 15.831547599984333
+      },
+      {
+        "case_id": "E6_5_s7446",
+        "experiment": "E6-5",
+        "method": "bottom_bc",
+        "start_h": 7446,
+        "requested_steps": 1315,
+        "completed_steps": 1315,
+        "attempted_model_forwards": 1315,
+        "batch_trajectories": 1,
+        "warmup_steps": 10,
+        "model_forward_seconds": 12.420425824165344,
+        "autoregressive_loop_seconds": 14.1582537998911,
+        "final_device_to_host_seconds": 0.002306099981069565,
+        "mean_completed_step_seconds": 0.01076673292767384,
+        "completed_state_updates_per_second": 92.87868536514824,
+        "gpu_peak_allocated_bytes": 40640000,
+        "gpu_peak_reserved_bytes": 60817408,
+        "pure_timing_method": "CUDA Event per forward, sync at loop end",
+        "multi_trajectory_parallel_throughput": "not measured by CLI; one trajectory at a time",
+        "forecast_preparation_through_prediction_save_seconds": 14.492138999979943,
+        "timing_scope": "single trajectory incl normalization/H2D/warmup/loop/D2H/compressed shard save; excludes shared input load",
+        "shared_case_postprocess_and_figures_seconds": 15.831548999994993
+      },
+      {
+        "case_id": "E6_6_s0",
+        "experiment": "E6-6",
+        "method": "raw",
+        "start_h": 0,
+        "requested_steps": 8761,
+        "completed_steps": 5025,
+        "attempted_model_forwards": 5026,
+        "batch_trajectories": 1,
+        "warmup_steps": 10,
+        "model_forward_seconds": 45.129079433918,
+        "autoregressive_loop_seconds": 50.449636599980295,
+        "final_device_to_host_seconds": 0.007997600128874183,
+        "mean_completed_step_seconds": 0.010039728676612994,
+        "completed_state_updates_per_second": 99.60428535578318,
+        "gpu_peak_allocated_bytes": 56038400,
+        "gpu_peak_reserved_bytes": 60817408,
+        "pure_timing_method": "CUDA Event per forward, sync at loop end",
+        "multi_trajectory_parallel_throughput": "not measured by CLI; one trajectory at a time",
+        "forecast_preparation_through_prediction_save_seconds": 51.43680229992606,
+        "timing_scope": "single trajectory incl normalization/H2D/warmup/loop/D2H/compressed shard save; excludes shared input load",
+        "shared_case_postprocess_and_figures_seconds": 35.308949099853635
+      },
+      {
+        "case_id": "E6_6_s0",
+        "experiment": "E6-6",
+        "method": "bottom_bc",
+        "start_h": 0,
+        "requested_steps": 8761,
+        "completed_steps": 5038,
+        "attempted_model_forwards": 5039,
+        "batch_trajectories": 1,
+        "warmup_steps": 10,
+        "model_forward_seconds": 45.539338541984556,
+        "autoregressive_loop_seconds": 52.077185299945995,
+        "final_device_to_host_seconds": 0.0071622000541538,
+        "mean_completed_step_seconds": 0.010336876796337038,
+        "completed_state_updates_per_second": 96.74101952674513,
+        "gpu_peak_allocated_bytes": 56038400,
+        "gpu_peak_reserved_bytes": 60817408,
+        "pure_timing_method": "CUDA Event per forward, sync at loop end",
+        "multi_trajectory_parallel_throughput": "not measured by CLI; one trajectory at a time",
+        "forecast_preparation_through_prediction_save_seconds": 53.07858400000259,
+        "timing_scope": "single trajectory incl normalization/H2D/warmup/loop/D2H/compressed shard save; excludes shared input load",
+        "shared_case_postprocess_and_figures_seconds": 35.30895119998604
+      }
+    ],
+    "shared_input_load_and_verification_seconds": 7.12380150007084,
+    "prediction_session_seconds": 253.31794350012206,
+    "analysis_and_output_seconds": 126.7278937001247,
+    "combined_prediction_and_analysis_seconds": 380.04583720024675,
+    "note": "combined whole-invocation scope; shared input/figures/output not arbitrarily attributed to each trajectory",
+    "single_condition_batch_size": 1,
+    "parallel_trajectory_throughput": "not measured",
+    "versions": {
+      "python": "3.11.18",
+      "cuda_build": "12.8",
+      "torch": "2.11.0+cu128",
+      "neuraloperator": "2.0.0",
+      "numpy": "2.4.6",
+      "tensorboard": "2.21.0",
+      "pyyaml": "6.0.4"
+    },
+    "device": "cuda",
+    "gpu_name": "NVIDIA GeForce RTX 2060",
+    "complete_invocation_wall_seconds": 380.2578586000018,
+    "complete_invocation_scope": "this CLI invocation through files/figures/review output; analyze-only excludes previous prediction run",
+    "fresh_single_condition_end_to_end": false
+  },
+  "timing_scope": "Shared multi-case invocation, not separate end-to-end timing for each horizon; annual attempts truncated",
+  "inference_timing_earliest_start_per_horizon": [
+    {
+      "case_id": "E6_1_s7446",
+      "experiment": "E6-1",
+      "method": "raw",
+      "start_h": 7446,
+      "requested_steps": 24,
+      "completed_steps": 24,
+      "attempted_model_forwards": 24,
+      "batch_trajectories": 1,
+      "warmup_steps": 10,
+      "model_forward_seconds": 0.226644606590271,
+      "autoregressive_loop_seconds": 0.2498377999290824,
+      "final_device_to_host_seconds": 0.0004336999263614416,
+      "mean_completed_step_seconds": 0.010409908330378434,
+      "completed_state_updates_per_second": 96.06232526388125,
+      "gpu_peak_allocated_bytes": 37970432,
+      "gpu_peak_reserved_bytes": 58720256,
+      "pure_timing_method": "CUDA Event per forward, sync at loop end",
+      "multi_trajectory_parallel_throughput": "not measured by CLI; one trajectory at a time",
+      "forecast_preparation_through_prediction_save_seconds": 0.6489339999388903,
+      "timing_scope": "single trajectory incl normalization/H2D/warmup/loop/D2H/compressed shard save; excludes shared input load",
+      "shared_case_postprocess_and_figures_seconds": 7.931730499956757
+    },
+    {
+      "case_id": "E6_1_s7446",
+      "experiment": "E6-1",
+      "method": "bottom_bc",
+      "start_h": 7446,
+      "requested_steps": 24,
+      "completed_steps": 24,
+      "attempted_model_forwards": 24,
+      "batch_trajectories": 1,
+      "warmup_steps": 10,
+      "model_forward_seconds": 0.23568489742279053,
+      "autoregressive_loop_seconds": 0.26881160004995763,
+      "final_device_to_host_seconds": 0.00037640007212758064,
+      "mean_completed_step_seconds": 0.011200483335414901,
+      "completed_state_updates_per_second": 89.28186133165269,
+      "gpu_peak_allocated_bytes": 37970432,
+      "gpu_peak_reserved_bytes": 58720256,
+      "pure_timing_method": "CUDA Event per forward, sync at loop end",
+      "multi_trajectory_parallel_throughput": "not measured by CLI; one trajectory at a time",
+      "forecast_preparation_through_prediction_save_seconds": 0.39203300001099706,
+      "timing_scope": "single trajectory incl normalization/H2D/warmup/loop/D2H/compressed shard save; excludes shared input load",
+      "shared_case_postprocess_and_figures_seconds": 7.931731899967417
+    },
+    {
+      "case_id": "E6_2_s7446",
+      "experiment": "E6-2",
+      "method": "raw",
+      "start_h": 7446,
+      "requested_steps": 72,
+      "completed_steps": 72,
+      "attempted_model_forwards": 72,
+      "batch_trajectories": 1,
+      "warmup_steps": 10,
+      "model_forward_seconds": 0.6659297904968262,
+      "autoregressive_loop_seconds": 0.7325137001462281,
+      "final_device_to_host_seconds": 0.0005504000000655651,
+      "mean_completed_step_seconds": 0.010173801390919834,
+      "completed_state_updates_per_second": 98.29167698246053,
+      "gpu_peak_allocated_bytes": 38069248,
+      "gpu_peak_reserved_bytes": 58720256,
+      "pure_timing_method": "CUDA Event per forward, sync at loop end",
+      "multi_trajectory_parallel_throughput": "not measured by CLI; one trajectory at a time",
+      "forecast_preparation_through_prediction_save_seconds": 0.8434468999039382,
+      "timing_scope": "single trajectory incl normalization/H2D/warmup/loop/D2H/compressed shard save; excludes shared input load",
+      "shared_case_postprocess_and_figures_seconds": 8.557621999876574
+    },
+    {
+      "case_id": "E6_2_s7446",
+      "experiment": "E6-2",
+      "method": "bottom_bc",
+      "start_h": 7446,
+      "requested_steps": 72,
+      "completed_steps": 72,
+      "attempted_model_forwards": 72,
+      "batch_trajectories": 1,
+      "warmup_steps": 10,
+      "model_forward_seconds": 0.7105358419418335,
+      "autoregressive_loop_seconds": 0.8045463000889868,
+      "final_device_to_host_seconds": 0.0005059000104665756,
+      "mean_completed_step_seconds": 0.011174254167902594,
+      "completed_state_updates_per_second": 89.49143137198747,
+      "gpu_peak_allocated_bytes": 38069248,
+      "gpu_peak_reserved_bytes": 58720256,
+      "pure_timing_method": "CUDA Event per forward, sync at loop end",
+      "multi_trajectory_parallel_throughput": "not measured by CLI; one trajectory at a time",
+      "forecast_preparation_through_prediction_save_seconds": 0.9318520000670105,
+      "timing_scope": "single trajectory incl normalization/H2D/warmup/loop/D2H/compressed shard save; excludes shared input load",
+      "shared_case_postprocess_and_figures_seconds": 8.557623300002888
+    },
+    {
+      "case_id": "E6_3_s7446",
+      "experiment": "E6-3",
+      "method": "raw",
+      "start_h": 7446,
+      "requested_steps": 168,
+      "completed_steps": 168,
+      "attempted_model_forwards": 168,
+      "batch_trajectories": 1,
+      "warmup_steps": 10,
+      "model_forward_seconds": 1.6837016925811767,
+      "autoregressive_loop_seconds": 1.8647917001508176,
+      "final_device_to_host_seconds": 0.0006094998680055141,
+      "mean_completed_step_seconds": 0.011099950596135819,
+      "completed_state_updates_per_second": 90.09049106471933,
+      "gpu_peak_allocated_bytes": 38267904,
+      "gpu_peak_reserved_bytes": 60817408,
+      "pure_timing_method": "CUDA Event per forward, sync at loop end",
+      "multi_trajectory_parallel_throughput": "not measured by CLI; one trajectory at a time",
+      "forecast_preparation_through_prediction_save_seconds": 2.007020900025964,
+      "timing_scope": "single trajectory incl normalization/H2D/warmup/loop/D2H/compressed shard save; excludes shared input load",
+      "shared_case_postprocess_and_figures_seconds": 9.795899800024927
+    },
+    {
+      "case_id": "E6_3_s7446",
+      "experiment": "E6-3",
+      "method": "bottom_bc",
+      "start_h": 7446,
+      "requested_steps": 168,
+      "completed_steps": 168,
+      "attempted_model_forwards": 168,
+      "batch_trajectories": 1,
+      "warmup_steps": 10,
+      "model_forward_seconds": 1.5611029472351075,
+      "autoregressive_loop_seconds": 1.7715421000029892,
+      "final_device_to_host_seconds": 0.0005566999316215515,
+      "mean_completed_step_seconds": 0.010544893452398745,
+      "completed_state_updates_per_second": 94.83263197624066,
+      "gpu_peak_allocated_bytes": 38267904,
+      "gpu_peak_reserved_bytes": 60817408,
+      "pure_timing_method": "CUDA Event per forward, sync at loop end",
+      "multi_trajectory_parallel_throughput": "not measured by CLI; one trajectory at a time",
+      "forecast_preparation_through_prediction_save_seconds": 1.9110793001018465,
+      "timing_scope": "single trajectory incl normalization/H2D/warmup/loop/D2H/compressed shard save; excludes shared input load",
+      "shared_case_postprocess_and_figures_seconds": 9.79590079979971
+    },
+    {
+      "case_id": "E6_4_s7446",
+      "experiment": "E6-4",
+      "method": "raw",
+      "start_h": 7446,
+      "requested_steps": 720,
+      "completed_steps": 720,
+      "attempted_model_forwards": 720,
+      "batch_trajectories": 1,
+      "warmup_steps": 10,
+      "model_forward_seconds": 6.750313685417176,
+      "autoregressive_loop_seconds": 7.524017699994147,
+      "final_device_to_host_seconds": 0.0018695001490414143,
+      "mean_completed_step_seconds": 0.010450024583325205,
+      "completed_state_updates_per_second": 95.69355478796389,
+      "gpu_peak_allocated_bytes": 39409152,
+      "gpu_peak_reserved_bytes": 60817408,
+      "pure_timing_method": "CUDA Event per forward, sync at loop end",
+      "multi_trajectory_parallel_throughput": "not measured by CLI; one trajectory at a time",
+      "forecast_preparation_through_prediction_save_seconds": 7.754897200036794,
+      "timing_scope": "single trajectory incl normalization/H2D/warmup/loop/D2H/compressed shard save; excludes shared input load",
+      "shared_case_postprocess_and_figures_seconds": 12.649840800091624
+    },
+    {
+      "case_id": "E6_4_s7446",
+      "experiment": "E6-4",
+      "method": "bottom_bc",
+      "start_h": 7446,
+      "requested_steps": 720,
+      "completed_steps": 720,
+      "attempted_model_forwards": 720,
+      "batch_trajectories": 1,
+      "warmup_steps": 10,
+      "model_forward_seconds": 6.601535492897034,
+      "autoregressive_loop_seconds": 7.536204000003636,
+      "final_device_to_host_seconds": 0.001442299922928214,
+      "mean_completed_step_seconds": 0.01046695000000505,
+      "completed_state_updates_per_second": 95.53881503203107,
+      "gpu_peak_allocated_bytes": 39409152,
+      "gpu_peak_reserved_bytes": 60817408,
+      "pure_timing_method": "CUDA Event per forward, sync at loop end",
+      "multi_trajectory_parallel_throughput": "not measured by CLI; one trajectory at a time",
+      "forecast_preparation_through_prediction_save_seconds": 7.781305399956182,
+      "timing_scope": "single trajectory incl normalization/H2D/warmup/loop/D2H/compressed shard save; excludes shared input load",
+      "shared_case_postprocess_and_figures_seconds": 12.649842000100762
+    },
+    {
+      "case_id": "E6_5_s7446",
+      "experiment": "E6-5",
+      "method": "raw",
+      "start_h": 7446,
+      "requested_steps": 1315,
+      "completed_steps": 1315,
+      "attempted_model_forwards": 1315,
+      "batch_trajectories": 1,
+      "warmup_steps": 10,
+      "model_forward_seconds": 12.475505667209625,
+      "autoregressive_loop_seconds": 13.845264100003988,
+      "final_device_to_host_seconds": 0.0026802001520991325,
+      "mean_completed_step_seconds": 0.010528717946771094,
+      "completed_state_updates_per_second": 94.97832547662426,
+      "gpu_peak_allocated_bytes": 40640000,
+      "gpu_peak_reserved_bytes": 60817408,
+      "pure_timing_method": "CUDA Event per forward, sync at loop end",
+      "multi_trajectory_parallel_throughput": "not measured by CLI; one trajectory at a time",
+      "forecast_preparation_through_prediction_save_seconds": 14.212246099952608,
+      "timing_scope": "single trajectory incl normalization/H2D/warmup/loop/D2H/compressed shard save; excludes shared input load",
+      "shared_case_postprocess_and_figures_seconds": 15.831547599984333
+    },
+    {
+      "case_id": "E6_5_s7446",
+      "experiment": "E6-5",
+      "method": "bottom_bc",
+      "start_h": 7446,
+      "requested_steps": 1315,
+      "completed_steps": 1315,
+      "attempted_model_forwards": 1315,
+      "batch_trajectories": 1,
+      "warmup_steps": 10,
+      "model_forward_seconds": 12.420425824165344,
+      "autoregressive_loop_seconds": 14.1582537998911,
+      "final_device_to_host_seconds": 0.002306099981069565,
+      "mean_completed_step_seconds": 0.01076673292767384,
+      "completed_state_updates_per_second": 92.87868536514824,
+      "gpu_peak_allocated_bytes": 40640000,
+      "gpu_peak_reserved_bytes": 60817408,
+      "pure_timing_method": "CUDA Event per forward, sync at loop end",
+      "multi_trajectory_parallel_throughput": "not measured by CLI; one trajectory at a time",
+      "forecast_preparation_through_prediction_save_seconds": 14.492138999979943,
+      "timing_scope": "single trajectory incl normalization/H2D/warmup/loop/D2H/compressed shard save; excludes shared input load",
+      "shared_case_postprocess_and_figures_seconds": 15.831548999994993
+    },
+    {
+      "case_id": "E6_6_s0",
+      "experiment": "E6-6",
+      "method": "raw",
+      "start_h": 0,
+      "requested_steps": 8761,
+      "completed_steps": 5025,
+      "attempted_model_forwards": 5026,
+      "batch_trajectories": 1,
+      "warmup_steps": 10,
+      "model_forward_seconds": 45.129079433918,
+      "autoregressive_loop_seconds": 50.449636599980295,
+      "final_device_to_host_seconds": 0.007997600128874183,
+      "mean_completed_step_seconds": 0.010039728676612994,
+      "completed_state_updates_per_second": 99.60428535578318,
+      "gpu_peak_allocated_bytes": 56038400,
+      "gpu_peak_reserved_bytes": 60817408,
+      "pure_timing_method": "CUDA Event per forward, sync at loop end",
+      "multi_trajectory_parallel_throughput": "not measured by CLI; one trajectory at a time",
+      "forecast_preparation_through_prediction_save_seconds": 51.43680229992606,
+      "timing_scope": "single trajectory incl normalization/H2D/warmup/loop/D2H/compressed shard save; excludes shared input load",
+      "shared_case_postprocess_and_figures_seconds": 35.308949099853635
+    },
+    {
+      "case_id": "E6_6_s0",
+      "experiment": "E6-6",
+      "method": "bottom_bc",
+      "start_h": 0,
+      "requested_steps": 8761,
+      "completed_steps": 5038,
+      "attempted_model_forwards": 5039,
+      "batch_trajectories": 1,
+      "warmup_steps": 10,
+      "model_forward_seconds": 45.539338541984556,
+      "autoregressive_loop_seconds": 52.077185299945995,
+      "final_device_to_host_seconds": 0.0071622000541538,
+      "mean_completed_step_seconds": 0.010336876796337038,
+      "completed_state_updates_per_second": 96.74101952674513,
+      "gpu_peak_allocated_bytes": 56038400,
+      "gpu_peak_reserved_bytes": 60817408,
+      "pure_timing_method": "CUDA Event per forward, sync at loop end",
+      "multi_trajectory_parallel_throughput": "not measured by CLI; one trajectory at a time",
+      "forecast_preparation_through_prediction_save_seconds": 53.07858400000259,
+      "timing_scope": "single trajectory incl normalization/H2D/warmup/loop/D2H/compressed shard save; excludes shared input load",
+      "shared_case_postprocess_and_figures_seconds": 35.30895119998604
+    }
+  ],
+  "uncertainties": [
+    "COMSOL solver initial setting vs nonuniform exported t0 unresolved",
+    "inter-record meteorological interpolation unresolved; confirmed hourly alignment unchanged",
+    "annual includes training and validation, not independent annual generalization",
+    "causes of instability are hypotheses, not established causal mechanisms",
+    "no engineering acceptance tolerance supplied; no acceptance declared",
+    "formal 8761-step timing unavailable because both attempts failed",
+    "overlapping test windows not independent statistical samples"
+  ]
+}

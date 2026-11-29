@@ -76,6 +76,10 @@ uv run --locked python -m src.evaluate --run results/experiments/formal/train_20
 
 文件名中的weihai用于数据和报告的来源身份，不替换成“通用结果”。既有正式训练完成100轮，最佳第92轮；单步teacher forcing全场RMSE为0.01510 K、沥青RMSE为0.05543 K。底部及部分深度劣于持续性基线，不能据此宣称长期求解或科研验收通过。详见[正式评价报告](results/metrics/weihai_fno_formal_evaluation.md)。
 
+## 自主连续递推
+
+第六阶段自主连续递推入口为`src.rollout`，源码保持已有训练与评价模块不变。核心只接收初始场、气象、坐标及固定归一化，不接收未来真值；底部13℃硬约束仅作显式配对诊断。开发阶段仅合成测试和4步流程检查，长轨迹由用户独立运行。预定窗口、全年演示边界、计时与全部PowerShell命令见[自主递推说明](docs/fno_rollout.md)。
+
 ## 数据保护与追溯
 
 原始TXT、处理后CSV/NPZ、模型权重、有效日志与科学图件保留本地。输出默认拒绝覆盖目标文件；只有显式--overwrite才覆盖指定输出，不清空目录、不触碰原始输入。Git不代替数据备份；虚拟环境、缓存、大数值数据和权重不提交，不自动commit/push。

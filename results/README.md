@@ -4,6 +4,7 @@
 | --- | --- |
 | experiments/formal/ | 正式路面训练：配置/统计、best/last、CSV/JSON、TensorBoard、源码快照及评价 |
 | experiments/smoke_tests/ | 固定子集、短程及恢复检查；保留成功/失败证据和已有权重 |
+| experiments/rollout/ | 自主递推各次独立运行；suite=smoke仅短程检查，test/year/all才是正式请求实验 |
 | benchmark/ | 独立无量纲解析热传导数据、训练和冻结评价 |
 | metrics/ | 具体数据实例的预处理、验收、归一化与评价报告 |
 | metrics/archive/ | 已完成前置验收、精简测试报告、路径迁移及旧文档 |

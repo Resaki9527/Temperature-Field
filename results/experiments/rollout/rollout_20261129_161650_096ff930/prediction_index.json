@@ -1,0 +1,60 @@
+[
+  {
+    "case_id": "SMOKE_s7446",
+    "experiment": "SMOKE",
+    "start_h": 7446,
+    "steps": 4,
+    "role": "flow_check_only",
+    "method": "raw",
+    "path": "trajectories\\SMOKE_s7446_raw.npz",
+    "sha256": "132673a7fa0f03bcc1938b27bbf4caf7eba893afa05f89a10e639f9c546092df",
+    "timing": {
+      "requested_steps": 4,
+      "completed_steps": 4,
+      "attempted_model_forwards": 4,
+      "batch_trajectories": 1,
+      "warmup_steps": 10,
+      "model_forward_seconds": 0.039635968208312986,
+      "autoregressive_loop_seconds": 0.04541300004348159,
+      "final_device_to_host_seconds": 0.0004469000268727541,
+      "mean_completed_step_seconds": 0.011353250010870397,
+      "completed_state_updates_per_second": 88.08050549776759,
+      "gpu_peak_allocated_bytes": 37929472,
+      "gpu_peak_reserved_bytes": 58720256,
+      "pure_timing_method": "CUDA Event per forward, sync at loop end",
+      "multi_trajectory_parallel_throughput": "not measured by CLI; one trajectory at a time",
+      "forecast_preparation_through_prediction_save_seconds": 0.4728858999442309,
+      "timing_scope": "single trajectory incl normalization/H2D/warmup/loop/D2H/compressed shard save; excludes shared input load"
+    },
+    "failure": null
+  },
+  {
+    "case_id": "SMOKE_s7446",
+    "experiment": "SMOKE",
+    "start_h": 7446,
+    "steps": 4,
+    "role": "flow_check_only",
+    "method": "bottom_bc",
+    "path": "trajectories\\SMOKE_s7446_bottom_bc.npz",
+    "sha256": "fb6775a51831f6d5e4a09ea3e200dccb45623878b449686fa80ecccf4bd605d9",
+    "timing": {
+      "requested_steps": 4,
+      "completed_steps": 4,
+      "attempted_model_forwards": 4,
+      "batch_trajectories": 1,
+      "warmup_steps": 10,
+      "model_forward_seconds": 0.04076329612731933,
+      "autoregressive_loop_seconds": 0.04729420016519725,
+      "final_device_to_host_seconds": 0.00034840009175240993,
+      "mean_completed_step_seconds": 0.011823550041299313,
+      "completed_state_updates_per_second": 84.57696685910994,
+      "gpu_peak_allocated_bytes": 37929472,
+      "gpu_peak_reserved_bytes": 58720256,
+      "pure_timing_method": "CUDA Event per forward, sync at loop end",
+      "multi_trajectory_parallel_throughput": "not measured by CLI; one trajectory at a time",
+      "forecast_preparation_through_prediction_save_seconds": 0.16455959994345903,
+      "timing_scope": "single trajectory incl normalization/H2D/warmup/loop/D2H/compressed shard save; excludes shared input load"
+    },
+    "failure": null
+  }
+]

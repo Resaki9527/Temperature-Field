@@ -5,6 +5,7 @@
 | 文件 | 用途 |
 | --- | --- |
 | fno_baseline.yaml | 固定结构路面FNO配置，当前数据/审核参数以威海为例，输出根为results/experiments |
+| fno_rollout.yaml | 已有冻结模型的自主递推设置，默认CLI为4步smoke，正式all/test/year由用户启动 |
 | heat_benchmark.yaml | 独立无量纲解析热传导基准配置 |
 | heat_equation.py | 解析标签、轨迹划分及基准实验组织，复用src模型与训练循环 |
 | verify_fno_official.py | 官方FNO结构、合成数值及可选真实训练Batch的接口验证 |

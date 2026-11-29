@@ -11,6 +11,8 @@
 | 解析热传导基准 | heat_benchmark_validation.json/md |
 | 正式训练准备与数值回归证据 | weihai_fno_stage5_validation.json/md、weihai_fno_stage5_regression.json |
 | 正式训练独立评价 | weihai_fno_formal_evaluation.json/md |
+| 自主递推开发检查（仅4步流程验证，非正式长时评价） | [weihai_fno_rollout_preparation.md](weihai_fno_rollout_preparation.md)、weihai_fno_rollout_preparation.json |
+| 自主递推正式结果分析（全年出现发散，待人工审核） | [weihai_fno_rollout_evaluation.md](weihai_fno_rollout_evaluation.md)、weihai_fno_rollout_evaluation.json |
 | 阶段测试精简记录、路径迁移及完整性 | archive/organization_20261129/ |
 
 现有正式实验：`results/experiments/formal/train_20261129_142000_d8241922/`；单步评价在其`evaluation/single_step_20261129_150600_5dd27475/`。旧报告中`results/fno/...`是历史位置，按归档manifest.json查找，不改变原报告的哈希记录。
