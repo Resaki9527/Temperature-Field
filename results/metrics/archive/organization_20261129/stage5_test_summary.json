@@ -1,0 +1,914 @@
+{
+  "source_xml": "results\\metrics\\weihai_fno_stage5_tests.xml",
+  "source_sha256": "bf52122f270e26d3eec4aecc9caa4b8403a8af984298f3923afb10844b9cc3f5",
+  "test_count": 180,
+  "counts": {
+    "passed": 180,
+    "failed": 0,
+    "error": 0,
+    "skipped": 0
+  },
+  "cases": [
+    {
+      "id": "tests.test_alignment.test_unconfirmed_mapping_cannot_create_files",
+      "status": "passed",
+      "seconds": 0.037
+    },
+    {
+      "id": "tests.test_alignment.test_preserve_all_source_fields_and_pair_original_axes",
+      "status": "passed",
+      "seconds": 0.186
+    },
+    {
+      "id": "tests.test_alignment.test_overwrite_is_opt_in_and_preserves_other_files",
+      "status": "passed",
+      "seconds": 0.244
+    },
+    {
+      "id": "tests.test_alignment.test_late_collision_prevents_partial_generation",
+      "status": "passed",
+      "seconds": 0.045
+    },
+    {
+      "id": "tests.test_alignment.test_bad_weather_rejected_without_outputs[1,1,2,3\\n]",
+      "status": "passed",
+      "seconds": 0.05
+    },
+    {
+      "id": "tests.test_alignment.test_bad_weather_rejected_without_outputs[1,1,2,3\\n1,2,3,4\\n3,3,4,5\\n]",
+      "status": "passed",
+      "seconds": 0.052
+    },
+    {
+      "id": "tests.test_alignment.test_bad_weather_rejected_without_outputs[1,1,2,3\\n3,2,3,4\\n2,3,4,5\\n]",
+      "status": "passed",
+      "seconds": 0.049
+    },
+    {
+      "id": "tests.test_alignment.test_bad_weather_rejected_without_outputs[1,1,2,3\\n2,,3,4\\n3,3,4,5\\n]",
+      "status": "passed",
+      "seconds": 0.05
+    },
+    {
+      "id": "tests.test_alignment.test_bad_weather_rejected_without_outputs[1,1,2,3\\n2,NaN,3,4\\n3,3,4,5\\n]",
+      "status": "passed",
+      "seconds": 0.051
+    },
+    {
+      "id": "tests.test_alignment.test_bad_weather_rejected_without_outputs[1,1,2,3\\n2,1,Inf,4\\n3,3,4,5\\n]",
+      "status": "passed",
+      "seconds": 0.049
+    },
+    {
+      "id": "tests.test_alignment.test_bad_temperature_last_grid_rejected_before_any_write[changes0]",
+      "status": "passed",
+      "seconds": 0.066
+    },
+    {
+      "id": "tests.test_alignment.test_bad_temperature_last_grid_rejected_before_any_write[changes1]",
+      "status": "passed",
+      "seconds": 0.073
+    },
+    {
+      "id": "tests.test_alignment.test_bad_temperature_last_grid_rejected_before_any_write[changes2]",
+      "status": "passed",
+      "seconds": 0.065
+    },
+    {
+      "id": "tests.test_alignment.test_bad_temperature_last_grid_rejected_before_any_write[changes3]",
+      "status": "passed",
+      "seconds": 0.064
+    },
+    {
+      "id": "tests.test_alignment.test_bad_temperature_last_grid_rejected_before_any_write[changes4]",
+      "status": "passed",
+      "seconds": 0.063
+    },
+    {
+      "id": "tests.test_alignment.test_bad_temperature_last_grid_rejected_before_any_write[changes5]",
+      "status": "passed",
+      "seconds": 0.064
+    },
+    {
+      "id": "tests.test_alignment.test_bad_temperature_last_grid_rejected_before_any_write[changes6]",
+      "status": "passed",
+      "seconds": 0.062
+    },
+    {
+      "id": "tests.test_alignment.test_bad_temperature_last_grid_rejected_before_any_write[changes7]",
+      "status": "passed",
+      "seconds": 0.064
+    },
+    {
+      "id": "tests.test_alignment.test_original_inputs_and_raw_directory_are_protected",
+      "status": "passed",
+      "seconds": 0.024
+    },
+    {
+      "id": "tests.test_alignment.test_csv_column_order_and_invalid_number_rejected",
+      "status": "passed",
+      "seconds": 0.021
+    },
+    {
+      "id": "tests.test_alignment.test_cli_passes_confirmation_and_overwrite",
+      "status": "passed",
+      "seconds": 0.004
+    },
+    {
+      "id": "tests.test_alignment.test_mapping_uses_time_and_identifier_instead_of_position",
+      "status": "passed",
+      "seconds": 0.002
+    },
+    {
+      "id": "tests.test_alignment.test_unverified_or_discontinuous_physical_times_rejected[time0]",
+      "status": "passed",
+      "seconds": 0.002
+    },
+    {
+      "id": "tests.test_alignment.test_unverified_or_discontinuous_physical_times_rejected[time1]",
+      "status": "passed",
+      "seconds": 0.001
+    },
+    {
+      "id": "tests.test_alignment.test_unverified_or_discontinuous_physical_times_rejected[time2]",
+      "status": "passed",
+      "seconds": 0.001
+    },
+    {
+      "id": "tests.test_alignment.test_unverified_or_discontinuous_physical_times_rejected[time3]",
+      "status": "passed",
+      "seconds": 0.001
+    },
+    {
+      "id": "tests.test_alignment.test_unverified_or_discontinuous_physical_times_rejected[time4]",
+      "status": "passed",
+      "seconds": 0.001
+    },
+    {
+      "id": "tests.test_alignment.test_mapping_does_not_extend_beyond_confirmed_year",
+      "status": "passed",
+      "seconds": 0.001
+    },
+    {
+      "id": "tests.test_alignment.test_full_year_boundary_mapping_and_cross_grid_consistency",
+      "status": "passed",
+      "seconds": 0.717
+    },
+    {
+      "id": "tests.test_environment.test_python_and_imports",
+      "status": "passed",
+      "seconds": 0.883
+    },
+    {
+      "id": "tests.test_environment.test_numerical_operations",
+      "status": "passed",
+      "seconds": 0.003
+    },
+    {
+      "id": "tests.test_environment.test_hdf5_in_memory_roundtrip",
+      "status": "passed",
+      "seconds": 0.004
+    },
+    {
+      "id": "tests.test_environment.test_headless_plot",
+      "status": "passed",
+      "seconds": 0.096
+    },
+    {
+      "id": "tests.test_fno_official.test_shapes_and_no_input_mutation[256]",
+      "status": "passed",
+      "seconds": 0.051
+    },
+    {
+      "id": "tests.test_fno_official.test_shapes_and_no_input_mutation[512]",
+      "status": "passed",
+      "seconds": 0.041
+    },
+    {
+      "id": "tests.test_fno_official.test_shapes_and_no_input_mutation[1024]",
+      "status": "passed",
+      "seconds": 0.042
+    },
+    {
+      "id": "tests.test_fno_official.test_reviewed_official_structure_and_parameter_count",
+      "status": "passed",
+      "seconds": 0.017
+    },
+    {
+      "id": "tests.test_fno_official.test_residual_matches_independent_hand_calculation[0.0]",
+      "status": "passed",
+      "seconds": 0.021
+    },
+    {
+      "id": "tests.test_fno_official.test_residual_matches_independent_hand_calculation[0.25]",
+      "status": "passed",
+      "seconds": 0.016
+    },
+    {
+      "id": "tests.test_fno_official.test_residual_matches_independent_hand_calculation[-0.5]",
+      "status": "passed",
+      "seconds": 0.018
+    },
+    {
+      "id": "tests.test_fno_official.test_direct_prediction_returns_fno_output",
+      "status": "passed",
+      "seconds": 0.016
+    },
+    {
+      "id": "tests.test_fno_official.test_residual_input_gradient_is_identity_with_zero_fno",
+      "status": "passed",
+      "seconds": 0.018
+    },
+    {
+      "id": "tests.test_fno_official.test_cpu_backward_and_synthetic_optimizer_step",
+      "status": "passed",
+      "seconds": 2.843
+    },
+    {
+      "id": "tests.test_fno_official.test_cpu_initialization_and_forward_reproducible",
+      "status": "passed",
+      "seconds": 0.072
+    },
+    {
+      "id": "tests.test_fno_official.test_official_spectral_truncation_against_analytic_cosine[0]",
+      "status": "passed",
+      "seconds": 0.007
+    },
+    {
+      "id": "tests.test_fno_official.test_official_spectral_truncation_against_analytic_cosine[5]",
+      "status": "passed",
+      "seconds": 0.006
+    },
+    {
+      "id": "tests.test_fno_official.test_official_spectral_truncation_against_analytic_cosine[16]",
+      "status": "passed",
+      "seconds": 0.006
+    },
+    {
+      "id": "tests.test_fno_official.test_official_spectral_truncation_against_analytic_cosine[20]",
+      "status": "passed",
+      "seconds": 0.006
+    },
+    {
+      "id": "tests.test_fno_official.test_cuda_forward_backward_and_reproducibility",
+      "status": "passed",
+      "seconds": 1.281
+    },
+    {
+      "id": "tests.test_fno_official.test_reject_invalid_input[shape0-dtype0]",
+      "status": "passed",
+      "seconds": 0.016
+    },
+    {
+      "id": "tests.test_fno_official.test_reject_invalid_input[shape1-dtype1]",
+      "status": "passed",
+      "seconds": 0.016
+    },
+    {
+      "id": "tests.test_fno_official.test_reject_invalid_input[shape2-dtype2]",
+      "status": "passed",
+      "seconds": 0.017
+    },
+    {
+      "id": "tests.test_fno_official.test_reject_invalid_input[shape3-dtype3]",
+      "status": "passed",
+      "seconds": 0.016
+    },
+    {
+      "id": "tests.test_fno_official.test_invalid_configuration[config0]",
+      "status": "passed",
+      "seconds": 0.004
+    },
+    {
+      "id": "tests.test_fno_official.test_invalid_configuration[config1]",
+      "status": "passed",
+      "seconds": 0.004
+    },
+    {
+      "id": "tests.test_fno_official.test_invalid_configuration[config2]",
+      "status": "passed",
+      "seconds": 0.004
+    },
+    {
+      "id": "tests.test_fno_official.test_invalid_configuration[config3]",
+      "status": "passed",
+      "seconds": 0.004
+    },
+    {
+      "id": "tests.test_fno_official.test_invalid_configuration[config4]",
+      "status": "passed",
+      "seconds": 0.004
+    },
+    {
+      "id": "tests.test_fno_official.test_invalid_configuration[config5]",
+      "status": "passed",
+      "seconds": 0.004
+    },
+    {
+      "id": "tests.test_formal_evaluation.test_error_statistics_hand_calculation_and_no_broadcast",
+      "status": "passed",
+      "seconds": 0.002
+    },
+    {
+      "id": "tests.test_formal_evaluation.test_layer_and_bottom_metrics_are_distinct",
+      "status": "passed",
+      "seconds": 0.002
+    },
+    {
+      "id": "tests.test_formal_evaluation.test_epoch_bottom_prescribed_and_incomplete_batch",
+      "status": "passed",
+      "seconds": 0.004
+    },
+    {
+      "id": "tests.test_formal_evaluation.test_case_selection_uses_reference_only_and_first_tie",
+      "status": "passed",
+      "seconds": 0.001
+    },
+    {
+      "id": "tests.test_formal_evaluation.test_timing_summary_hand_calculation",
+      "status": "passed",
+      "seconds": 0.002
+    },
+    {
+      "id": "tests.test_formal_evaluation.test_scientific_protection_stays_strict_and_placeholder_separate",
+      "status": "passed",
+      "seconds": 0.012
+    },
+    {
+      "id": "tests.test_formal_evaluation.test_reviewed_parameters_mismatch_stops",
+      "status": "passed",
+      "seconds": 0.01
+    },
+    {
+      "id": "tests.test_formal_evaluation.test_formal_config_retains_physics",
+      "status": "passed",
+      "seconds": 0.006
+    },
+    {
+      "id": "tests.test_formal_evaluation.test_formal_evaluation_end_to_end_synthetic",
+      "status": "passed",
+      "seconds": 4.785
+    },
+    {
+      "id": "tests.test_heat_benchmark.test_independent_single_sine_half_life_and_energy",
+      "status": "passed",
+      "seconds": 0.002
+    },
+    {
+      "id": "tests.test_heat_benchmark.test_initial_boundaries_pde_modes_energy_and_partition",
+      "status": "passed",
+      "seconds": 0.028
+    },
+    {
+      "id": "tests.test_heat_benchmark.test_each_mode_independent_decay[1]",
+      "status": "passed",
+      "seconds": 0.002
+    },
+    {
+      "id": "tests.test_heat_benchmark.test_each_mode_independent_decay[2]",
+      "status": "passed",
+      "seconds": 0.002
+    },
+    {
+      "id": "tests.test_heat_benchmark.test_each_mode_independent_decay[3]",
+      "status": "passed",
+      "seconds": 0.002
+    },
+    {
+      "id": "tests.test_heat_benchmark.test_each_mode_independent_decay[4]",
+      "status": "passed",
+      "seconds": 0.002
+    },
+    {
+      "id": "tests.test_heat_benchmark.test_each_mode_independent_decay[5]",
+      "status": "passed",
+      "seconds": 0.002
+    },
+    {
+      "id": "tests.test_heat_benchmark.test_modified_analytic_labels_or_overlapping_splits_fail",
+      "status": "passed",
+      "seconds": 0.027
+    },
+    {
+      "id": "tests.test_heat_benchmark.test_training_only_normalization_and_inverse",
+      "status": "passed",
+      "seconds": 0.003
+    },
+    {
+      "id": "tests.test_heat_benchmark.test_dataset_three_channels_and_trajectory_boundaries",
+      "status": "passed",
+      "seconds": 0.009
+    },
+    {
+      "id": "tests.test_heat_benchmark.test_three_channel_residual_and_official_forward",
+      "status": "passed",
+      "seconds": 0.054
+    },
+    {
+      "id": "tests.test_heat_benchmark.test_rollout_uses_own_prediction_and_does_not_fix_boundaries",
+      "status": "passed",
+      "seconds": 0.004
+    },
+    {
+      "id": "tests.test_heat_benchmark.test_pure_mse_and_dimensionless_accumulation",
+      "status": "passed",
+      "seconds": 0.003
+    },
+    {
+      "id": "tests.test_heat_benchmark.test_shared_training_engine_dimensionless_path",
+      "status": "passed",
+      "seconds": 1.038
+    },
+    {
+      "id": "tests.test_heat_benchmark.test_transient_windows_replace_retries_without_deleting",
+      "status": "passed",
+      "seconds": 0.006
+    },
+    {
+      "id": "tests.test_heat_benchmark.test_persistent_windows_lock_stops_and_preserves_files",
+      "status": "passed",
+      "seconds": 0.006
+    },
+    {
+      "id": "tests.test_losses_training.test_hand_calculated_loss_and_gradient",
+      "status": "passed",
+      "seconds": 0.007
+    },
+    {
+      "id": "tests.test_losses_training.test_mask_selects_actual_boolean_positions",
+      "status": "passed",
+      "seconds": 0.005
+    },
+    {
+      "id": "tests.test_losses_training.test_invalid_mask[mask0]",
+      "status": "passed",
+      "seconds": 0.004
+    },
+    {
+      "id": "tests.test_losses_training.test_invalid_mask[mask1]",
+      "status": "passed",
+      "seconds": 0.004
+    },
+    {
+      "id": "tests.test_losses_training.test_invalid_mask[mask2]",
+      "status": "passed",
+      "seconds": 0.004
+    },
+    {
+      "id": "tests.test_losses_training.test_invalid_mask[mask3]",
+      "status": "passed",
+      "seconds": 0.004
+    },
+    {
+      "id": "tests.test_losses_training.test_wrong_shape_and_nonfinite_rejected",
+      "status": "passed",
+      "seconds": 0.004
+    },
+    {
+      "id": "tests.test_losses_training.test_physical_metrics_independent_hand_calculation",
+      "status": "passed",
+      "seconds": 0.007
+    },
+    {
+      "id": "tests.test_losses_training.test_incomplete_last_batch_is_element_weighted",
+      "status": "passed",
+      "seconds": 0.006
+    },
+    {
+      "id": "tests.test_losses_training.test_cuda_loss_matches_cpu",
+      "status": "passed",
+      "seconds": 0.057
+    },
+    {
+      "id": "tests.test_losses_training.test_validation_does_not_update_or_double_add_temperature",
+      "status": "passed",
+      "seconds": 0.01
+    },
+    {
+      "id": "tests.test_losses_training.test_best_selection_and_plateau_scheduler",
+      "status": "passed",
+      "seconds": 0.004
+    },
+    {
+      "id": "tests.test_losses_training.test_checkpoint_resume_equals_uninterrupted_training",
+      "status": "passed",
+      "seconds": 3.925
+    },
+    {
+      "id": "tests.test_losses_training.test_interrupt_keeps_last_completed_epoch",
+      "status": "passed",
+      "seconds": 3.68
+    },
+    {
+      "id": "tests.test_losses_training.test_best_checkpoint_is_not_overwritten_by_worse_epoch",
+      "status": "passed",
+      "seconds": 2.672
+    },
+    {
+      "id": "tests.test_losses_training.test_early_stopping_counts_nonimproving_epochs",
+      "status": "passed",
+      "seconds": 1.269
+    },
+    {
+      "id": "tests.test_losses_training.test_cuda_official_fno_adamw_resume_is_exact",
+      "status": "passed",
+      "seconds": 5.233
+    },
+    {
+      "id": "tests.test_losses_training.test_official_model_checkpoint_safe_roundtrip_and_mismatch",
+      "status": "passed",
+      "seconds": 0.126
+    },
+    {
+      "id": "tests.test_losses_training.test_baseline_configuration",
+      "status": "passed",
+      "seconds": 0.007
+    },
+    {
+      "id": "tests.test_preprocessing.test_reader_preserves_times_and_headers",
+      "status": "passed",
+      "seconds": 0.009
+    },
+    {
+      "id": "tests.test_preprocessing.test_reader_rejects_ambiguous_headers[T (degC) @ t=1 T (degC) @ t=1]",
+      "status": "passed",
+      "seconds": 0.007
+    },
+    {
+      "id": "tests.test_preprocessing.test_reader_rejects_ambiguous_headers[T (degC) @ t=1 T (degC) @ t=0]",
+      "status": "passed",
+      "seconds": 0.007
+    },
+    {
+      "id": "tests.test_preprocessing.test_reader_rejects_ambiguous_headers[T (K) @ t=0 T (K) @ t=1]",
+      "status": "passed",
+      "seconds": 0.007
+    },
+    {
+      "id": "tests.test_preprocessing.test_reader_rejects_ambiguous_headers[T (degC) @ t=0 extra T (degC) @ t=1]",
+      "status": "passed",
+      "seconds": 0.007
+    },
+    {
+      "id": "tests.test_preprocessing.test_reader_rejects_column_and_node_mismatch",
+      "status": "passed",
+      "seconds": 0.01
+    },
+    {
+      "id": "tests.test_preprocessing.test_shuffled_nodes_and_small_coordinate_noise",
+      "status": "passed",
+      "seconds": 0.003
+    },
+    {
+      "id": "tests.test_preprocessing.test_quality_rejects_duplicates_and_nonfinite_values",
+      "status": "passed",
+      "seconds": 0.002
+    },
+    {
+      "id": "tests.test_preprocessing.test_missing_nodes_rejected_and_depth_dependent_x_grid_preserved",
+      "status": "passed",
+      "seconds": 0.002
+    },
+    {
+      "id": "tests.test_preprocessing.test_lateral_statistics_detect_nonuniformity",
+      "status": "passed",
+      "seconds": 0.004
+    },
+    {
+      "id": "tests.test_preprocessing.test_layer_and_interface_conventions",
+      "status": "passed",
+      "seconds": 0.002
+    },
+    {
+      "id": "tests.test_preprocessing.test_linear_interpolation_exact_and_boundary_preserved[256]",
+      "status": "passed",
+      "seconds": 0.003
+    },
+    {
+      "id": "tests.test_preprocessing.test_linear_interpolation_exact_and_boundary_preserved[512]",
+      "status": "passed",
+      "seconds": 0.003
+    },
+    {
+      "id": "tests.test_preprocessing.test_linear_interpolation_exact_and_boundary_preserved[1024]",
+      "status": "passed",
+      "seconds": 0.003
+    },
+    {
+      "id": "tests.test_preprocessing.test_nonlinear_interpolation_diagnostics_are_not_trivially_zero",
+      "status": "passed",
+      "seconds": 0.002
+    },
+    {
+      "id": "tests.test_preprocessing.test_npz_axes_units_metadata_and_no_overwrite",
+      "status": "passed",
+      "seconds": 0.021
+    },
+    {
+      "id": "tests.test_preprocessing.test_pipeline_reports_before_reduction_and_preserves_source[False]",
+      "status": "passed",
+      "seconds": 3.407
+    },
+    {
+      "id": "tests.test_preprocessing.test_pipeline_reports_before_reduction_and_preserves_source[True]",
+      "status": "passed",
+      "seconds": 3.222
+    },
+    {
+      "id": "tests.test_preprocessing.test_late_output_collision_rejected_before_any_write",
+      "status": "passed",
+      "seconds": 0.019
+    },
+    {
+      "id": "tests.test_preprocessing.test_input_cannot_be_an_output_target[False]",
+      "status": "passed",
+      "seconds": 0.019
+    },
+    {
+      "id": "tests.test_preprocessing.test_input_cannot_be_an_output_target[True]",
+      "status": "passed",
+      "seconds": 0.009
+    },
+    {
+      "id": "tests.test_preprocessing.test_overwrite_rejects_hardlink_to_raw_data",
+      "status": "passed",
+      "seconds": 0.025
+    },
+    {
+      "id": "tests.test_preprocessing.test_cli_overwrite_is_opt_in[flag0]",
+      "status": "passed",
+      "seconds": 0.008
+    },
+    {
+      "id": "tests.test_preprocessing.test_cli_overwrite_is_opt_in[flag1]",
+      "status": "passed",
+      "seconds": 0.006
+    },
+    {
+      "id": "tests.test_preprocessing.test_failed_quality_report_and_raw_output_guard",
+      "status": "passed",
+      "seconds": 0.039
+    },
+    {
+      "id": "tests.test_training_data.test_hand_calculated_statistics_and_inverse",
+      "status": "passed",
+      "seconds": 0.051
+    },
+    {
+      "id": "tests.test_training_data.test_manual_eight_channels_and_indices[train-0-0-1]",
+      "status": "passed",
+      "seconds": 0.029
+    },
+    {
+      "id": "tests.test_training_data.test_manual_eight_channels_and_indices[train-1-1-2]",
+      "status": "passed",
+      "seconds": 0.029
+    },
+    {
+      "id": "tests.test_training_data.test_manual_eight_channels_and_indices[train--1-2-3]",
+      "status": "passed",
+      "seconds": 0.027
+    },
+    {
+      "id": "tests.test_training_data.test_manual_eight_channels_and_indices[val-0-3-4]",
+      "status": "passed",
+      "seconds": 0.028
+    },
+    {
+      "id": "tests.test_training_data.test_manual_eight_channels_and_indices[val--1-4-5]",
+      "status": "passed",
+      "seconds": 0.028
+    },
+    {
+      "id": "tests.test_training_data.test_manual_eight_channels_and_indices[test-0-5-6]",
+      "status": "passed",
+      "seconds": 0.028
+    },
+    {
+      "id": "tests.test_training_data.test_manual_eight_channels_and_indices[test--1-6-7]",
+      "status": "passed",
+      "seconds": 0.026
+    },
+    {
+      "id": "tests.test_training_data.test_default_splits_and_boundary_states",
+      "status": "passed",
+      "seconds": 0.002
+    },
+    {
+      "id": "tests.test_training_data.test_no_heldout_statistics_leakage",
+      "status": "passed",
+      "seconds": 0.066
+    },
+    {
+      "id": "tests.test_training_data.test_loaders_share_arrays_and_keep_heldout_order",
+      "status": "passed",
+      "seconds": 0.055
+    },
+    {
+      "id": "tests.test_training_data.test_independent_report_preserves_sampling_state",
+      "status": "passed",
+      "seconds": 0.16
+    },
+    {
+      "id": "tests.test_training_data.test_cli_rejects_existing_output_before_reading_data",
+      "status": "passed",
+      "seconds": 0.012
+    },
+    {
+      "id": "tests.test_training_data.test_cli_failed_acceptance_writes_no_outputs",
+      "status": "passed",
+      "seconds": 0.034
+    },
+    {
+      "id": "tests.test_training_data.test_acceptance_rejects_invalid_data[temperature-position0-nan]",
+      "status": "passed",
+      "seconds": 0.026
+    },
+    {
+      "id": "tests.test_training_data.test_acceptance_rejects_invalid_data[wind_speed-3-inf]",
+      "status": "passed",
+      "seconds": 0.024
+    },
+    {
+      "id": "tests.test_training_data.test_acceptance_rejects_invalid_data[time-2-1]",
+      "status": "passed",
+      "seconds": 0.023
+    },
+    {
+      "id": "tests.test_training_data.test_acceptance_rejects_invalid_data[depth-2-1.7]",
+      "status": "passed",
+      "seconds": 0.025
+    },
+    {
+      "id": "tests.test_training_data.test_acceptance_rejects_invalid_data[weather_time_index-2-3]",
+      "status": "passed",
+      "seconds": 0.024
+    },
+    {
+      "id": "tests.test_training_data.test_acceptance_rejects_invalid_data[air_temperature-0-11]",
+      "status": "passed",
+      "seconds": 0.024
+    },
+    {
+      "id": "tests.test_training_data.test_acceptance_rejects_invalid_data[temperature_unit-None-K]",
+      "status": "passed",
+      "seconds": 0.026
+    },
+    {
+      "id": "tests.test_training_data.test_acceptance_rejects_invalid_data[weather_units_confirmed-None-False]",
+      "status": "passed",
+      "seconds": 0.026
+    },
+    {
+      "id": "tests.test_training_data.test_acceptance_rejects_invalid_data[layer_id-2-1]",
+      "status": "passed",
+      "seconds": 0.024
+    },
+    {
+      "id": "tests.test_training_data.test_acceptance_rejects_invalid_data[interface_id-1-1]",
+      "status": "passed",
+      "seconds": 0.025
+    },
+    {
+      "id": "tests.test_training_data.test_acceptance_rejects_invalid_data[asphalt_mask-1-True]",
+      "status": "passed",
+      "seconds": 0.024
+    },
+    {
+      "id": "tests.test_training_data.test_unconfirmed_mapping_rejected",
+      "status": "passed",
+      "seconds": 0.024
+    },
+    {
+      "id": "tests.test_training_data.test_constant_variable_and_invalid_indices_rejected",
+      "status": "passed",
+      "seconds": 0.002
+    },
+    {
+      "id": "tests.test_training_data.test_independent_source_comparison_and_raw_hash",
+      "status": "passed",
+      "seconds": 0.122
+    },
+    {
+      "id": "tests.test_weather.test_reader_encoding_extra_text_precision_and_full_counts[gbk]",
+      "status": "passed",
+      "seconds": 0.01
+    },
+    {
+      "id": "tests.test_weather.test_reader_encoding_extra_text_precision_and_full_counts[utf-8-sig]",
+      "status": "passed",
+      "seconds": 0.011
+    },
+    {
+      "id": "tests.test_weather.test_reader_rejects_bad_prefix_without_silent_skipping[2\\t\\n]",
+      "status": "passed",
+      "seconds": 0.007
+    },
+    {
+      "id": "tests.test_weather.test_reader_rejects_bad_prefix_without_silent_skipping[\\t6\\n]",
+      "status": "passed",
+      "seconds": 0.007
+    },
+    {
+      "id": "tests.test_weather.test_reader_rejects_bad_prefix_without_silent_skipping[2\\n]",
+      "status": "passed",
+      "seconds": 0.008
+    },
+    {
+      "id": "tests.test_weather.test_reader_rejects_bad_prefix_without_silent_skipping[2\\tNaN\\n]",
+      "status": "passed",
+      "seconds": 0.008
+    },
+    {
+      "id": "tests.test_weather.test_reader_rejects_bad_prefix_without_silent_skipping[2\\tInf\\n]",
+      "status": "passed",
+      "seconds": 0.008
+    },
+    {
+      "id": "tests.test_weather.test_reader_rejects_bad_prefix_without_silent_skipping[2\\t-Infinity\\n]",
+      "status": "passed",
+      "seconds": 0.014
+    },
+    {
+      "id": "tests.test_weather.test_reader_rejects_bad_prefix_without_silent_skipping[2\\tbad\\n]",
+      "status": "passed",
+      "seconds": 0.018
+    },
+    {
+      "id": "tests.test_weather.test_reader_rejects_bad_prefix_without_silent_skipping[x\\t3\\n]",
+      "status": "passed",
+      "seconds": 0.008
+    },
+    {
+      "id": "tests.test_weather.test_blank_lines_tail_problems_and_insufficient_records",
+      "status": "passed",
+      "seconds": 0.011
+    },
+    {
+      "id": "tests.test_weather.test_duplicate_time_and_invalid_count",
+      "status": "passed",
+      "seconds": 0.007
+    },
+    {
+      "id": "tests.test_weather.test_statistics_use_decimal_and_keep_units_unconverted",
+      "status": "passed",
+      "seconds": 0.005
+    },
+    {
+      "id": "tests.test_weather.test_pipeline_csv_contract_preservation_and_explicit_overwrite[False]",
+      "status": "passed",
+      "seconds": 0.104
+    },
+    {
+      "id": "tests.test_weather.test_pipeline_csv_contract_preservation_and_explicit_overwrite[True]",
+      "status": "passed",
+      "seconds": 0.11
+    },
+    {
+      "id": "tests.test_weather.test_report_collision_prevents_csv_write[json]",
+      "status": "passed",
+      "seconds": 0.017
+    },
+    {
+      "id": "tests.test_weather.test_report_collision_prevents_csv_write[md]",
+      "status": "passed",
+      "seconds": 0.021
+    },
+    {
+      "id": "tests.test_weather.test_mismatched_or_shifted_time_indices_rejected[indices0]",
+      "status": "passed",
+      "seconds": 0.024
+    },
+    {
+      "id": "tests.test_weather.test_mismatched_or_shifted_time_indices_rejected[indices1]",
+      "status": "passed",
+      "seconds": 0.025
+    },
+    {
+      "id": "tests.test_weather.test_raw_input_and_hardlink_protection",
+      "status": "passed",
+      "seconds": 0.014
+    },
+    {
+      "id": "tests.test_weather.test_cli_options_and_defaults[flag0]",
+      "status": "passed",
+      "seconds": 0.008
+    },
+    {
+      "id": "tests.test_weather.test_cli_options_and_defaults[flag1]",
+      "status": "passed",
+      "seconds": 0.008
+    },
+    {
+      "id": "tests.test_weather.test_custom_report_directory_and_raw_report_guard",
+      "status": "passed",
+      "seconds": 0.041
+    },
+    {
+      "id": "tests.test_weather.test_default_count_includes_record_8762_without_offset",
+      "status": "passed",
+      "seconds": 0.342
+    }
+  ],
+  "note": "Original JUnit XML removed by user-authorized cleanup; outcomes retained, not a new test run"
+}

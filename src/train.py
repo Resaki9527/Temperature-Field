@@ -19,6 +19,7 @@ import os
 from pathlib import Path
 import platform
 import random
+import shutil
 import subprocess
 import time
 from typing import Any, Callable
@@ -57,6 +58,8 @@ class TrainConfig:
     n_layers: int = 4
     residual_prediction: bool = True
     positional_embedding: None = None
+    domain_padding: None = None
+    activation: str = 'gelu'
     batch_size: int = 16
     epochs: int = 100
     optimizer: str = 'AdamW'
@@ -75,13 +78,14 @@ class TrainConfig:
     data_path: str = 'data/processed/weihai/dataset_512.npz'
     normalization_path: str = 'results/metrics/weihai_fno_normalization.json'
     output_root: str = 'results/experiments'
+    bottom_boundary_deg_c: float = 13.
 
     def validate(self) -> None:
         """拒绝未知/不兼容科研配置，不通过隐式设备回退改变运行。"""
         fixed = {'grid_size':512,'in_channels':8,'out_channels':1,'n_modes':(32,),
             'hidden_channels':64,'n_layers':4,'residual_prediction':True,
             'positional_embedding':None,'dtype':'float32','optimizer':'AdamW',
-            'scheduler':'ReduceLROnPlateau'}
+            'scheduler':'ReduceLROnPlateau','domain_padding':None,'activation':'gelu'}
         for key,value in fixed.items():
             if getattr(self,key) != value:
                 raise ValueError(f'本阶段固定配置不一致：{key}')
@@ -99,6 +103,8 @@ class TrainConfig:
             raise ValueError('权重衰减和沥青权重必须非负有限')
         if self.device not in ('cpu','cuda'):
             raise ValueError('device仅支持cpu或cuda')
+        if not math.isfinite(self.bottom_boundary_deg_c):
+            raise ValueError('规定底温必须是有限degC值')
 
     @classmethod
     def load(cls, path: str | Path) -> TrainConfig:
@@ -154,12 +160,15 @@ def restore_rng(state: dict, generator: torch.Generator | None) -> None:
 def run_epoch(model: nn.Module, loader: DataLoader, criterion: nn.Module,
               temperature_std: float, surface_index: int, bottom_index: int,
               device: torch.device, optimizer: torch.optim.Optimizer | None = None,
-              gradient_clip_norm: float = 1., metrics_factory: Callable | None = None) -> dict:
+              gradient_clip_norm: float = 1., metrics_factory: Callable | None = None,
+              bottom_reference_normalized: float | None = None) -> dict:
     """训练时更新参数；验证时eval+no_grad，不更新参数。全Epoch按实际元素累计。"""
     training = optimizer is not None
+    started = time.perf_counter()
     model.train(training)
     metrics = (metrics_factory() if metrics_factory is not None else
-        EpochMetrics(criterion.asphalt_mask,temperature_std,surface_index,bottom_index,criterion.lambda_asphalt))
+        EpochMetrics(criterion.asphalt_mask,temperature_std,surface_index,bottom_index,criterion.lambda_asphalt,
+                     bottom_reference_normalized))
     largest_norm = 0.
     with torch.enable_grad() if training else torch.no_grad():
         for batch in loader:
@@ -181,7 +190,10 @@ def run_epoch(model: nn.Module, loader: DataLoader, criterion: nn.Module,
                 if not bool(torch.stack([torch.isfinite(p).all() for p in model.parameters()]).all()):
                     raise ValueError('优化后参数非有限，停止')
             metrics.update(prediction,target)
-    return {**metrics.compute(),'max_gradient_norm_before_clip':largest_norm}
+    if device.type == 'cuda':
+        torch.cuda.synchronize(device)
+    return {**metrics.compute(),'max_gradient_norm_before_clip':largest_norm,
+            'elapsed_seconds':time.perf_counter()-started}
 
 
 @dataclass
@@ -286,13 +298,26 @@ def plot_history(directory: Path, history: list[dict], metric_unit: str = 'K') -
         ax.grid(alpha=.3)
         fig.tight_layout()
         fig.savefig(directory/filename,dpi=160)
+        if filename == 'loss.png':
+            ax.set_yscale('log')
+            fig.savefig(directory/'loss_log.png',dpi=160)
+        plt.close(fig)
+    if metric_unit == 'K' and 'train_asphalt_rmse_k' in history[0]:
+        fig,ax = plt.subplots(figsize=(7,4))
+        for split in ('train','val'):
+            ax.plot(epochs,[r[f'{split}_asphalt_rmse_k'] for r in history],label=split)
+        ax.set(xlabel='Epoch',ylabel='Asphalt RMSE (K difference)')
+        ax.legend()
+        fig.tight_layout()
+        fig.savefig(directory/'asphalt_rmse.png',dpi=160)
         plt.close(fig)
 
 
 def fit(model: nn.Module, train_loader: DataLoader, val_loader: DataLoader,
         criterion: nn.Module, temperature_std: float, surface_index: int, bottom_index: int,
         config: TrainConfig, directory: Path, signature: dict, resume: Path | None = None,
-        metrics_factory: Callable | None = None, metric_unit: str = 'K') -> dict:
+        metrics_factory: Callable | None = None, metric_unit: str = 'K',
+        bottom_reference_normalized: float | None = None) -> dict:
     """在独立目录执行Epoch；恢复采用新目录，保留父实验并继承完整历史与最佳快照。
 
     中断时不覆盖last.pt为半个Epoch状态：从最近完整边界重放未完成Epoch。
@@ -344,8 +369,12 @@ def fit(model: nn.Module, train_loader: DataLoader, val_loader: DataLoader,
                 status = 'early_stopped'
                 break
             epoch_start = time.perf_counter()
+            if device.type == 'cuda':
+                torch.cuda.reset_peak_memory_stats(device)
             learning_rate = optimizer.param_groups[0]['lr']
             metric_options = {'metrics_factory':metrics_factory} if metrics_factory is not None else {}
+            if bottom_reference_normalized is not None:
+                metric_options['bottom_reference_normalized'] = bottom_reference_normalized
             train = run_epoch(model,train_loader,criterion,temperature_std,surface_index,bottom_index,
                               device,optimizer,config.gradient_clip_norm,**metric_options)
             val = run_epoch(model,val_loader,criterion,temperature_std,surface_index,bottom_index,device,**metric_options)
@@ -355,6 +384,8 @@ def fit(model: nn.Module, train_loader: DataLoader, val_loader: DataLoader,
                 torch.cuda.synchronize(device)
             row = {'epoch':epoch,'learning_rate':learning_rate,'next_learning_rate':optimizer.param_groups[0]['lr'],
                 'epoch_seconds':time.perf_counter()-epoch_start,
+                'gpu_peak_allocated_bytes':torch.cuda.max_memory_allocated(device) if device.type == 'cuda' else 0,
+                'gpu_peak_reserved_bytes':torch.cuda.max_memory_reserved(device) if device.type == 'cuda' else 0,
                 **{f'train_{k}':v for k,v in train.items()},**{f'val_{k}':v for k,v in val.items()}}
             history.append(row)
             elapsed = prior_elapsed+time.perf_counter()-session_start
@@ -387,8 +418,9 @@ def fit(model: nn.Module, train_loader: DataLoader, val_loader: DataLoader,
         'best_validation_loss':None if not math.isfinite(completed['selection']['best_loss']) else completed['selection']['best_loss'],
         'checkpoint_training_seconds':completed['elapsed_seconds'],
         'session_wall_seconds':time.perf_counter()-session_start,'interrupted':interrupted,
-        'gpu_peak_allocated_bytes':torch.cuda.max_memory_allocated(device) if device.type == 'cuda' else 0,
-        'gpu_peak_reserved_bytes':torch.cuda.max_memory_reserved(device) if device.type == 'cuda' else 0,
+        'gpu_peak_allocated_bytes':max((r.get('gpu_peak_allocated_bytes',0) for r in history),default=0),
+        'gpu_peak_reserved_bytes':max((r.get('gpu_peak_reserved_bytes',0) for r in history),default=0),
+        'mean_epoch_seconds':float(np.mean([r['epoch_seconds'] for r in history])) if history else None,
         'device':str(device),'metric_unit':metric_unit,
         'gpu_name':torch.cuda.get_device_name(device) if device.type == 'cuda' else None,
         'test_set_evaluated':False,'manual_scientific_acceptance':'pending',
@@ -406,6 +438,23 @@ def create_run_directory(root: Path, mode: str) -> Path:
     path = root/f'{mode}_{datetime.now().strftime("%Y%m%d_%H%M%S")}_{uuid.uuid4().hex[:8]}'
     path.mkdir(exist_ok=False)
     return path
+
+
+def road_signature(config: TrainConfig, bundle: Any, model: OfficialFNO1d,
+                   mode: str = 'train', fixed_targets: list | None = None) -> dict:
+    """训练/独立评价共享严格签名，不读取测试结果或重新拟合统计量。"""
+    return canonical({'model':model.configuration(),
+        'training':{k:v for k,v in asdict(config).items() if k not in ('epochs','output_root')},
+        'normalization':bundle.normalizer.to_dict(),'dataset_sha256':bundle.data.sha256,
+        'normalization_file_sha256':file_sha256(config.normalization_path),
+        'mode':mode,'fixed_train_targets':fixed_targets,
+        'splits':{k:[int(d.target_indices[0]),int(d.target_indices[-1]),len(d)] for k,d in bundle.datasets.items()},
+        'channel_order':CHANNELS,
+        'code_sha256':{str(path):file_sha256(path) for path in [Path('src')/n for n in (
+            'train.py','losses.py','dataset.py','normalization.py','fno_official.py','evaluate.py','preflight.py')]},
+        'versions':{'python':platform.python_version(),'cuda_build':torch.version.cuda,
+            **{k:importlib.metadata.version(k) for k in ('torch','neuraloperator','numpy','tensorboard','pyyaml')}},
+        'gpu_name':torch.cuda.get_device_name(0) if config.device == 'cuda' else None})
 
 
 def main() -> None:
@@ -434,6 +483,8 @@ def main() -> None:
         normalizer = Normalizer.load(config.normalization_path)
         parameter_hash = file_sha256(config.normalization_path)
         bundle = prepare_data_loaders(config.data_path,normalizer=normalizer,batch_size=config.batch_size,seed=config.seed)
+        from src.preflight import check_reviewed_data
+        check_reviewed_data(bundle,config.normalization_path)
         model = OfficialFNO1d()
         train_loader,val_loader = bundle.loaders['train'],bundle.loaders['val']
         fixed_targets = None
@@ -449,17 +500,7 @@ def main() -> None:
         temperature_std = normalizer.statistics['temperature'].std
         config_values = asdict(config)
         # Epoch上限/输出根目录允许恢复时变更；其余训练条件和数据签名必须一致。
-        signature = {'model':model.configuration(),
-            'training':{k:v for k,v in config_values.items() if k not in ('epochs','output_root')},
-            'normalization':normalizer.to_dict(),'dataset_sha256':bundle.data.sha256,
-            'mode':args.mode,'fixed_train_targets':fixed_targets,
-            'splits':{k:[int(d.target_indices[0]),int(d.target_indices[-1]),len(d)] for k,d in bundle.datasets.items()},
-            'channel_order':CHANNELS,
-            'code_sha256':{str(path):file_sha256(path) for path in [Path('src')/n for n in (
-                'train.py','losses.py','dataset.py','normalization.py','fno_official.py')]},
-            'versions':{'python':platform.python_version(),'cuda_build':torch.version.cuda,
-                **{k:importlib.metadata.version(k) for k in ('torch','neuraloperator','numpy','tensorboard','pyyaml')}},
-            'gpu_name':torch.cuda.get_device_name(0) if config.device == 'cuda' else None}
+        signature = road_signature(config,bundle,model,args.mode,fixed_targets)
         directory = create_run_directory(Path(config.output_root)/('smoke_tests' if args.mode != 'train' else 'formal'),args.mode)
         commit = subprocess.run(['git','rev-parse','HEAD'],capture_output=True,text=True)
         dirty = subprocess.run(['git','status','--porcelain'],capture_output=True,text=True)
@@ -469,6 +510,16 @@ def main() -> None:
             'training_subset_probe_not_generalization' if args.mode == 'overfit' else 'validation_split',
             'source_hashes':bundle.data.acceptance['source_hashes']})
         normalizer.save(directory/'normalization.json')
+        for source_path in (*signature['code_sha256'],'pyproject.toml','uv.lock'):
+            target = directory/'source_snapshot'/source_path
+            target.parent.mkdir(parents=True,exist_ok=True)
+            shutil.copy2(source_path,target)
+        shutil.copy2(args.config,directory/'source_snapshot'/'configuration.yaml')
+        write_json(directory/'source_snapshot_manifest.json',{
+            'files':{p:file_sha256(directory/'source_snapshot'/p) for p in (*signature['code_sha256'],'pyproject.toml','uv.lock','configuration.yaml')},
+            'git_status':dirty.stdout,'model_parameter_elements':sum(p.numel() for p in model.parameters()),
+            'real_scalar_parameters':sum(p.numel()*(2 if p.is_complex() else 1) for p in model.parameters()),
+            'actual_retained_modes_per_layer':[list(c.n_modes) for c in model.fno.fno_blocks.convs]})
         print(f'RUN_DIRECTORY={directory}',flush=True)
         # 初始损失使用eval、no_grad；随后训练模式由run_epoch恢复。不消耗训练随机采样器。
         if args.mode == 'overfit' and args.resume is None:
@@ -476,7 +527,8 @@ def main() -> None:
             criterion.to(config.device)
             initial = run_epoch(model,val_loader,criterion,temperature_std,surface,bottom,torch.device(config.device))
             write_json(directory/'initial_metrics.json',initial)
-        summary = fit(model,train_loader,val_loader,criterion,temperature_std,surface,bottom,config,directory,signature,args.resume)
+        summary = fit(model,train_loader,val_loader,criterion,temperature_std,surface,bottom,config,directory,signature,args.resume,
+            bottom_reference_normalized=float(normalizer.normalize('temperature',config.bottom_boundary_deg_c)))
         hashes_ok = file_sha256(config.data_path) == bundle.data.sha256 and file_sha256(config.normalization_path) == parameter_hash
         for source in bundle.data.acceptance['source_hashes'].values():
             hashes_ok = hashes_ok and file_sha256(source['path']) == source['sha256']

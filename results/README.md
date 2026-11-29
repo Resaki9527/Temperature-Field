@@ -1,17 +1,17 @@
-# 计算结果
+# 计算产物
 
-- `figures/`：图件，坐标轴与色标注明单位。
-- `metrics/`：预处理检查报告和评价指标，注明定义、单位及数据划分。温度和气象均提供 `weihai_*_preprocessing.md` 中文结果摘要；气象完整精度统计与来源元数据另存同名JSON。
-- `checkpoints/`：后续模型权重及其配置、数据版本说明。
+| 位置 | 内容 |
+| --- | --- |
+| experiments/formal/ | 正式路面训练：配置/统计、best/last、CSV/JSON、TensorBoard、源码快照及评价 |
+| experiments/smoke_tests/ | 固定子集、短程及恢复检查；保留成功/失败证据和已有权重 |
+| benchmark/ | 独立无量纲解析热传导数据、训练和冻结评价 |
+| metrics/ | 具体数据实例的预处理、验收、归一化与评价报告 |
+| metrics/archive/ | 已完成前置验收、精简测试报告、路径迁移及旧文档 |
 
-输出需关联实验记录或数据来源；避免静默覆盖已有结果。当前已有预处理、模型接口及短程训练流程检查结果，尚无正式训练结果。
+根目录experiments是代码/配置；本目录下experiments是运行结果。源代码快照和运行内分析脚本是历史证据，不是活跃生产源码。
 
-`metrics/weihai_dataset_construction.md` 及同名JSON记录按COMSOL全局计算修正后的物理时间映射和正式数据集检查结果；数值数据集本身位于 `data/processed/weihai/`。
+正式路面实验已迁入`experiments/formal/train_20261129_142000_d8241922/`，已有单步评价在其evaluation子目录；模型best/last及预测NPZ均保留。原results/fno/smoke_tests已合并到experiments/smoke_tests；旧preflight报告移到metrics/archive/preflight。原results/fno空目录已移除。
 
-`metrics/weihai_fno_normalization.json` 保存仅训练节点拟合的归一化参数；`metrics/weihai_fno_data_validation.json` 及同名Markdown保存第一阶段数据加载检查、样本对照和独立统计复核。它们是数据模块检查产物，不是网络训练结果，科研人工验收仍待完成。
+当前结果见[指标索引](metrics/README.md)。JSON、Checkpoint和科学报告中的旧路径记录原生成位置，不回写历史数据或哈希；请使用本索引/通用文档的新命令，旧路径可按`metrics/archive/organization_20261129/manifest.json`查找。
 
-`metrics/weihai_fno_model_validation.json` 及同名Markdown记录第二阶段官方一维FNO的结构、参数计数、CPU/GPU前反向和独立数值检查。真实训练Batch仅检查梯度，不更新参数、不保存权重，不构成正式训练结果。
-
-`experiments/smoke_tests/` 是第三阶段固定训练子集及1～2 Epoch流程检查的独立实验目录，含实际配置、归一化参数、CSV/JSON、best/last.pt、TensorBoard和Loss/RMSE/LR曲线。`.pt`及TensorBoard二进制事件不提交，仍保留本地；轻量报告/曲线可提交。`metrics/weihai_fno_training_validation.md` 记录本阶段实测结果及人工验收边界，不代表正式模型精度或科研方法已经验收。
-
-`benchmark/` 独立保存第四阶段解析热传导数据、数值验收、前置检查、完整基准训练及冻结测试评价。全部单位为1；解析数据NPZ及Checkpoint不提交，JSON/CSV/曲线可追溯。它与威海数据的归一化、轨迹及结果完全分开，不把解析基准表现等同于实际路面求解能力。
+未经核实不要删除CSV、NPZ、权重、归一化、有效日志或图片。数值数据、权重和TensorBoard二进制仍由.gitignore排除，保留本地；Git不能替代备份。测试缓存/可再生字节码及已核实重复.tmp可清理，JUnit XML按需生成，不是训练指标。

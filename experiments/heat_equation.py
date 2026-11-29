@@ -243,15 +243,30 @@ def load_data(path: Path) -> dict[str,np.ndarray]:
 
 def protected_hashes() -> dict[str,str]:
     """保护原路面data全部文件及已有威海JSON报告，基准输出独立存放。"""
-    paths = [p for p in Path('data').rglob('*') if p.is_file()]
+    paths = [p for p in Path('data').rglob('*') if p.is_file() and (p.name != '.gitkeep' or p.stat().st_size != 0)]
     paths += list(Path('results/metrics').glob('weihai*.json'))
     return {str(p):file_sha256(p) for p in sorted(paths)}
 
 
 def check_protected(expected: dict[str,str]) -> None:
-    """只读复核路面文件；不自动修复哈希不匹配。"""
-    if any(not Path(p).is_file() or file_sha256(p) != h for p,h in expected.items()):
+    """科研数据/报告始终严格校验；历史空Git占位文件单独记录，不影响科研验收。"""
+    report = audit_protected(expected)
+    if report['scientific_mismatches']:
         raise ValueError('路面数据/既有报告哈希变化，停止并报告')
+    if report['placeholder_differences']:
+        print(json.dumps({'git_placeholder_notice':report['placeholder_differences']},ensure_ascii=True),flush=True)
+
+
+def audit_protected(expected: dict[str,str]) -> dict:
+    """区分科研输入和原哈希为空的.gitkeep；不更改历史清单、数据或阈值。"""
+    empty_hash = 'e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855'
+    scientific, placeholders = {}, {}
+    for path, digest in expected.items():
+        actual = file_sha256(path) if Path(path).is_file() else None
+        if actual != digest:
+            category = placeholders if Path(path).name == '.gitkeep' and digest == empty_hash else scientific
+            category[path] = {'expected':digest,'actual':actual}
+    return {'scientific_mismatches':scientific,'placeholder_differences':placeholders}
 
 
 def prepare(config: HeatConfig) -> Path:

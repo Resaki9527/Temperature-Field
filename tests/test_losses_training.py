@@ -166,7 +166,13 @@ def test_checkpoint_resume_equals_uninterrupted_training(tmp_path):
     assert a['selection'] == b['selection']
     assert a['scheduler'] == b['scheduler']
     for ra,rb in zip(a['history'],b['history'],strict=True):
-        assert {k:v for k,v in ra.items() if k != 'epoch_seconds'} == {k:v for k,v in rb.items() if k != 'epoch_seconds'}
+        # 新增的墙钟耗时/显存观测不是可复现数值结果；科学指标及优化器轨迹仍逐项严格相等。
+        telemetry = {'epoch_seconds','train_elapsed_seconds','val_elapsed_seconds',
+                     'gpu_peak_allocated_bytes','gpu_peak_reserved_bytes'}
+        assert {k:v for k,v in ra.items() if k not in telemetry} == {k:v for k,v in rb.items() if k not in telemetry}
+        for row in (ra,rb):
+            assert row['epoch_seconds'] >= row['train_elapsed_seconds']+row['val_elapsed_seconds'] > 0
+            assert row['gpu_peak_allocated_bytes'] >= 0 and row['gpu_peak_reserved_bytes'] >= 0
     best = torch.load(tmp_path/'resumed'/'best.pt',weights_only=True)
     assert best['epoch'] == last['best_epoch']
     assert best['selection']['best_loss'] == last['best_validation_loss']

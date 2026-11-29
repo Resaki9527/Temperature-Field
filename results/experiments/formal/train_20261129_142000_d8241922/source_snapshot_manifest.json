@@ -1,0 +1,31 @@
+{
+  "files": {
+    "src\\train.py": "57c0d02505e0a286d8941276cc70daf5b18edc89cad7f27bab4ed587324765a2",
+    "src\\losses.py": "41a7065ab317c7e7800bcd88585f38ba672b3f2be9a15ef33611e7d663ad40cd",
+    "src\\dataset.py": "ae711fca371effdee47ac710cdcb96c0dbbe8c76b255b1cc1c6d4f37daebb093",
+    "src\\normalization.py": "68273185ec57ff7a0d7768e1457a8308a906f69905c62ea6c319abbb1bb5f995",
+    "src\\fno_official.py": "f4538083a2393f4b89c39c9693a52a614e5086a8feb0edbed576834159964be9",
+    "src\\evaluate.py": "11c7306386fc73727d45790be91b5141e3ae170a923b068e9d03f06435ea4879",
+    "src\\preflight.py": "962d4c248abe1e94ead2324e7594d6eca706a0ad0bc1e0bfdc7d43c3f2d4f2f5",
+    "pyproject.toml": "b8f769e5ceef44ee5f41937d4c181ba761fcd9601a74190b924f7dcf1efa7058",
+    "uv.lock": "c0520d31b48feafea9a4ca4ccbdfc2fde481926fc61e86a41f252aa37ea2ff0e",
+    "configuration.yaml": "72c5db21ae358a82def85ccf3c54851737912b999d21b7d10f01ee5855008e9c"
+  },
+  "git_status": " M README.md\n M docs/README.md\n M experiments/README.md\n M experiments/fno_baseline.yaml\n M experiments/heat_equation.py\n M results/README.md\n D results/benchmark/train_20261128_181819_8d326076/history.csv\n D results/benchmark/train_20261128_181819_8d326076/history.json\n D results/benchmark/train_20261128_181819_8d326076/normalization.json\n D results/benchmark/train_20261128_181819_8d326076/run_config.json\n M src/losses.py\n M src/train.py\n M tests/test_losses_training.py\n?? docs/weihai_baseline.md\n?? experiments/audit_heat_benchmark.py\n?? experiments/verify_weihai_stage5.py\n?? results/benchmark/train_20261129_104202_f8da24d2/\n?? results/fno/\n?? results/metrics/heat_benchmark_validation.json\n?? results/metrics/heat_benchmark_validation.md\n?? results/metrics/weihai_fno_stage5_regression.json\n?? results/metrics/weihai_fno_stage5_tests.xml\n?? results/metrics/weihai_fno_stage5_validation.json\n?? results/metrics/weihai_fno_stage5_validation.md\n?? src/evaluate.py\n?? src/preflight.py\n?? tests/test_formal_evaluation.py\n",
+  "model_parameter_elements": 330049,
+  "real_scalar_parameters": 608577,
+  "actual_retained_modes_per_layer": [
+    [
+      17
+    ],
+    [
+      17
+    ],
+    [
+      17
+    ],
+    [
+      17
+    ]
+  ]
+}

@@ -1,9 +1,17 @@
-# 实验记录
+# 实验方案与入口
 
-每个实验记录研究问题、配置、数据来源及划分、随机种子、代码版本、依赖版本、评价指标及单位，以及对应的 results 输出路径。当前已有固定小样本及短程smoke诊断，尚未开展正式训练。
+这里保存可复跑实验的配置、特定算例和实验级验证脚本；计算产物写入results，通用实现写入src，自动化测试写入tests。
 
-`verify_fno_official.py` 是第二阶段可复跑的模型接口验证入口，不是训练脚本。运行 `uv run --locked python -m experiments.verify_fno_official --real-batch`：合成数据独立验证及一次优化器更新检查，另取真实训练Batch仅做前反向；不优化真实数据，不保存权重，不迭代验证/测试DataLoader。结果默认写入 `results/metrics/weihai_fno_model_validation.json`，已有文件需显式添加 `--overwrite`。详细方法见 `docs/fno_model.md`。
+| 文件 | 用途 |
+| --- | --- |
+| fno_baseline.yaml | 固定结构路面FNO配置，当前数据/审核参数以威海为例，输出根为results/experiments |
+| heat_benchmark.yaml | 独立无量纲解析热传导基准配置 |
+| heat_equation.py | 解析标签、轨迹划分及基准实验组织，复用src模型与训练循环 |
+| verify_fno_official.py | 官方FNO结构、合成数值及可选真实训练Batch的接口验证 |
+| archive/ | 两个一次性阶段报告汇总脚本的原始归档，不作为日常入口 |
 
-`fno_baseline.yaml` 是第三阶段暂定训练配置，100 Epoch不自动执行。`uv run --locked python -m src.train` 默认仅2 Epoch smoke，显式 `--mode overfit --overfit-samples 8 --epochs 200` 检查固定子集可优化性，`--mode smoke --epochs 1` 检查完整流程；输出独立存入 `results/experiments/smoke_tests/`。恢复在新目录重放完整Checkpoint历史，父实验保留。损失、指标单位及命令见 `docs/fno_training.md`，没有使用测试集调参或开展超参数搜索。
+真实路面训练/评价入口是src.train和src.evaluate，数据验收为src.preflight。文件位于src不代表不能带CLI；职责取决于它是否为可复用实现，不以“能运行”判断它必须放到experiments。
 
-`heat_equation.py` / `heat_benchmark.yaml` 为第四阶段独立解析热传导基准，全部变量无量纲，默认100条轨迹按70/15/15分组。先prepare、overfit、smoke，通过后train，完成模型选择后evaluate。基准允许完整训练，路面仍不开展正式训练；输出仅位于results/benchmark。三通道模型复用官方FNO和通用训练引擎，不手写傅里叶卷积，不强制修正预测边界。
+默认`uv run --locked python -m src.train`仍为2轮smoke；完整训练必须显式--mode train，并由用户独立终端启动。正式/短程结果分别在results/experiments/formal与smoke_tests，默认新建独立目录。当前实例已完成正式训练及单步评价，见results/metrics索引，不进行测试集调参。
+
+完整PowerShell命令与数学范围见[训练与评价流程](../docs/fno_baseline.md)。解析算例的数学、数据及运行方法见[热传导基准](../docs/heat_benchmark.md)。原始初始化main.py保留，不属于实验入口。

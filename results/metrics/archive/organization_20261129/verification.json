@@ -1,0 +1,26 @@
+{
+  "date": "2026-11-29",
+  "immutable_moved_files_verified": 63,
+  "documentation_renamed_and_updated": 1,
+  "scientific_data_files_unchanged": 21,
+  "core_src_files_unchanged": 11,
+  "historical_metrics_unchanged": 19,
+  "checkpoint_signature_compatible_with_current_config": true,
+  "checkpoint_epochs": {
+    "best.pt": 92,
+    "last.pt": 100
+  },
+  "source_snapshot_hashes_unchanged": true,
+  "broken_active_document_links": [],
+  "formal_training_or_inference_performed": false,
+  "tests": {
+    "command": "uv run --locked pytest",
+    "passed": 180,
+    "failed": 0,
+    "skipped": 0,
+    "elapsed_seconds": 53.76,
+    "junit_xml_generated": false
+  },
+  "pytest_cache_absent_after_tests": true,
+  "removed_xml_still_absent": true
+}

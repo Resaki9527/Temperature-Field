@@ -62,7 +62,8 @@ class EpochMetrics:
     """
 
     def __init__(self, asphalt_mask: torch.Tensor, temperature_std: float,
-                 surface_index: int, bottom_index: int, lambda_asphalt: float = 1.) -> None:
+                 surface_index: int, bottom_index: int, lambda_asphalt: float = 1.,
+                 bottom_reference_normalized: float | None = None) -> None:
         validate_mask(asphalt_mask)
         if not math.isfinite(temperature_std) or temperature_std <= 0:
             raise ValueError("训练温度标准差必须为正有限数")
@@ -74,6 +75,10 @@ class EpochMetrics:
         self.surface,self.bottom,self.weight = surface_index,bottom_index,lambda_asphalt
         self.sums = torch.zeros(9,dtype=torch.float64,device=asphalt_mask.device)
         self.count = self.samples = 0
+        if bottom_reference_normalized is not None and not math.isfinite(bottom_reference_normalized):
+            raise ValueError('规定底温的标准化值必须有限')
+        self.bottom_reference_normalized = bottom_reference_normalized
+        self.bottom_prescribed_absolute_sum = torch.zeros((),dtype=torch.float64,device=asphalt_mask.device)
 
     def update(self, prediction: torch.Tensor, target: torch.Tensor) -> None:
         """累计一批标准化绝对温度误差；先detach，保留最后不足Batch的真实元素数。"""
@@ -90,6 +95,9 @@ class EpochMetrics:
         self.maximum = maximum if self.count == 0 else torch.maximum(self.maximum,maximum)
         self.count += error.numel()
         self.samples += error.shape[0]
+        if self.bottom_reference_normalized is not None:
+            self.bottom_prescribed_absolute_sum += ((prediction.detach().double()[:,:,self.bottom]
+                - self.bottom_reference_normalized)*self.std).abs().sum()
 
     def compute(self) -> dict[str, Any]:
         """输出Epoch Loss（无量纲）及RMSE/MAE（K温差，等价℃温差）。"""
@@ -98,13 +106,17 @@ class EpochMetrics:
         v = self.sums.cpu().tolist()
         a = self.samples*int(self.mask.sum())
         global_loss,asphalt_loss = v[0]/self.count,v[1]/a
-        return {'loss_total':global_loss+self.weight*asphalt_loss,'loss_global':global_loss,
+        result = {'loss_total':global_loss+self.weight*asphalt_loss,'loss_global':global_loss,
             'loss_asphalt':asphalt_loss,'global_rmse_k':math.sqrt(v[2]/self.count),
             'global_mae_k':v[3]/self.count,'asphalt_rmse_k':math.sqrt(v[4]/a),
             'asphalt_mae_k':v[5]/a,'surface_rmse_k':math.sqrt(v[6]/self.samples),
             'surface_mae_k':v[7]/self.samples,'bottom_mae_k':v[8]/self.samples,
             'max_absolute_error_k':float(self.maximum),'samples':self.samples,
             'elements':self.count,'asphalt_elements':a}
+        result['bottom_reference_mae_k'] = result['bottom_mae_k']
+        if self.bottom_reference_normalized is not None:
+            result['bottom_prescribed_mae_k'] = float(self.bottom_prescribed_absolute_sum)/self.samples
+        return result
 
 
 class GlobalMSELoss(nn.Module):
