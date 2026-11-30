@@ -1,0 +1,79 @@
+{
+  "date": "2026-11-30",
+  "authorization": "user explicitly requested logarithmic displays and direct PNG overwrite",
+  "only_display_changed": true,
+  "model_forward_or_training_performed": false,
+  "non_target_run_files_unchanged": 143,
+  "protected_sources_match": true,
+  "thresholds_display_only": {
+    "signed_temperature_deg_c": 1.0,
+    "signed_error_and_zero_rmse_k": 0.01
+  },
+  "heatmap_reference_prediction_same_norm_and_limits": true,
+  "before_sha256": {
+    "figures\\E6_6_s0\\bottom_and_deep_drift.png": "f6c3d52912e613a6e43ca7435648aac2a72b6b6a9003a650a9c35e2cc79b4be7",
+    "figures\\E6_6_s0\\bottom_correction.png": "3d9e3521554c93ee4baf7bc71a98e5d8c5f1e964c5273aa9b2182bdbcbbd2d0e",
+    "figures\\E6_6_s0\\depth_rmse_scatter_asphalt.png": "00791a7fcaebbb7d37ca54c75dded41febdd8149c58fd25a10c2aafb7272220f",
+    "figures\\E6_6_s0\\depth_rmse_scatter_full.png": "3a04da75c4c29073eea35bbe56c1a2bc9a1090322054153130d225c3cdfbc86c",
+    "figures\\E6_6_s0\\heatmap_asphalt_bottom_bc.png": "a1df6026b5563806079f26583fcc9498cba4530d9ea255f6455145fa74073e0c",
+    "figures\\E6_6_s0\\heatmap_asphalt_raw.png": "ed9082f4e09236fd9bd3b49c739f9934b70436403c329f5bad47f5b333fcc1c5",
+    "figures\\E6_6_s0\\heatmap_full_bottom_bc.png": "1f45d0fd0e5495cb7525252a7fa85f556e4d89c362a07eb631e9333a4ba20fb1",
+    "figures\\E6_6_s0\\heatmap_full_raw.png": "e6a7e9af4fc57147ff374b101095fa0690630bb720d02856ffb116e68763d241",
+    "figures\\E6_6_s0\\temperature_full.png": "a49cb31ca787cec99e4eeb9a41b1ac31cdb8fdc29e37f24c30cb8a99989e4717",
+    "figures\\E6-6_error_curves.png": "b91d0867b234a4bebcd958185550db2930ef80d3819b22ad0194deae6424ccc6"
+  },
+  "after_sha256": {
+    "figures\\E6_6_s0\\bottom_and_deep_drift.png": "1153ac92ed4ebb36af15e5b2e96fbcfe26c55df9f3556d6921f9d45433e6ae77",
+    "figures\\E6_6_s0\\bottom_correction.png": "9febe2800d93f81f6073a85e70da29ea8abae11d350bcd64253b64a7e1cf79cc",
+    "figures\\E6_6_s0\\depth_rmse_scatter_asphalt.png": "05a3a25eb171477e39b18877baf48a93fe0d171a81254c45850c4beb6ad74840",
+    "figures\\E6_6_s0\\depth_rmse_scatter_full.png": "3e5f414c1c6a4d9456f2c0b2e5db85e4c1488f4dd8cfff8d48b3c3b3434b6023",
+    "figures\\E6_6_s0\\heatmap_asphalt_bottom_bc.png": "bd0b64120ba7b8b2e64ee216698c2d7a646f9e487ef6cfb3df58ffce3b0e6c23",
+    "figures\\E6_6_s0\\heatmap_asphalt_raw.png": "05b9b9328a4bf16eefcc42c19151e45084b0359cfd4ca27fd79ae01dfd473579",
+    "figures\\E6_6_s0\\heatmap_full_bottom_bc.png": "73bf749453ded6e1edd2be98531dd3b0bab502c851929e81f9ea7c980d2c07f4",
+    "figures\\E6_6_s0\\heatmap_full_raw.png": "f91e8106fbbede4c4ef542f9bc4ae1f412d12ccc8fa4f857d82f5557ad800bbd",
+    "figures\\E6_6_s0\\temperature_full.png": "fd31b334857ba1566d545de428948affabe95a2bd66b97a36e15e81b1f94e9d7",
+    "figures\\E6-6_error_curves.png": "b91d0867b234a4bebcd958185550db2930ef80d3819b22ad0194deae6424ccc6"
+  },
+  "command": "uv run --locked python results/experiments/rollout/rollout_20261129_162841_e8a08df2/review_20261129/replot_log_axes.py --overwrite",
+  "historical_integrity_note": "Old review hashes retain the original PNG hashes; this record explains the explicitly authorized replacements.",
+  "previous_display_update": {
+    "date": "2026-11-30",
+    "authorization": "user explicitly requested logarithmic displays and direct PNG overwrite",
+    "only_display_changed": true,
+    "model_forward_or_training_performed": false,
+    "non_target_run_files_unchanged": 143,
+    "protected_sources_match": true,
+    "thresholds_display_only": {
+      "signed_temperature_deg_c": 1.0,
+      "signed_error_and_zero_rmse_k": 0.01
+    },
+    "heatmap_reference_prediction_same_norm_and_limits": true,
+    "before_sha256": {
+      "figures\\E6_6_s0\\bottom_and_deep_drift.png": "fcec6d557bb3ddf827396c56dd9fd889cfb7a36d78c44519eae700fbfd45ff8d",
+      "figures\\E6_6_s0\\bottom_correction.png": "9f8ab280132e799172c349bba72f302c686a65e5f3f979edde021216531c1c4e",
+      "figures\\E6_6_s0\\depth_rmse_scatter_asphalt.png": "ed82b097409ad843bb44f79362f1a171c1a0d294f783912cd88907c7931ef0a3",
+      "figures\\E6_6_s0\\depth_rmse_scatter_full.png": "f33ea80e5312d0dd8862552abe3384ac10de949c6e0bccf92e6d8f2698ea4d20",
+      "figures\\E6_6_s0\\heatmap_asphalt_bottom_bc.png": "684382472dbd8b8c22919ff2853d2fd99af87b996eab8377d0c4f8b0cd618a37",
+      "figures\\E6_6_s0\\heatmap_asphalt_raw.png": "114f0ff752f265734861ddc71e65e3d806f1f4b39ead71705df6a5bd7c902010",
+      "figures\\E6_6_s0\\heatmap_full_bottom_bc.png": "d5ad29501a82fd8c4a842b0366238e4a5a5189b9622351805c21e5cf9b99db8f",
+      "figures\\E6_6_s0\\heatmap_full_raw.png": "5f43a3e4ab33701197b6aa183a8678db619bf523299983a810b291d9a47779f0",
+      "figures\\E6_6_s0\\temperature_full.png": "df32589a6def2c9ec070b222ae6b15b59f50bb51807b982a5c57e1a541fbf960",
+      "figures\\E6-6_error_curves.png": "3f5f4539f58c04fcfcfc34e8c0cc323b3cd155333fba674f80b4816d11d209d9"
+    },
+    "after_sha256": {
+      "figures\\E6_6_s0\\bottom_and_deep_drift.png": "f6c3d52912e613a6e43ca7435648aac2a72b6b6a9003a650a9c35e2cc79b4be7",
+      "figures\\E6_6_s0\\bottom_correction.png": "3d9e3521554c93ee4baf7bc71a98e5d8c5f1e964c5273aa9b2182bdbcbbd2d0e",
+      "figures\\E6_6_s0\\depth_rmse_scatter_asphalt.png": "00791a7fcaebbb7d37ca54c75dded41febdd8149c58fd25a10c2aafb7272220f",
+      "figures\\E6_6_s0\\depth_rmse_scatter_full.png": "3a04da75c4c29073eea35bbe56c1a2bc9a1090322054153130d225c3cdfbc86c",
+      "figures\\E6_6_s0\\heatmap_asphalt_bottom_bc.png": "a1df6026b5563806079f26583fcc9498cba4530d9ea255f6455145fa74073e0c",
+      "figures\\E6_6_s0\\heatmap_asphalt_raw.png": "ed9082f4e09236fd9bd3b49c739f9934b70436403c329f5bad47f5b333fcc1c5",
+      "figures\\E6_6_s0\\heatmap_full_bottom_bc.png": "1f45d0fd0e5495cb7525252a7fa85f556e4d89c362a07eb631e9333a4ba20fb1",
+      "figures\\E6_6_s0\\heatmap_full_raw.png": "e6a7e9af4fc57147ff374b101095fa0690630bb720d02856ffb116e68763d241",
+      "figures\\E6_6_s0\\temperature_full.png": "a49cb31ca787cec99e4eeb9a41b1ac31cdb8fdc29e37f24c30cb8a99989e4717",
+      "figures\\E6-6_error_curves.png": "b91d0867b234a4bebcd958185550db2930ef80d3819b22ad0194deae6424ccc6"
+    },
+    "command": "uv run --locked python results/experiments/rollout/rollout_20261129_162841_e8a08df2/review_20261129/replot_log_axes.py --overwrite",
+    "historical_integrity_note": "Old review hashes retain the original PNG hashes; this record explains the explicitly authorized replacements."
+  },
+  "tick_layout": "Avoid overlapping near-zero tick labels; no data points removed"
+}
