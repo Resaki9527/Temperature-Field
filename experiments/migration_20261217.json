@@ -1,0 +1,78 @@
+{
+  "schema_version": 1,
+  "policy_id": "temperature-field-workstation-migration-20261217",
+  "authorization": "用户于2026-12-17明确要求并确认RTX 2060到RTX 3060推理迁移及四个入口的最小代码修复；不授权跨硬件恢复训练",
+  "project_root": "..",
+  "allowed_purposes": [
+    "inference"
+  ],
+  "source_path_mappings": [
+    {
+      "old_root": "D:\\Temperature Field",
+      "new_root": "."
+    }
+  ],
+  "hardware": {
+    "historical_gpu_name": "NVIDIA GeForce RTX 2060",
+    "runtime_gpu_name": "NVIDIA GeForce RTX 3060"
+  },
+  "historical_signature_sha256": "0d4ac7be5de4fbae7c05b916c4e770e4d46ee252b4be0243861cbe7db1afc91e",
+  "historical_code_sha256": {
+    "src\\train.py": "57c0d02505e0a286d8941276cc70daf5b18edc89cad7f27bab4ed587324765a2",
+    "src\\losses.py": "41a7065ab317c7e7800bcd88585f38ba672b3f2be9a15ef33611e7d663ad40cd",
+    "src\\dataset.py": "ae711fca371effdee47ac710cdcb96c0dbbe8c76b255b1cc1c6d4f37daebb093",
+    "src\\normalization.py": "68273185ec57ff7a0d7768e1457a8308a906f69905c62ea6c319abbb1bb5f995",
+    "src\\fno_official.py": "f4538083a2393f4b89c39c9693a52a614e5086a8feb0edbed576834159964be9",
+    "src\\evaluate.py": "11c7306386fc73727d45790be91b5141e3ae170a923b068e9d03f06435ea4879",
+    "src\\preflight.py": "962d4c248abe1e94ead2324e7594d6eca706a0ad0bc1e0bfdc7d43c3f2d4f2f5"
+  },
+  "runtime_code_sha256": {
+    "src\\train.py": "00474a6f4b165bf84f9a00fca27faf01c93ef4735888d703b90e2902d7665d9d",
+    "src\\losses.py": "41a7065ab317c7e7800bcd88585f38ba672b3f2be9a15ef33611e7d663ad40cd",
+    "src\\dataset.py": "3d06c1bc475002d94ebede21402e2674a67f4dbfa3a8a5862321c1586ef1fc9b",
+    "src\\normalization.py": "68273185ec57ff7a0d7768e1457a8308a906f69905c62ea6c319abbb1bb5f995",
+    "src\\fno_official.py": "f4538083a2393f4b89c39c9693a52a614e5086a8feb0edbed576834159964be9",
+    "src\\evaluate.py": "2006b842bbc4d9af2474b22359165fb4aa430c1b42818e983a42e190e9a3807f",
+    "src\\preflight.py": "962d4c248abe1e94ead2324e7594d6eca706a0ad0bc1e0bfdc7d43c3f2d4f2f5"
+  },
+  "support_code_sha256": {
+    "src/migration.py": "8e77905ca3a813e633b567593bb630a5f67b506ef67574542f6e4f0e86587d64",
+    "src/rollout.py": "edac2e9317e5d1280689f00f83bf891048c0bfcb00f57fb19e04d1adda3dcbfb",
+    "src/rollout_metrics.py": "3ce5e90f001f568bfad4b310f835166dda3c03c88f07a042c2647c471fc1beb9",
+    "src/rollout_plots.py": "551666331ee262ce67c2ce1c8d4b66dc831a6cd56b8146ce2e45f7bf55392f71"
+  },
+  "checkpoint_sha256": {
+    "results/experiments/formal/train_20261129_142000_d8241922/best.pt": "0256d4690203a3c78757c8fad06891c44603973a3bd1bc04cbaa4f553b0691f7",
+    "results/experiments/formal/train_20261129_142000_d8241922/last.pt": "147d18b7b89eb5ec92822f49100c2afeee93977b8dc5f3bc88cf92475e93abdc"
+  },
+  "evidence": {
+    "summary": "results/README.md",
+    "accepted_date": "2026-12-17",
+    "cleanup_authorization": "用户在修复验收通过后要求清理迁移文件和manifest.csv；保留运行依赖和本简要记录，详细验收目录、一次性测试及临时预测按要求清理。",
+    "validation_summary": {
+      "original_tests_passed": 203,
+      "migration_tests_passed": 37,
+      "failed": 0,
+      "skipped": 0,
+      "manifest_files_verified": 94,
+      "historical_files_unchanged": 445,
+      "original_production_loading": "passed",
+      "formal_best_and_last_loading": "passed",
+      "formal_one_step_samples": 1315,
+      "formal_one_step_rmse_k": 0.015097173894098365,
+      "short_rollout_steps_per_method": 4,
+      "short_rollout_methods": [
+        "raw",
+        "bottom_bc"
+      ],
+      "predictions_all_finite": true,
+      "manual_scientific_acceptance": "pending",
+      "scope": "推理接管；不授权跨GPU恢复训练，不代表全年稳定性验证"
+    }
+  },
+  "limitations": [
+    "只允许固定权重、严格相同的模型/依赖/CUDA/数据/归一化和授权代码版本的推理",
+    "新GPU不承诺逐位复现；本记录不代表全年稳定性或科研人工验收",
+    "恢复训练保持严格签名验证；本策略不授权跨GPU恢复训练"
+  ]
+}

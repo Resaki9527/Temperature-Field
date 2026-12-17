@@ -22,6 +22,7 @@ import torch
 from src.dataset import file_sha256, prepare_data_loaders
 from src.fno_official import OfficialFNO1d
 from src.normalization import Normalizer
+from src.migration import MigrationPolicy, load_migration_policy, verify_signature
 from src.train import TrainConfig, configure_randomness, create_run_directory, road_signature, write_json
 
 
@@ -189,7 +190,9 @@ def plot_results(directory: Path, time_h: np.ndarray, depth_m: np.ndarray, refer
     plt.close(fig)
 
 
-def evaluate(run: Path, repeats: int = 50, warmup: int = 10) -> Path:
+def evaluate(run: Path, repeats: int = 50, warmup: int = 10, *,
+             migration_config: str | Path | MigrationPolicy | None = None,
+             output_root: Path | None = None) -> Path:
     """仅接受已完成正式训练；严格签名匹配，创建独立输出，不覆盖训练结果。"""
     if not run.resolve().is_relative_to(Path('results').resolve()):
         raise ValueError('评价输入必须为本项目results下实验目录')
@@ -204,18 +207,22 @@ def evaluate(run: Path, repeats: int = 50, warmup: int = 10) -> Path:
     config.validate()
     configure_randomness(config.seed)
     norm = Normalizer.load(run/'normalization.json')
-    bundle = prepare_data_loaders(config.data_path,normalizer=norm,batch_size=config.batch_size,seed=config.seed)
+    policy = load_migration_policy(migration_config)
+    bundle = prepare_data_loaders(config.data_path,normalizer=norm,batch_size=config.batch_size,
+                                  seed=config.seed,migration_config=policy)
     from src.preflight import check_reviewed_data
     check_reviewed_data(bundle,config.normalization_path)
     model = OfficialFNO1d()  # 新8通道模型，随后只加载本次路面最佳权重。
     expected = road_signature(config,bundle,model)
-    if expected != metadata['signature']:
-        raise ValueError('评价代码/数据/归一化/模型/环境签名不匹配；使用对应代码快照，不静默迁移')
+    try:
+        signature_verification = verify_signature(metadata['signature'],expected,policy=policy,checkpoint=run/'best.pt')
+    except ValueError as error:
+        raise ValueError(f'评价代码/数据/归一化/模型/环境签名不匹配：{error}') from error
     best_hash,last_hash = file_sha256(run/'best.pt'),file_sha256(run/'last.pt')
     checkpoint = torch.load(run/'best.pt',map_location='cpu',weights_only=True)
     history = json.loads((run/'history.json').read_text(encoding='utf-8'))
     selected = min(history,key=lambda row:row['val_loss_total'])
-    if (checkpoint['signature'] != expected or checkpoint['epoch'] != selected['epoch'] or
+    if (checkpoint['signature'] != metadata['signature'] or checkpoint['epoch'] != selected['epoch'] or
         checkpoint['epoch'] != summary['best_epoch'] or selected['val_loss_total'] != summary['best_validation_loss']):
         raise ValueError('最佳Checkpoint或验证集模型选择依据不一致')
     model.load_state_dict(checkpoint['model'],strict=True)
@@ -247,6 +254,8 @@ def evaluate(run: Path, repeats: int = 50, warmup: int = 10) -> Path:
         'typical_case_rule':'COMSOL surface max/min and hourly rise/drop max; first tie; independent of prediction',
         'typical_cases':{k:{'test_position':v,'target_time_h':float(indices[v])} for k,v in select_cases(reference,current).items()},
         'test_used_for_tuning':False,'manual_scientific_acceptance':'pending'}
+    result['signature_verification'] = signature_verification
+    result['source_verification'] = bundle.data.acceptance
     difference = prediction-reference
     i,j = np.unravel_index(np.argmax(np.abs(difference)),difference.shape)
     result['worst_absolute_error'] = {'target_time_h':float(indices[i]),'current_time_h':float(indices[i]-1),
@@ -257,13 +266,14 @@ def evaluate(run: Path, repeats: int = 50, warmup: int = 10) -> Path:
             for name in ('air_temperature','wind_speed','solar_radiation')},
         'weather_units':{'air_temperature':'degC','wind_speed':'m/s','solar_radiation':'W/m^2'}}
     result['efficiency'] = benchmark_inference(model,bundle.datasets['train'],norm,device,repeats,warmup)
-    result['efficiency'].update({'gpu_name':summary['gpu_name'],'versions':expected['versions'],
+    result['efficiency'].update({'gpu_name':expected.get('gpu_name',summary['gpu_name']),
+        'historical_training_gpu_name':summary['gpu_name'],'versions':expected['versions'],
         'training_seconds':summary['checkpoint_training_seconds'],'mean_epoch_seconds':summary.get('mean_epoch_seconds'),
         'gpu_peak_allocated_bytes':summary['gpu_peak_allocated_bytes'],
         'parameter_elements':sum(p.numel() for p in model.parameters()),
         'real_scalar_parameters':sum(p.numel()*(2 if p.is_complex() else 1) for p in model.parameters()),
         'actual_retained_modes_per_layer':[list(c.n_modes) for c in model.fno.fno_blocks.convs]})
-    directory = create_run_directory(run/'evaluation','single_step')
+    directory = create_run_directory(output_root if output_root is not None else run/'evaluation','single_step')
     np.savez_compressed(directory/'predictions.npz',target_time_h=arrays['time'][indices],current_time_h=arrays['time'][indices-1],
         weather_time_index=arrays['weather_time_index'][indices],depth_m=depth,reference_deg_c=reference,
         prediction_deg_c=prediction,persistence_deg_c=current,temperature_unit=np.array('degC'),error_unit=np.array('K difference'))
@@ -284,6 +294,8 @@ def evaluate(run: Path, repeats: int = 50, warmup: int = 10) -> Path:
         if file_sha256(source['path']) != source['sha256']:
             raise ValueError('评价期间原始来源哈希变化')
     result['input_hashes_unchanged'] = True
+    if policy is not None:
+        policy.record()
     write_json(directory/'evaluation.json',result)
     return directory
 
@@ -295,9 +307,12 @@ def main() -> None:
     parser.add_argument('--run',type=Path,required=True)
     parser.add_argument('--timing-repeats',type=int,default=50)
     parser.add_argument('--timing-warmup',type=int,default=10)
+    parser.add_argument('--migration-config',type=Path,help='显式推理迁移授权配置')
+    parser.add_argument('--output-root',type=Path,help='新建评价输出根目录，不覆盖历史结果')
     args = parser.parse_args()
     try:
-        print(evaluate(args.run,args.timing_repeats,args.timing_warmup))
+        print(evaluate(args.run,args.timing_repeats,args.timing_warmup,
+                       migration_config=args.migration_config,output_root=args.output_root))
     except (OSError,ValueError,TypeError,RuntimeError,KeyError) as error:
         parser.error(str(error))
 

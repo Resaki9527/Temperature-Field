@@ -248,6 +248,8 @@ def load_checkpoint(path: Path, model: nn.Module, optimizer: torch.optim.Optimiz
                     scheduler: Any, signature: dict, generator: torch.Generator | None) -> dict:
     """安全weights_only读取；不匹配时在加载参数前拒绝，不静默迁移实验条件。"""
     payload = torch.load(path,map_location='cpu',weights_only=True)
+    if payload.get('signature',{}).get('gpu_name') != canonical(signature).get('gpu_name'):
+        raise ValueError('恢复训练签名不匹配：GPU硬件迁移需另行审核；推理迁移授权不适用于恢复训练')
     if payload.get('schema_version') != 1 or payload.get('signature') != canonical(signature):
         raise ValueError('Checkpoint模型/数据/归一化/配置/代码或环境签名不匹配')
     if payload.get('checkpoint_boundary') != 'completed_epoch':
@@ -466,6 +468,7 @@ def main() -> None:
     parser.add_argument('--overfit-samples',type=int,default=8)
     parser.add_argument('--device',choices=('cpu','cuda'))
     parser.add_argument('--resume',type=Path)
+    parser.add_argument('--migration-config',type=Path,help='仅用于数据来源根映射，不授权跨硬件恢复训练')
     args = parser.parse_args()
     try:
         config = TrainConfig.load(args.config)
@@ -482,7 +485,8 @@ def main() -> None:
         configure_randomness(config.seed)
         normalizer = Normalizer.load(config.normalization_path)
         parameter_hash = file_sha256(config.normalization_path)
-        bundle = prepare_data_loaders(config.data_path,normalizer=normalizer,batch_size=config.batch_size,seed=config.seed)
+        bundle = prepare_data_loaders(config.data_path,normalizer=normalizer,batch_size=config.batch_size,
+                                      seed=config.seed,migration_config=args.migration_config)
         from src.preflight import check_reviewed_data
         check_reviewed_data(bundle,config.normalization_path)
         model = OfficialFNO1d()

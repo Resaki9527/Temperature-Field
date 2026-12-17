@@ -23,6 +23,7 @@ import yaml
 from src.dataset import WEATHER_NAMES, file_sha256, prepare_data_loaders
 from src.fno_official import OfficialFNO1d
 from src.normalization import Normalizer
+from src.migration import load_migration_policy, verify_signature
 from src.preflight import check_reviewed_data
 from src.train import TrainConfig, configure_randomness, create_run_directory, road_signature, write_json
 
@@ -42,6 +43,7 @@ class RolloutConfig:
     bottom_boundary_deg_c: float = 13.
     warmup_steps: int = 10
     smoke_steps: int = 4
+    migration_config: str | None = None
 
     def validate(self) -> None:
         """固定已批准研究区间/结构，只允许显式选择正式子实验或短程检查。"""
@@ -251,16 +253,17 @@ def load_context(config: RolloutConfig) -> dict[str,Any]:
     train_config.validate()
     configure_randomness(train_config.seed)
     norm = Normalizer.load(run/'normalization.json')
-    bundle = prepare_data_loaders(train_config.data_path,normalizer=norm,batch_size=train_config.batch_size,seed=train_config.seed)
+    policy = load_migration_policy(config.migration_config)
+    bundle = prepare_data_loaders(train_config.data_path,normalizer=norm,batch_size=train_config.batch_size,
+                                  seed=train_config.seed,migration_config=policy)
     check_reviewed_data(bundle,train_config.normalization_path)
     model = OfficialFNO1d()
     signature = road_signature(train_config,bundle,model)
-    if signature!=metadata['signature']:
-        raise ValueError('第五阶段代码/数据/归一化/模型/环境签名不一致')
+    signature_verification = verify_signature(metadata['signature'],signature,policy=policy,checkpoint=run/'best.pt')
     best = torch.load(run/'best.pt',map_location='cpu',weights_only=True)
     history = json.loads((run/'history.json').read_text(encoding='utf-8'))
     selected = min(history,key=lambda row:row['val_loss_total'])
-    if (best['signature']!=signature or best['epoch']!=92 or selected['epoch']!=92 or summary['best_epoch']!=92
+    if (best['signature']!=metadata['signature'] or best['epoch']!=92 or selected['epoch']!=92 or summary['best_epoch']!=92
         or summary['best_validation_loss']!=selected['val_loss_total'] or evaluation['selected_epoch']!=92
         or evaluation['best_sha256']!=file_sha256(run/'best.pt') or evaluation['last_sha256']!=file_sha256(run/'last.pt')
         or evaluation['dataset_sha256']!=bundle.data.sha256 or not evaluation['input_hashes_unchanged']):
@@ -270,10 +273,13 @@ def load_context(config: RolloutConfig) -> dict[str,Any]:
     source_files += [p for p in run.rglob('*') if p.is_file()]
     source_files += [Path(p) for p in signature['code_sha256']]
     source_files += [Path('pyproject.toml'),Path('uv.lock')]
+    if policy is not None:
+        source_files += [policy.path, *[policy.root/Path(p.replace('\\','/')) for p in policy.values['support_code_sha256']]]
     hashes = hash_files(source_files)
     a = bundle.data.arrays
     t0 = a['temperature'][0]
     audit = {'best_epoch':92,'dataset_sha256':bundle.data.sha256,'checkpoint_sha256':file_sha256(run/'best.pt'),
+        'signature_verification':signature_verification,
         'normalization_sha256':file_sha256(run/'normalization.json'),
         'training_summary_test_set_evaluated':summary['test_set_evaluated'],
         'independent_single_step_evaluation_verified':True,
@@ -306,7 +312,9 @@ def execute(config: RolloutConfig,suite: str,bc: str,timing_horizon: int | None 
     status = subprocess.run(['git','status','--porcelain'],capture_output=True,text=True)
     configuration = {'settings':asdict(config),'suite':suite,'methods':methods,'cases':cases,
         'starts_rule':'floor(linspace(7446,8761-H,5)); H1315 starts once; fixed before prediction',
-        'device':str(context['device']),'versions':context['metadata']['signature']['versions'],
+        'device':str(context['device']),
+        'versions':context['audit'].get('signature_verification',{}).get('runtime_signature',context['metadata']['signature'])['versions'],
+        'runtime_gpu_name':context['audit'].get('signature_verification',{}).get('runtime_signature',context['metadata']['signature']).get('gpu_name'),
         'git_commit':commit.stdout.strip(),'git_status':status.stdout,'created_utc':datetime.now(timezone.utc).isoformat(),
         'preflight':context['audit'],'source_hashes':context['protected_hashes'],
         'rollout_code_hashes':hash_files([Path('src/rollout.py'),Path('src/rollout_metrics.py'),Path('src/rollout_plots.py')]),
@@ -548,7 +556,9 @@ def analyze(directory: Path) -> Path:
         'combined_prediction_and_analysis_seconds':execution['prediction_session_seconds']+elapsed,
         'note':'combined whole-invocation scope; shared input/figures/output not arbitrarily attributed to each trajectory',
         'single_condition_batch_size':1,'parallel_trajectory_throughput':'not measured',
-        'versions':c['versions'],'device':c['device'],'gpu_name':source_meta['signature']['gpu_name']}
+        'versions':c['versions'],'device':c['device'],
+        'gpu_name':c.get('runtime_gpu_name',source_meta['signature']['gpu_name']),
+        'historical_training_gpu_name':source_meta['signature']['gpu_name']}
     report = {'stage':6,'suite':c['suite'],'preflight':c['preflight'],'normalization':c['normalization'],
         'trajectory_plan':c['cases'],'trajectories':trajectories,'horizon_summary':horizon_rows,
         'paired_bottom_bc_comparisons':paired,
@@ -574,6 +584,8 @@ def main() -> None:
     parser.add_argument('--bc',choices=('raw','bottom','compare'),default='compare')
     parser.add_argument('--stage',choices=('run','analyze','all'),default='all')
     parser.add_argument('--run',type=Path)
+    parser.add_argument('--migration-config',type=Path,help='显式推理硬件迁移与来源路径配置')
+    parser.add_argument('--output-root',type=Path,help='新建递推输出根目录，不覆盖历史实验')
     args = parser.parse_args()
     try:
         if args.stage=='analyze':
@@ -585,7 +597,13 @@ def main() -> None:
                 raise ValueError('--run仅用于只分析已有预测，不覆盖运行')
             if (args.suite=='timing') != (args.horizon is not None):
                 raise ValueError('--horizon必须且只能与--suite timing一起使用')
-            directory = execute(RolloutConfig.load(args.config),args.suite,args.bc,args.horizon)
+            from dataclasses import replace
+            config = RolloutConfig.load(args.config)
+            if args.migration_config is not None:
+                config = replace(config,migration_config=str(args.migration_config))
+            if args.output_root is not None:
+                config = replace(config,output_root=str(args.output_root))
+            directory = execute(config,args.suite,args.bc,args.horizon)
             if args.stage=='all':
                 analyze(directory)
         if (directory/'timing_report.json').exists():

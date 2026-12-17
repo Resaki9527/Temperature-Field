@@ -10,6 +10,7 @@ from __future__ import annotations
 
 import argparse
 import csv
+import copy
 from dataclasses import dataclass
 from datetime import datetime, timezone
 import hashlib
@@ -27,6 +28,7 @@ from torch.utils.data import DataLoader, Dataset
 
 from src.normalization import (Normalizer, VARIABLE_UNITS, check_parameter_output,
                                fit_normalizer, training_time_nodes)
+from src.migration import MigrationPolicy, load_migration_policy
 
 
 CHANNELS = ("temperature_current", "air_temperature_current", "wind_speed_current",
@@ -54,12 +56,17 @@ class FieldData:
     acceptance: dict[str, Any]
 
 
-def _verify_provenance(arrays: dict[str, NDArray], alignment: dict[str, Any]) -> dict[str, Any]:
-    sources = alignment["sources"]
+def _verify_provenance(arrays: dict[str, NDArray], alignment: dict[str, Any],
+                       migration_policy: MigrationPolicy | None = None) -> dict[str, Any]:
+    # 仅内存中的来源记录可变，原NPZ和alignment中的历史路径完全保留。
+    sources = copy.deepcopy(alignment["sources"])
     records = {"temperature_npz": sources["temperature_npz"], "weather_csv": sources["weather_csv"],
                "raw_temperature_file": sources["raw_temperature_file"],
                **{f"raw_{k}": sources["raw_weather_files"][k] for k in WEATHER_NAMES}}
     for name, record in records.items():
+        if migration_policy is not None and isinstance(record, dict):
+            record["historical_path"] = record["path"]
+            record["path"] = str(migration_policy.resolve_source(record["path"]))
         if not isinstance(record, dict) or not Path(record["path"]).is_file():
             raise ValueError(f"验收失败：缺少来源文件{name}")
         if file_sha256(record["path"]) != record["sha256"]:
@@ -84,15 +91,18 @@ def _verify_provenance(arrays: dict[str, NDArray], alignment: dict[str, Any]) ->
         if not np.array_equal(arrays[name], expected):
             raise ValueError(f"验收失败：{name}与原CSV按气象编号查得的值不符")
     return {"verified_source_file_count": len(records), "source_hashes": records,
-            "temperature_fields_equal_to_source": True, "weather_values_equal_to_csv": True}
+            "temperature_fields_equal_to_source": True, "weather_values_equal_to_csv": True,
+            **({"source_path_migration": migration_policy.record()} if migration_policy is not None else {})}
 
 
 def load_field_data(path: str | Path, *, expected_depths: int = 512,
-                     expected_times: int = 8762, verify_sources: bool = True) -> FieldData:
+                     expected_times: int = 8762, verify_sources: bool = True,
+                     migration_config: str | Path | MigrationPolicy | None = None) -> FieldData:
     """验收时间、维度、单位、材料层和已修正映射，失败即拒绝构建训练数据。
 
     verify_sources=False仅用于独立合成数据测试；正式数据默认核对全部来源哈希。
     不修正、填补、删除或转换物理数据，源数组验收后设为只读。
+    migration_config只指定来源查找根映射；原SHA256与原元数据保持不变。
     """
     path = Path(path)
     with np.load(path, allow_pickle=False) as source:
@@ -165,7 +175,10 @@ def load_field_data(path: str | Path, *, expected_depths: int = 512,
         raise ValueError("验收失败：界面标记与坐标不一致")
     if not np.array_equal(arrays["asphalt_mask"], depth <= .18 + COORDINATE_TOLERANCE_M):
         raise ValueError("验收失败：沥青层标记不符")
-    provenance = _verify_provenance(arrays, alignment) if verify_sources else {"source_verification": "disabled_for_synthetic_test"}
+    policy = load_migration_policy(migration_config)
+    if policy is not None and not verify_sources:
+        raise ValueError("迁移验收禁止关闭来源SHA256验证")
+    provenance = _verify_provenance(arrays, alignment, policy) if verify_sources else {"source_verification": "disabled_for_synthetic_test"}
     digest = file_sha256(path)
     acceptance = {"automatic_data_checks": "passed", "manual_scientific_acceptance": "pending",
         "temperature_shape": [n, d], "time_range_h": [0, n - 1], "weather_first_indices": expected_index[:3].tolist(),
@@ -241,11 +254,13 @@ def prepare_data_loaders(path: str | Path = "data/processed/weihai/dataset_512.n
                          train_count: int = 6132, val_count: int = 1314, test_count: int = 1315,
                          expected_depths: int = 512, expected_times: int = 8762,
                          batch_size: int = 16, seed: int = 42, num_workers: int = 0,
-                         verify_sources: bool = True, normalizer: Normalizer | None = None) -> DataBundle:
+                         verify_sources: bool = True, normalizer: Normalizer | None = None,
+                         migration_config: str | Path | MigrationPolicy | None = None) -> DataBundle:
     """先验收和顺序划分，再拟合训练节点；训练内部可打乱，验证/测试顺序不变。"""
     if not isinstance(batch_size, int) or isinstance(batch_size, bool) or batch_size <= 0 or num_workers < 0:
         raise ValueError("batch_size必须为正整数，num_workers不能为负")
-    data = load_field_data(path, expected_depths=expected_depths, expected_times=expected_times, verify_sources=verify_sources)
+    data = load_field_data(path, expected_depths=expected_depths, expected_times=expected_times,
+                           verify_sources=verify_sources, migration_config=migration_config)
     splits = split_target_indices(len(data.arrays["time"]), train_count, val_count, test_count)
     weather = {k: data.arrays[k] for k in WEATHER_NAMES}
     if normalizer is None:
@@ -324,13 +339,15 @@ def main() -> None:
     parser.add_argument("--batch-size", type=int, default=16)
     parser.add_argument("--seed", type=int, default=42)
     parser.add_argument("--overwrite", action="store_true")
+    parser.add_argument("--migration-config", type=Path, help="显式来源根映射配置，仍严格核验原SHA256")
     args = parser.parse_args()
     try:
         if args.normalization_output.resolve() == args.report_output.resolve():
             raise ValueError("参数和报告不能使用同一输出文件")
         for path in (args.normalization_output, args.report_output):
             check_parameter_output(path, overwrite=args.overwrite)
-        bundle = prepare_data_loaders(args.data, batch_size=args.batch_size, seed=args.seed)
+        bundle = prepare_data_loaders(args.data, batch_size=args.batch_size, seed=args.seed,
+                                      migration_config=args.migration_config)
         report = build_validation_report(bundle, batch_size=args.batch_size, seed=args.seed)
         if file_sha256(args.data) != bundle.data.sha256:
             raise ValueError("源NPZ在检查过程中发生变化，停止保存参数和报告")
