@@ -1,5 +1,11 @@
 # 实验结果与用途索引
 
+## 第七阶段：PINO与直接绝对温度（2026-12-17）
+
+- [实现报告](experiments/pino_absolute/implementation_report.md)：独立分支`experiment/pino-absolute`，稳定来源`7b1a9d6`；复用原NPZ、时间划分及训练归一化，关闭模型外部温度残差，加入守恒内部PDE Loss。215项自动测试通过，人工科研验收待完成，完整正式训练未启动。
+- [smoke_20261217_183607_fc725852](experiments/pino_absolute/smoke_tests/smoke_20261217_183607_fc725852/)：真实数据RTX 3060短程流程检查，32训练/16验证样本、2轮、lambda_pde=1，其他优化配置沿用基准；完整完成，best为第1轮，验证RMSE=12.39849 K，误差较大，不能解释为精度改善。独立损失参数梯度有限且非零，初始PDE/Data梯度范数比0.4933；未评价测试集。
+- 该运行[最终后检查](experiments/pino_absolute/smoke_tests/smoke_20261217_183607_fc725852/postchecks/check_20261217_183809_a4448208/verification.json)：严格best加载、同16样本单步及0 h真实初值8步raw自主递推完成；无NaN/Inf，8步RMSE=3.48363 K。保存逐步温度、RMSE/MAE/最大误差；这只是短程流程检查，未执行1315步或全年递推。早期postchecks根目录证据保留，最终check子目录补齐逐步MAE/最大误差。COMSOL内部时间设置及“明显发散”阈值待确认；不声称长期稳定性改善或人工验收通过。
+
 - **2026-12-17 新工位运行接管：PASS（推理）**。94项迁移文件大小/SHA256一致，445项历史数据与结果未变；原203项及一次性迁移37项测试全部通过，无失败或跳过。原生产加载、正式best/last加载、完整1315组单步评价及原始/底部约束各4步递推通过，预测均有限；单步RMSE 0.01509717 K温差。本次是迁移运行检查，不是新训练、全年稳定性验证或科研人工验收；跨GPU恢复训练仍需另行审核。
 - **运行依赖与清理**：保留[src/migration.py](../src/migration.py)及[显式兼容配置](../experiments/migration_20261217.json)；生产入口继续使用`--migration-config experiments/migration_20261217.json`。按用户要求清理本次详细迁移报告、验收/备份目录、临时评价和递推输出、一次性迁移测试及根manifest.csv；简要验收证据保留在兼容配置中。原有科研数据、正式权重、历史实验、tests/和.gitignore规则不受清理影响。
 

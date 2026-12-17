@@ -1,0 +1,17 @@
+{
+  "training_target_index": 1,
+  "losses": {
+    "total": 0.7975895135638703,
+    "global": 0.26115280389785767,
+    "asphalt": 0.2757513225078583,
+    "data": 0.5369040966033936,
+    "pde": 0.26068541696047676,
+    "pde_raw_w2_m6": 6999733.389616926
+  },
+  "parameter_gradient_l2": {
+    "data": 2.5359535424360997,
+    "pde": 1.2510309402802113
+  },
+  "weighted_pde_to_data_gradient_ratio": 0.4933177675953953,
+  "scope": "initial fixed training sample; not all epochs or physical validation"
+}

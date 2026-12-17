@@ -21,7 +21,7 @@ import torch
 import yaml
 
 from src.dataset import WEATHER_NAMES, file_sha256, prepare_data_loaders
-from src.fno_official import OfficialFNO1d
+from src.fno_official import FNOConfig, OfficialFNO1d
 from src.normalization import Normalizer
 from src.migration import load_migration_policy, verify_signature
 from src.preflight import check_reviewed_data
@@ -113,7 +113,7 @@ def rollout_normalized(model: torch.nn.Module,initial: torch.Tensor,weather: tor
     """纯自主核心，不接收未来参考温度。
 
     initial:(B,1,N)；weather:(B,H+1,3)按当前/下一时刻排列；scaled_depth:(N,)；
-    全部为同设备float32无量纲量。model输出已含残差，只赋值，不再次相加。
+    全部为同设备float32无量纲量。model输出为绝对温度，只赋值，不再次相加。
     B组仅预测后覆盖指定底节点，初始与A组相同；记录覆盖前值及修正量。
     """
     if (initial.ndim!=3 or initial.shape[0]<1 or initial.shape[1]!=1 or initial.shape[2]<2
@@ -257,14 +257,18 @@ def load_context(config: RolloutConfig) -> dict[str,Any]:
     bundle = prepare_data_loaders(train_config.data_path,normalizer=norm,batch_size=train_config.batch_size,
                                   seed=train_config.seed,migration_config=policy)
     check_reviewed_data(bundle,train_config.normalization_path)
-    model = OfficialFNO1d()
+    stage7 = not train_config.residual_prediction
+    if stage7 and not Path(config.output_root).resolve().is_relative_to(Path('results/experiments/pino_absolute').resolve()):
+        raise ValueError('第七阶段递推输出必须在results/experiments/pino_absolute内')
+    model = OfficialFNO1d(FNOConfig(residual=False)) if stage7 else OfficialFNO1d()
     signature = road_signature(train_config,bundle,model)
     signature_verification = verify_signature(metadata['signature'],signature,policy=policy,checkpoint=run/'best.pt')
     best = torch.load(run/'best.pt',map_location='cpu',weights_only=True)
     history = json.loads((run/'history.json').read_text(encoding='utf-8'))
     selected = min(history,key=lambda row:row['val_loss_total'])
-    if (best['signature']!=metadata['signature'] or best['epoch']!=92 or selected['epoch']!=92 or summary['best_epoch']!=92
-        or summary['best_validation_loss']!=selected['val_loss_total'] or evaluation['selected_epoch']!=92
+    expected_epoch = summary['best_epoch'] if stage7 else 92
+    if (best['signature']!=metadata['signature'] or best['epoch']!=expected_epoch or selected['epoch']!=expected_epoch or summary['best_epoch']!=expected_epoch
+        or summary['best_validation_loss']!=selected['val_loss_total'] or evaluation['selected_epoch']!=expected_epoch
         or evaluation['best_sha256']!=file_sha256(run/'best.pt') or evaluation['last_sha256']!=file_sha256(run/'last.pt')
         or evaluation['dataset_sha256']!=bundle.data.sha256 or not evaluation['input_hashes_unchanged']):
         raise ValueError('Epoch92最佳模型、独立评价或数据来源不符')
@@ -278,7 +282,7 @@ def load_context(config: RolloutConfig) -> dict[str,Any]:
     hashes = hash_files(source_files)
     a = bundle.data.arrays
     t0 = a['temperature'][0]
-    audit = {'best_epoch':92,'dataset_sha256':bundle.data.sha256,'checkpoint_sha256':file_sha256(run/'best.pt'),
+    audit = {'best_epoch':expected_epoch,'dataset_sha256':bundle.data.sha256,'checkpoint_sha256':file_sha256(run/'best.pt'),
         'signature_verification':signature_verification,
         'normalization_sha256':file_sha256(run/'normalization.json'),
         'training_summary_test_set_evaluated':summary['test_set_evaluated'],
@@ -303,6 +307,8 @@ def execute(config: RolloutConfig,suite: str,bc: str,timing_horizon: int | None 
     """建立独立运行，逐轨迹保存有限标准化预测及计时，不进行正式训练。"""
     started = time.perf_counter()
     context = load_context(config)
+    if not context['metadata']['config'].get('residual_prediction',True) and bc != 'raw':
+        raise ValueError('第七阶段仅运行原始绝对温度递推，不附加底部硬修正')
     loaded_seconds = time.perf_counter()-started
     cases = plan_cases(config,suite,timing_horizon)
     methods = ['raw','bottom_bc'] if bc=='compare' else ['raw'] if bc=='raw' else ['bottom_bc']
@@ -473,7 +479,8 @@ def analyze(directory: Path) -> Path:
             for method,(pred,completed,failure) in methods.items():
                 metrics,dr,tr = assess(pred,reference[:completed+1],times[:completed+1],a['depth'],masks,h,c['settings']['bottom_boundary_deg_c'])
                 item = {'case_id':case_id,'experiment':case['experiment'],'start_h':s,'requested_steps':h,
-                    'method':method,'failure':failure,'metrics':metrics}
+                    'method':method,'failure':failure,'metrics':metrics,
+                    'first_nonfinite_time_h':s+failure['step'] if failure else None}
                 if method in bottom_traces:
                     bottom_raw,correction = bottom_traces[method]
                     item['bottom_correction_diagnostic'] = {'steps':len(correction),

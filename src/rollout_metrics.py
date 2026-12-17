@@ -69,6 +69,8 @@ def assess(prediction: np.ndarray, reference: np.ndarray, time_h: np.ndarray, de
     steps = len(prediction)-1
     result = {'completed_steps':steps,'requested_steps':requested_steps,'initial_excluded':True,
         'requested_endpoint_reached':steps==requested_steps,'regions':{}}
+    result['first_obvious_divergence_time_h'] = None
+    result['divergence_criterion_status'] = 'pending_user_error_threshold; nonfinite failure separately recorded'
     if steps==0:
         result['reason'] = 'no finite predicted step'
         return result,[],[]
@@ -129,6 +131,8 @@ def assess(prediction: np.ndarray, reference: np.ndarray, time_h: np.ndarray, de
         rolling_a = (cumulative_a[i]-(cumulative_a[i-24] if i>=24 else 0))/(24*int(asphalt.sum())) if count>=24 else None
         time_rows.append({'time_h':float(time_h[i+1]),'step':count,
             'global_rmse_k':float(np.sqrt(ss_global[i]/len(depth))),
+            'global_mae_k':float(np.abs(difference[i]).mean()),
+            'max_absolute_error_k':float(np.abs(difference[i]).max()),
             'asphalt_rmse_k':float(np.sqrt(ss_asphalt[i]/asphalt.sum())),
             'cumulative_global_rmse_k':float(np.sqrt(cumulative_g[i]/(count*len(depth)))),
             'cumulative_asphalt_rmse_k':float(np.sqrt(cumulative_a[i]/(count*asphalt.sum()))),

@@ -20,7 +20,7 @@ import numpy as np
 import torch
 
 from src.dataset import file_sha256, prepare_data_loaders
-from src.fno_official import OfficialFNO1d
+from src.fno_official import FNOConfig, OfficialFNO1d
 from src.normalization import Normalizer
 from src.migration import MigrationPolicy, load_migration_policy, verify_signature
 from src.train import TrainConfig, configure_randomness, create_run_directory, road_signature, write_json
@@ -212,7 +212,7 @@ def evaluate(run: Path, repeats: int = 50, warmup: int = 10, *,
                                   seed=config.seed,migration_config=policy)
     from src.preflight import check_reviewed_data
     check_reviewed_data(bundle,config.normalization_path)
-    model = OfficialFNO1d()  # 新8通道模型，随后只加载本次路面最佳权重。
+    model = OfficialFNO1d() if config.residual_prediction else OfficialFNO1d(FNOConfig(residual=False))
     expected = road_signature(config,bundle,model)
     try:
         signature_verification = verify_signature(metadata['signature'],expected,policy=policy,checkpoint=run/'best.pt')

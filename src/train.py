@@ -65,6 +65,7 @@ class TrainConfig:
     optimizer: str = 'AdamW'
     learning_rate: float = .001
     weight_decay: float = .0001
+    lambda_pde: float = 0.
     lambda_asphalt: float = 1.
     scheduler: str = 'ReduceLROnPlateau'
     scheduler_factor: float = .5
@@ -83,9 +84,15 @@ class TrainConfig:
     def validate(self) -> None:
         """拒绝未知/不兼容科研配置，不通过隐式设备回退改变运行。"""
         fixed = {'grid_size':512,'in_channels':8,'out_channels':1,'n_modes':(32,),
-            'hidden_channels':64,'n_layers':4,'residual_prediction':True,
+            'hidden_channels':64,'n_layers':4,
             'positional_embedding':None,'dtype':'float32','optimizer':'AdamW',
             'scheduler':'ReduceLROnPlateau','domain_padding':None,'activation':'gelu'}
+        if not isinstance(self.residual_prediction, bool):
+            raise ValueError('residual_prediction必须为布尔值')
+        if not math.isfinite(self.lambda_pde) or self.lambda_pde < 0:
+            raise ValueError('lambda_pde必须非负有限')
+        if self.lambda_pde > 0 and self.residual_prediction:
+            raise ValueError('第七阶段PINO必须直接输出绝对温度')
         for key,value in fixed.items():
             if getattr(self,key) != value:
                 raise ValueError(f'本阶段固定配置不一致：{key}')
@@ -170,13 +177,22 @@ def run_epoch(model: nn.Module, loader: DataLoader, criterion: nn.Module,
         EpochMetrics(criterion.asphalt_mask,temperature_std,surface_index,bottom_index,criterion.lambda_asphalt,
                      bottom_reference_normalized))
     largest_norm = 0.
+    component_sums = {'data_loss':0., 'pde_loss':0., 'pde_raw_w2_m6':0., 'total_loss':0.}
+    component_samples = 0
     with torch.enable_grad() if training else torch.no_grad():
         for batch in loader:
             x,target = batch['input'].to(device),batch['target'].to(device)
             if training:
                 optimizer.zero_grad(set_to_none=True)
             prediction = model(x)  # 模型已经返回T_hat_next；绝不再次加x[:,0:1,:]。
-            losses = criterion(prediction,target)
+            from src.pde_loss import PINOTemperatureLoss
+            losses = (criterion(prediction,target,x[:,0:1,:]) if isinstance(criterion,PINOTemperatureLoss)
+                      else criterion(prediction,target))
+            if isinstance(criterion,PINOTemperatureLoss):
+                count = len(target)
+                component_samples += count
+                for key, source in (('data_loss','data'),('pde_loss','pde'),('pde_raw_w2_m6','pde_raw_w2_m6'),('total_loss','total')):
+                    component_sums[key] += float(losses[source].detach())*count
             if not bool(torch.isfinite(losses['total'])):
                 raise ValueError('训练损失非有限，停止，不跳过异常Batch')
             if training:
@@ -192,7 +208,11 @@ def run_epoch(model: nn.Module, loader: DataLoader, criterion: nn.Module,
             metrics.update(prediction,target)
     if device.type == 'cuda':
         torch.cuda.synchronize(device)
-    return {**metrics.compute(),'max_gradient_norm_before_clip':largest_norm,
+    result = metrics.compute()
+    if component_samples:
+        result.update({k:v/component_samples for k,v in component_sums.items()})
+        result['loss_total'] = result['total_loss']
+    return {**result,'max_gradient_norm_before_clip':largest_norm,
             'elapsed_seconds':time.perf_counter()-started}
 
 
@@ -401,6 +421,12 @@ def fit(model: nn.Module, train_loader: DataLoader, val_loader: DataLoader,
             for key,value in row.items():
                 if key != 'epoch':
                     writer.add_scalar(key,value,epoch)
+            if 'train_data_loss' in row:
+                for split in ('train','val'):
+                    for key in ('data_loss','pde_loss','pde_raw_w2_m6','total_loss'):
+                        writer.add_scalar(f'{split}/{key}',row[f'{split}_{key}'],epoch)
+                writer.add_scalar('val/rmse',row['val_global_rmse_k'],epoch)
+                writer.add_scalar('val/mae',row['val_global_mae_k'],epoch)
             writer.flush()
             rmse_key = 'global_rmse_k' if metric_unit == 'K' else 'global_rmse_dimensionless'
             print(json.dumps({'epoch':epoch,'train_loss':train['loss_total'],'val_loss':val['loss_total'],
@@ -453,7 +479,7 @@ def road_signature(config: TrainConfig, bundle: Any, model: OfficialFNO1d,
         'splits':{k:[int(d.target_indices[0]),int(d.target_indices[-1]),len(d)] for k,d in bundle.datasets.items()},
         'channel_order':CHANNELS,
         'code_sha256':{str(path):file_sha256(path) for path in [Path('src')/n for n in (
-            'train.py','losses.py','dataset.py','normalization.py','fno_official.py','evaluate.py','preflight.py')]},
+            'train.py','losses.py','pde_loss.py','dataset.py','normalization.py','fno_official.py','evaluate.py','preflight.py')]},
         'versions':{'python':platform.python_version(),'cuda_build':torch.version.cuda,
             **{k:importlib.metadata.version(k) for k in ('torch','neuraloperator','numpy','tensorboard','pyyaml')}},
         'gpu_name':torch.cuda.get_device_name(0) if config.device == 'cuda' else None})
@@ -480,6 +506,8 @@ def main() -> None:
         if args.device:
             config.device = args.device
         config.validate()
+        if not config.residual_prediction and not Path(config.output_root).resolve().is_relative_to(Path('results/experiments/pino_absolute').resolve()):
+            raise ValueError('第七阶段输出必须在results/experiments/pino_absolute内')
         if config.device == 'cuda' and not torch.cuda.is_available():
             raise ValueError('配置要求CUDA但不可用；请显式--device cpu，不自动回退')
         configure_randomness(config.seed)
@@ -489,7 +517,7 @@ def main() -> None:
                                       seed=config.seed,migration_config=args.migration_config)
         from src.preflight import check_reviewed_data
         check_reviewed_data(bundle,config.normalization_path)
-        model = OfficialFNO1d()
+        model = OfficialFNO1d(FNOConfig(residual=config.residual_prediction))
         train_loader,val_loader = bundle.loaders['train'],bundle.loaders['val']
         fixed_targets = None
         if args.mode == 'overfit':
@@ -497,10 +525,19 @@ def main() -> None:
             train_loader = DataLoader(subset,batch_size=args.overfit_samples,shuffle=False)
             val_loader = DataLoader(subset,batch_size=args.overfit_samples,shuffle=False)
             fixed_targets = bundle.datasets['train'].target_indices[:args.overfit_samples].tolist()
+        if args.mode == 'smoke' and config.lambda_pde > 0:
+            train_loader = DataLoader(Subset(bundle.datasets['train'],range(32)),batch_size=config.batch_size,shuffle=False)
+            val_loader = DataLoader(Subset(bundle.datasets['val'],range(16)),batch_size=config.batch_size,shuffle=False)
+            fixed_targets = {'train':bundle.datasets['train'].target_indices[:32].tolist(),
+                             'val':bundle.datasets['val'].target_indices[:16].tolist()}
         mask = torch.tensor(bundle.data.arrays['asphalt_mask'].copy(),dtype=torch.bool)
         depth = bundle.data.arrays['depth']
         surface,bottom = int(np.argmin(depth)),int(np.argmax(depth))
         criterion = TemperatureLoss(mask,config.lambda_asphalt)
+        if config.lambda_pde > 0:
+            from src.pde_loss import PINOTemperatureLoss
+            stats = normalizer.statistics['temperature']
+            criterion = PINOTemperatureLoss(mask,config.lambda_asphalt,depth,stats.mean,stats.std,config.lambda_pde)
         temperature_std = normalizer.statistics['temperature'].std
         config_values = asdict(config)
         # Epoch上限/输出根目录允许恢复时变更；其余训练条件和数据签名必须一致。
@@ -525,6 +562,27 @@ def main() -> None:
             'real_scalar_parameters':sum(p.numel()*(2 if p.is_complex() else 1) for p in model.parameters()),
             'actual_retained_modes_per_layer':[list(c.n_modes) for c in model.fno.fno_blocks.convs]})
         print(f'RUN_DIRECTORY={directory}',flush=True)
+        if config.lambda_pde > 0:
+            model.to(config.device)
+            criterion.to(config.device)
+            # 固定训练样本，不消费训练Loader随机状态，不读取验证/测试梯度。
+            sample = bundle.datasets['train'][0]
+            x = sample['input'][None].to(config.device)
+            y = sample['target'][None].to(config.device)
+            losses = criterion(model(x),y,x[:,0:1,:])
+            norms = {}
+            for key in ('data','pde'):
+                gradients = torch.autograd.grad(losses[key],tuple(model.parameters()),retain_graph=True)
+                if any(not bool(torch.isfinite(g).all()) for g in gradients):
+                    raise ValueError('独立损失梯度非有限')
+                norms[key] = math.sqrt(sum(float(g.abs().double().square().sum()) for g in gradients))
+                if norms[key] == 0:
+                    raise ValueError('独立损失参数梯度为零')
+            write_json(directory/'gradient_diagnostics.json',{
+                'training_target_index':1,'losses':{k:float(v.detach()) for k,v in losses.items()},
+                'parameter_gradient_l2':norms,
+                'weighted_pde_to_data_gradient_ratio':config.lambda_pde*norms['pde']/norms['data'],
+                'scope':'initial fixed training sample; not all epochs or physical validation'})
         # 初始损失使用eval、no_grad；随后训练模式由run_epoch恢复。不消耗训练随机采样器。
         if args.mode == 'overfit' and args.resume is None:
             model.to(config.device)

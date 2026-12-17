@@ -1,0 +1,14 @@
+# 人工审核并完成正式训练/单步评价后，填入对应新运行路径；本次不运行完整套件。
+trained_run: results/experiments/pino_absolute/formal/REPLACE_WITH_TRAIN_RUN
+single_step_evaluation: results/experiments/pino_absolute/formal/REPLACE_WITH_TRAIN_RUN/evaluation/REPLACE_WITH_EVALUATION
+output_root: results/experiments/pino_absolute/rollout
+test_start_h: 7446
+test_end_h: 8761
+test_horizons_h: [24, 72, 168, 720, 1315]
+starts_per_horizon: 5
+year_start_h: 0
+year_end_h: 8761
+bottom_boundary_deg_c: 13.0
+warmup_steps: 10
+smoke_steps: 4
+migration_config: experiments/migration_20261217.json
