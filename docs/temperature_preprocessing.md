@@ -1,5 +1,7 @@
 # 温度场预处理
 
+> 这里保留原基线的接口及适用范围。新增的连续 20 年数据、两阶段 PINO、分块递推与独立评价见[统一实验指南](configured_experiments.md)。
+
 ## 已检查的工作区与真实输入
 
 项目保留 data、src、experiments、results、tests 和 docs 结构；源码直接放在 `src/` 下，预处理实现位于 `src/process.py`。本次使用已有依赖，不增加训练框架。

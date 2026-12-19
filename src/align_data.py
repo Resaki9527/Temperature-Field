@@ -112,6 +112,12 @@ def align_weather_by_time(time_h: NDArray, weather_indices: NDArray,
         raise ValueError("仿真时间必须是从0开始连续、无重复的整数小时；不允许未确认的内部插值")
     if time_h[-1] > 8761:
         raise ValueError("已确认映射仅覆盖0…8761 h，禁止使用8762号记录或扩展验证范围")
+    return _lookup_hours(time_h, indices, weather)
+
+
+def _lookup_hours(time_h: NDArray, indices: NDArray,
+                  weather: dict[str, NDArray]) -> tuple[NDArray, dict[str, NDArray]]:
+    """仅在调用者已核对时间范围后，按物理小时查找气象编号。"""
     if indices.ndim != 1 or indices.dtype.kind not in "iu" or len(set(indices.tolist())) != len(indices):
         raise ValueError("原始气象编号必须是一维整数数组且无重复")
     lookup = {int(index): row for row, index in enumerate(indices)}
@@ -136,7 +142,7 @@ def _check_outputs(targets: list[Path], sources: list[Path], *, overwrite: bool)
         if path.is_symlink():
             raise ValueError(f"禁止写入符号链接目标：{path}")
         for source in sources:
-            if path.resolve() == source.resolve() or (path.exists() and path.samefile(source)):
+            if path.resolve() == source.resolve() or (path.exists() and source.exists() and path.samefile(source)):
                 raise ValueError(f"目标与源数据为同一文件，禁止覆盖：{path}")
         if path.exists():
             if not path.is_file():
@@ -260,9 +266,215 @@ def build_datasets(weather_csv: str | Path = "data/processed/weihai/weather.csv"
     return {"mapping": "confirmed_comsol_hour_index_with_initial_constant_extrapolation", "outputs": records}
 
 
+def _weather_columns(path: Path) -> tuple[np.ndarray, dict]:
+    """逐行读取真实两列数据，保留原编号和值，不赋予未知单位。"""
+    values = []
+    encoding = "utf-8-sig"
+    try:
+        text = path.read_text(encoding=encoding)
+    except UnicodeDecodeError:
+        encoding = "gbk"
+        text = path.read_text(encoding=encoding)
+    for line in text.splitlines():
+        parts = line.split()
+        if len(parts) < 2:
+            raise ValueError("缺少气象列")
+        values.append((float(parts[0]), float(parts[1])))
+    a = np.array(values)
+    if not np.isfinite(a).all() or not np.array_equal(a[:, 0], np.arange(1, len(a) + 1)):
+        raise ValueError("气象编号不连续或非有限")
+    checks = {
+        str(period): bool(np.array_equal(a[period:, 1], a[:-period, 1])) for period in (8760, 8761, 8762)
+    }
+    return a, {
+        "encoding": encoding,
+        "records": len(a),
+        "index_range": a[[0, -1], 0].tolist(),
+        "range": [float(a[:, 1].min()), float(a[:, 1].max())],
+        "exact_repetition_at_index_lag": checks,
+        "nonfinite_count": 0,
+        "unit": "unconfirmed_for_new_source",
+    }
+
+
+def rebuild_mapped(manifest_path: Path, output: Path, coordinate_source: Path) -> Path:
+    """按已核对的连续导出清单重建新版本，温度 (时间 h, 深度 m) 单位 degC。
+
+    限已确认逐时输出与相同有限元网格。沿用同深度等权平均、分段线性插值
+    和原横向温差筛查，不从舍入时间标签推断小时，不读取任何模型或评价结果。
+    """
+    import re
+    import time
+    from scipy.interpolate import interp1d
+    from src.process import TIME_PATTERN, group_nodes, layer_labels
+
+    started = time.perf_counter()
+    manifest = json.loads(manifest_path.read_text(encoding="utf8"))
+    if (
+        manifest["effective_time_h"] != [0, 175200]
+        or manifest["user_confirmations_date"] != "2026-12-19"
+        or not manifest["time_basis"].startswith("user_confirmed_COMSOL_range(0,1,175200)")
+        or manifest["mapping"] != "0->1; t>=1 ->same index; no temporal interpolation"
+    ):
+        raise ValueError("缺少已确认的连续时间和气象映射依据")
+    if not output.resolve().is_relative_to(Path("data/processed").resolve()) or "raw" in {
+        part.lower() for part in output.resolve().parts
+    }:
+        raise ValueError("仅允许在 data/processed 下新建派生数据")
+    sources = manifest["source_files"]
+    for info in sources.values():
+        if _sha256(Path(info["path"])) != info["sha256"]:
+            raise ValueError("原始文件哈希变化")
+    processed = output
+    targets = [
+        output / name for name in ("reference_deg_c.npy", "coordinates_weather.npz", "manifest.json")
+    ]
+    inputs = [manifest_path, coordinate_source, *(Path(x["path"]) for x in sources.values())]
+    _check_outputs(targets, inputs, overwrite=False)
+    processed.mkdir(parents=True, exist_ok=True)
+    # 先核对独立参考网格，防止记录数变化引起空组或平均权重偏差。
+    oldcoords = []
+    with coordinate_source.open(encoding="utf-8-sig") as stream:
+        for line in stream:
+            if line.strip() and not line.startswith("%"):
+                oldcoords.append([float(x) for x in line.split(maxsplit=2)[:2]])
+    if len(oldcoords) != 1539:
+        raise ValueError("参考网格与已审核导出不符")
+    coords = np.array(oldcoords)
+    depth, indices = group_nodes(coords)
+    group = {int(node): i for i, ids in enumerate(indices) for node in ids}
+    total = 175201  # 用户独立确认的原COMSOL输出设置，不从舍入标签反推。
+    sums = np.zeros((len(depth), total))
+    lower = np.full_like(sums, np.inf)
+    upper = np.full_like(sums, -np.inf)
+    tags = None
+    count = 0
+    headers = []
+    with Path(sources["Temperature_Field-Export.txt"]["path"]).open(encoding="utf-8-sig") as stream:
+        for line in stream:
+            if line.startswith("%"):
+                if re.match(r"%\s*X\s+Y\s+", line):
+                    matches = list(TIME_PATTERN.finditer(line))
+                    tags = np.array([float(m.group(2)) for m in matches])
+                    if len(tags) != total or {m.group(1) for m in matches} != {"degC"}:
+                        raise ValueError("列数或单位不符")
+                else:
+                    headers.append(line.strip())
+                continue
+            if not line.strip():
+                continue
+            row = np.fromstring(line, sep=" ")
+            if len(row) != total + 2 or not np.isfinite(row).all():
+                raise ValueError("行维度或非有限温度")
+            if count >= len(coords) or not np.array_equal(row[:2], coords[count]):
+                raise ValueError("新旧空间网格不一致")
+            i = group[count]
+            values = row[2:]
+            sums[i] += values
+            np.minimum(lower[i], values, out=lower[i])
+            np.maximum(upper[i], values, out=upper[i])
+            count += 1
+    if count != 1539 or tags is None:
+        raise ValueError("实际节点/表头不符")
+    spread = upper - lower
+    lateral = {
+        "max_k": float(spread.max()),
+        "asphalt_max_k": float(spread[depth <= 0.18 + 1e-8].max()),
+        "fraction_above_0_1k": float(np.mean(spread > 0.1)),
+    }
+    # 沿用已有0.1 K横向筛查阈值，失败不自动将二维场压为一维。
+    if lateral["max_k"] > 0.1:
+        raise ValueError(("横向均匀性未通过", lateral))
+    del lower, upper, spread
+    # 各深度的横向节点等权，分组矩阵第二轴为同深度节点数。
+    mean = sums / indices.shape[1]
+    del sums
+    if not np.allclose(depth[[0, -1]], [0, 3.74], rtol=0, atol=1e-8):
+        raise ValueError("深度范围不符")
+    grid = np.linspace(0, 3.74, 512)
+    with targets[0].open("xb"):
+        pass
+    reference = np.lib.format.open_memmap(
+        processed / "reference_deg_c.npy", mode="w+", dtype="float64", shape=(total, 512)
+    )
+    max_roundtrip = 0.0
+    squared = 0.0
+    elements = 0
+    # 原深度 -> 等间距网格 -> 原深度。回插误差仅检查重采样损失。
+    for start in range(0, total, 2048):
+        block = mean[:, start : start + 2048].T
+        values = interp1d(depth, block, axis=1, bounds_error=True)(grid)
+        reference[start : start + len(block)] = values
+        error = interp1d(grid, values, axis=1, bounds_error=True)(depth) - block
+        max_roundtrip = max(max_roundtrip, float(np.abs(error).max()))
+        squared += float((error**2).sum())
+        elements += error.size
+    reference.flush()
+    del mean
+    met, columns = {}, {}
+    for key, filename in WEATHER_FILES.items():
+        raw, record = _weather_columns(Path(sources[filename]["path"]))
+        if len(raw) < total - 1 or manifest["weather"][key]["unit"] != ASSUMED_UNITS[key]:
+            raise ValueError("气象范围或单位不一致")
+        columns[key] = raw[:, 1]
+        record.update(unit=ASSUMED_UNITS[key], unused_indices=[total, len(raw)])
+        met[key] = record
+    # 各序列均已独立核对从 1 起连续，按共同可用编号查找，额外记录不进入计算。
+    available = min(map(len, columns.values()))
+    mapping, fields = _lookup_hours(
+        np.arange(total), np.arange(1, available + 1), {k: a[:available] for k, a in columns.items()}
+    )
+    with targets[1].open("xb") as stream:
+        np.savez(
+            stream,
+            depth_m=grid,
+            time_h=np.arange(total),
+            original_export_time_tags=tags,
+            weather_time_index=mapping,
+            **fields,
+            **layer_labels(grid),
+        )
+    validation = {
+        "source_files": sources,
+        "headers": headers,
+        "effective_time_h": [0, total - 1],
+        "steps": total - 1,
+        "time_basis": "user_confirmed_COMSOL_range(0,1,175200)_hours; original rounded tags retained",
+        "user_confirmations_date": "2026-12-19",
+        "mapping": "0->1; t>=1 ->same index; no temporal interpolation",
+        "year_definition": "8760 h consecutive blocks",
+        "physics_compatibility": "user confirmed identical materials/structure/boundaries, bottom13degC, continuous solve without resets",
+        "spatial_grid_equal_to_training_source": True,
+        "lateral": lateral,
+        "interpolation": "piecewise linear; no extrapolation",
+        "roundtrip_max_k": max_roundtrip,
+        "roundtrip_rmse_k": (squared / elements) ** 0.5,
+        "nonfinite_count": 0,
+        "initial_range_deg_c": [float(reference[0].min()), float(reference[0].max())],
+        "bottom_range_deg_c": [float(reference[:, -1].min()), float(reference[:, -1].max())],
+        "weather": met,
+        "processed_directory": str(processed),
+        "preprocessing_seconds": time.perf_counter() - started,
+        "normalization_refit": False,
+        "raw_modified": False,
+    }
+    validation.update(
+        units={"time": "h", "depth": "m", "temperature": "degC"},
+        array_sha256={p.name: _sha256(p) for p in targets[:2]},
+        coordinate_source_sha256=_sha256(coordinate_source),
+        source_manifest_sha256=_sha256(manifest_path),
+        code_sha256=_sha256(Path(__file__)),
+    )
+    with targets[2].open("x", encoding="utf8") as stream:
+        json.dump(validation, stream, ensure_ascii=False, indent=2, allow_nan=False)
+    return targets[2]
+
+
 def main() -> None:
     """命令行入口；确认参数是生成正式数据集的必需条件。"""
     parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--rebuild-manifest", type=Path, help="独立重建已审核长序列，须显式指定输出目录")
+    parser.add_argument("--coordinate-source", type=Path, default=Path("data/raw/weihai/Temperature_Field-Export.txt"))
     parser.add_argument("--weather-csv", type=Path, default=Path("data/processed/weihai/weather.csv"))
     parser.add_argument("--temperature-dir", type=Path, default=Path("data/processed/weihai_temperature"))
     parser.add_argument("--output-dir", type=Path, default=Path("data/processed/weihai"))
@@ -272,6 +484,11 @@ def main() -> None:
     parser.add_argument("--overwrite", action="store_true", help="仅允许覆盖本次dataset文件，不修改源数据或其他文件")
     args = parser.parse_args()
     try:
+        if args.rebuild_manifest:
+            if not args.confirm_comsol_mapping or args.overwrite or args.output_dir == Path("data/processed/weihai"):
+                raise ValueError("长序列重建须确认时间映射并提供独立输出路径，不覆盖原版本")
+            print(rebuild_mapped(args.rebuild_manifest, args.output_dir, args.coordinate_source))
+            return
         report = build_datasets(args.weather_csv, args.temperature_dir, args.output_dir,
                                 confirmed_comsol_mapping=args.confirm_comsol_mapping,
                                 confirmation_source=args.confirmation_source,

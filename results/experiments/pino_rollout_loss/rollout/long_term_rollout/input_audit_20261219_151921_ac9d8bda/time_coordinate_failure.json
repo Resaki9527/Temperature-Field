@@ -1,0 +1,26 @@
+{
+  "time_count": 175201,
+  "range": [
+    0.0,
+    175200.0
+  ],
+  "unique": 107521,
+  "nonincreasing_count": 67680,
+  "first_bad_column_zero_based": 100000,
+  "first_bad_tokens": [
+    "T (degC) @ t=99999",
+    "T (degC) @ t=1E5",
+    "T (degC) @ t=1E5",
+    "T (degC) @ t=1E5",
+    "T (degC) @ t=1E5"
+  ],
+  "last_tokens": [
+    "T (degC) @ t=1.752E5",
+    "T (degC) @ t=1.752E5",
+    "T (degC) @ t=1.752E5",
+    "T (degC) @ t=1.752E5",
+    "T (degC) @ t=1.752E5",
+    "T (degC) @ t=1.752E5"
+  ],
+  "rule": "no replacement with column indices or sorting/deduplication without independent time evidence"
+}

@@ -24,7 +24,7 @@ u(z,t)=\sum_{n=1}^{5}A_n\sin(n\pi z)\exp[-\alpha(n\pi)^2t].
 
 ## 数据生成、轨迹划分和归一化
 
-入口 `experiments/heat_equation.py`，参数 `experiments/heat_benchmark.yaml`。
+入口 `experiments/benchmark/heat_equation.py`，参数 `experiments/benchmark/heat_benchmark.yaml`。
 
 - 默认512空间点，包含0和1；t=0…1，步长0.01，共101时刻。
 - NumPy default_rng(42)，先独立采样100×5个A_n∈Uniform[−1,1]，再独立采样100个alpha∈Uniform[0.01,0.1]。
@@ -102,12 +102,12 @@ Windows文件索引/杀毒软件可能暂时占用日志。原子替换遇Permis
 
 ```powershell
 uv run --locked pytest
-uv run --locked python -m experiments.heat_equation --stage prepare
+uv run --locked python -m experiments.benchmark.heat_equation --stage prepare
 # 下列data路径替换成prepare输出，前置目录替换成各自命令输出：
-uv run --locked python -m experiments.heat_equation --stage overfit --data results/benchmark/data_实际目录/heat_data.npz --epochs 200 --samples 8
-uv run --locked python -m experiments.heat_equation --stage smoke --data results/benchmark/data_实际目录/heat_data.npz --epochs 2
-uv run --locked python -m experiments.heat_equation --stage train --data results/benchmark/data_实际目录/heat_data.npz --gates results/benchmark/overfit_实际目录 results/benchmark/smoke_实际目录
-uv run --locked python -m experiments.heat_equation --stage evaluate --run results/benchmark/train_实际目录
+uv run --locked python -m experiments.benchmark.heat_equation --stage overfit --data results/benchmark/data_实际目录/heat_data.npz --epochs 200 --samples 8
+uv run --locked python -m experiments.benchmark.heat_equation --stage smoke --data results/benchmark/data_实际目录/heat_data.npz --epochs 2
+uv run --locked python -m experiments.benchmark.heat_equation --stage train --data results/benchmark/data_实际目录/heat_data.npz --gates results/benchmark/overfit_实际目录 results/benchmark/smoke_实际目录
+uv run --locked python -m experiments.benchmark.heat_equation --stage evaluate --run results/benchmark/train_实际目录
 ```
 
 CPU需显式--device cpu。训练恢复可指定--resume先前完整Epoch的last.pt，仍写新目录，严格匹配数据/统计/配置/代码签名，不允许半Epoch伪续跑。Checkpoint继承第三阶段权重安全加载和随机状态机制。

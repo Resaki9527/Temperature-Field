@@ -1,0 +1,17 @@
+dataset: experiments/datasets/weihai_20y.yaml
+train_hours: 17520
+validation_hours: 8760
+output_root: results/experiments/configured
+device: cuda
+chunk_steps: 720
+stage1_epochs: 100
+stage2_epochs: 30
+batch_size: 16
+seed: 42
+stage1_learning_rate: 0.001
+stage2_learning_rate: best_stage1_epoch_learning_rate
+lambda_asphalt: 1.0
+lambda_pde: 1.0
+lambda_rollout: 0.2
+rollout_steps: 24
+early_stopping_patience: 20

@@ -1,0 +1,182 @@
+{
+  "source_files": {
+    "Air-Temperature.txt": {
+      "path": "data\\raw\\weihai-20a\\Air-Temperature.txt",
+      "sha256": "28c65e0d53dd391a7249c8f42f9c62a8a00dc6e84806cef0cf81887b3b472491",
+      "bytes": 2820251
+    },
+    "Solar-Radiation.txt": {
+      "path": "data\\raw\\weihai-20a\\Solar-Radiation.txt",
+      "sha256": "7909affb46d0ea225e69b8af7d86fd387f1c02f4c835c8ae0a9724acc1378881",
+      "bytes": 2724104
+    },
+    "Temperature_Field-Export.txt": {
+      "path": "data\\raw\\weihai-20a\\Temperature_Field-Export.txt",
+      "sha256": "4ab92bac772529d3af0a6319126b1c78817bd9d224562feae83982df88a8f476",
+      "bytes": 6745309046
+    },
+    "Wind-Speed.txt": {
+      "path": "data\\raw\\weihai-20a\\Wind-Speed.txt",
+      "sha256": "d66be50195d2929cd9f880d3bfd47e157392e88c6da89a75f28591b88940b2c5",
+      "bytes": 3562109
+    }
+  },
+  "headers": [
+    "% Model:              粘弹性老化-温度计算程序-原威海.mph",
+    "% Version:            COMSOL 6.3.0.290",
+    "% Date:               Dec 19 2026, 12:53",
+    "% Dimension:          2",
+    "% Nodes:              1539",
+    "% Expressions:        175201",
+    "% Description:        温度",
+    "% Length unit:        m"
+  ],
+  "effective_time_h": [
+    0,
+    175200
+  ],
+  "steps": 175200,
+  "time_basis": "user_confirmed_COMSOL_range(0,1,175200)_hours; original rounded tags retained",
+  "user_confirmations_date": "2026-12-19",
+  "mapping": "0->1; t>=1 ->same index; no temporal interpolation",
+  "year_definition": "8760 h consecutive blocks",
+  "physics_compatibility": "user confirmed identical materials/structure/boundaries, bottom13degC, continuous solve without resets",
+  "spatial_grid_equal_to_training_source": true,
+  "lateral": {
+    "max_k": 0.030812015202627663,
+    "asphalt_max_k": 0.030812015202627663,
+    "fraction_above_0_1k": 0.0
+  },
+  "interpolation": "piecewise linear; no extrapolation",
+  "roundtrip_max_k": 0.051814479073399866,
+  "roundtrip_rmse_k": 0.001995775385179824,
+  "nonfinite_count": 0,
+  "initial_range_deg_c": [
+    12.775454979362134,
+    13.0
+  ],
+  "bottom_range_deg_c": [
+    13.0,
+    13.0
+  ],
+  "weather": {
+    "air_temperature": {
+      "encoding": "gbk",
+      "records": 176280,
+      "index_range": [
+        1.0,
+        176280.0
+      ],
+      "range": [
+        -14.91,
+        35.7
+      ],
+      "exact_repetition_at_index_lag": {
+        "8760": false,
+        "8761": false,
+        "8762": false
+      },
+      "nonfinite_count": 0,
+      "unit": "degC",
+      "unused_indices": [
+        175201,
+        176280
+      ]
+    },
+    "wind_speed": {
+      "encoding": "gbk",
+      "records": 176280,
+      "index_range": [
+        1.0,
+        176280.0
+      ],
+      "range": [
+        0.01,
+        11.46670397
+      ],
+      "exact_repetition_at_index_lag": {
+        "8760": false,
+        "8761": false,
+        "8762": false
+      },
+      "nonfinite_count": 0,
+      "unit": "m/s",
+      "unused_indices": [
+        175201,
+        176280
+      ]
+    },
+    "solar_radiation": {
+      "encoding": "gbk",
+      "records": 176280,
+      "index_range": [
+        1.0,
+        176280.0
+      ],
+      "range": [
+        -0.000444444,
+        976.2311111
+      ],
+      "exact_repetition_at_index_lag": {
+        "8760": false,
+        "8761": false,
+        "8762": false
+      },
+      "nonfinite_count": 0,
+      "unit": "W/m^2",
+      "unused_indices": [
+        175201,
+        176280
+      ]
+    }
+  },
+  "processed_directory": "data\\processed\\weihai-20a\\raw20a_20261219_152846_87cf689c",
+  "preprocessing_seconds": 83.8861060999916,
+  "normalization_refit": false,
+  "raw_modified": false,
+  "weather_training_comparison": {
+    "air_temperature": {
+      "train_range": [
+        -13.66,
+        34.28
+      ],
+      "new_range": [
+        -14.91,
+        35.7
+      ],
+      "outside_train_fraction": 0.0005764807278497269
+    },
+    "wind_speed": {
+      "train_range": [
+        0.041231056,
+        11.1397307
+      ],
+      "new_range": [
+        0.01,
+        11.46670397
+      ],
+      "outside_train_fraction": 0.00015981643940388469
+    },
+    "solar_radiation": {
+      "train_range": [
+        0.0,
+        976.2311111
+      ],
+      "new_range": [
+        -0.000444444,
+        976.2311111
+      ],
+      "outside_train_fraction": 1.1415459957420335e-05
+    }
+  },
+  "array_sha256": {
+    "reference_deg_c.npy": "5249adab2cabef4055a70a99d81a97ded0f3e3f70811f7d472233ddefcf45871",
+    "coordinates_weather.npz": "f822e6e2e7bc29ff07d662a0984027c3c840422340bf47232877c65a5897daec"
+  },
+  "original_validation_sha256": "5c64b3b04808664b70674f310d9618e0ed672751c79fcc00c78489adc02b16ff",
+  "units": {
+    "temperature": "degC",
+    "depth": "m",
+    "time": "h"
+  }
+}

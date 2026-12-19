@@ -9,7 +9,7 @@ import torch
 from torch import nn
 from torch.utils.data import DataLoader, Dataset
 
-from experiments.heat_equation import (HeatConfig, HeatDataset, HeatNormalizer,
+from experiments.benchmark.heat_equation import (HeatConfig, HeatDataset, HeatNormalizer,
     analytic_temperature, generate_data, rollout, verify_analytic)
 from src.fno_official import FNOConfig, OfficialFNO1d
 from src.losses import GlobalMSELoss, DimensionlessMetrics

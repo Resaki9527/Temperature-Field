@@ -257,3 +257,32 @@ def test_full_year_boundary_mapping_and_cross_grid_consistency(inputs):
             assert meta["time_mapping"]["unused_weather_indices"] == [8762]
             assert not meta["time_mapping"]["weather_record_8762_used"]
     assert source_hashes(inputs) == before
+
+
+def test_mapped_rebuild_guards(tmp_path, monkeypatch):
+    """合成元数据只触发写入前检查，不分配多年数据。"""
+    from src.align_data import rebuild_mapped
+
+    monkeypatch.chdir(tmp_path)
+    manifest = tmp_path / "manifest.json"
+    evidence = {
+        "effective_time_h": [0, 175200],
+        "time_basis": "user_confirmed_COMSOL_range(0,1,175200)_hours",
+        "user_confirmations_date": "2026-12-19",
+        "mapping": "0->1; t>=1 ->same index; no temporal interpolation",
+        "source_files": {},
+    }
+    manifest.write_text(json.dumps(evidence))
+    with pytest.raises(ValueError, match="data/processed"):
+        rebuild_mapped(manifest, Path("data/raw"), Path("coordinates"))
+    output = Path("data/processed/example")
+    output.mkdir(parents=True)
+    existing = output / "reference_deg_c.npy"
+    existing.write_bytes(b"synthetic")
+    with pytest.raises(FileExistsError):
+        rebuild_mapped(manifest, output, Path("coordinates"))
+    assert existing.read_bytes() == b"synthetic"
+    evidence["effective_time_h"] = [0, 8761]
+    manifest.write_text(json.dumps(evidence))
+    with pytest.raises(ValueError, match="时间"):
+        rebuild_mapped(manifest, output, Path("coordinates"))

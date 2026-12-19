@@ -1,0 +1,10 @@
+{
+  "files": {
+    "experiments\\long_term_analysis.py": "4bb79990d866d70ab1d80b1fd25faba68c1d5bc2372c4fcc8955ca87d05b9dd0",
+    "experiments\\long_term_rollout.py": "df24122cfbb1e660c23d6e71feba1da3346fe21c40cae6658a8653b0deffcf6a",
+    "experiments\\verify_long_term_results.py": "bdb4e1fcb2f662b2c02dc523e36cd60c5475bec26fa5b4024fbc5c3d25a30bbf",
+    "src\\process.py": "ce877bb72967a6235856e6ce68b12f4e1ebd112aa8aa8bed76c3b582e5590b86",
+    "src\\rollout.py": "f2974f9df4af1d2ced9cb92b40aa05d3ee3fce733388f6d3f6e89b1e8d271706",
+    "tests\\test_long_term.py": "b8d99cfa65591a69ba1a15d505e2aad39a7e482deb6db55d5654e1fcaa543bb8"
+  }
+}

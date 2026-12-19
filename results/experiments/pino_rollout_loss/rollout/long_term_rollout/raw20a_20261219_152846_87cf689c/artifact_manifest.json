@@ -1,0 +1,20 @@
+{
+  "required_artifacts_sha256": {
+    "summary.json": "e5007bbcb1ebb33d1c93a7e8e44889e84f6cab58d8873bd06e0659ced521d339",
+    "rollout_evaluation.json": "cc64a618397912b732df302322b7690efca174381af14ffd0672f6d0a17e7f4e",
+    "annual_metrics.csv": "b13061474a1fdaf097baf36152ba789e6962769aba103c7f73e6b53be473166a",
+    "horizon_metrics.csv": "7a2ae8c4a1d71074cc4133df83318f40a9bcdab3aeeb7cc3df253062acdba6f4",
+    "time_metrics.csv": "eaceee9af56f0e4fa1c379dbf252d04bf3e0e48f01c16537f9bb0faa40404aea",
+    "depth_metrics.csv": "4cf61e2c6827a78ec1b20640cee6fdee7bad10438fb05a7cb3994ab4c00f7e32",
+    "timing_report.json": "be350808ccb6733251c0e32671121f4456b301da3d2298fb5fca808d0b3653be",
+    "data_validation.json": "5c64b3b04808664b70674f310d9618e0ed672751c79fcc00c78489adc02b16ff",
+    "rollout_predictions.npz": "3ef1d26d75a7eaa575365c5d43e302323d2e313b13883056fb7b647ea4833b71",
+    "run_config.json": "719e9c3e2e4170869988efc66647ba9f386c0a37f158ef4fe3a941f627846ba7",
+    "REPORT.md": "c55272dccba936d998ca471aea00c566d9cc7e7e560f8a01f7145445647a89dd"
+  },
+  "figures": 16,
+  "tests_passed": 51,
+  "archive_prediction_unit": "standardized_absolute_temperature",
+  "completed_steps": 175200,
+  "manual_scientific_acceptance": "pending"
+}

@@ -1,0 +1,6 @@
+dataset: experiments/datasets/weihai_20y.yaml
+model_run: results/experiments/pino_rollout_loss/formal/train_20261219_124704_e5cba374
+output_root: results/experiments/configured
+start_h: 0
+steps: 175200
+chunk_steps: 720

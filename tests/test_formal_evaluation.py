@@ -10,7 +10,7 @@ import torch
 from torch import nn
 from torch.utils.data import DataLoader, Dataset
 
-from experiments.heat_equation import audit_protected, check_protected
+from experiments.benchmark.heat_equation import audit_protected, check_protected
 from src.dataset import file_sha256
 from src.evaluate import error_statistics, select_cases, summarize, timing_summary, evaluate, benchmark_inference
 from src.losses import EpochMetrics
@@ -98,7 +98,7 @@ def test_reviewed_parameters_mismatch_stops(tmp_path,monkeypatch):
 
 
 def test_formal_config_retains_physics():
-    config = TrainConfig.load('experiments/fno_baseline.yaml')
+    config = TrainConfig()
     assert config.output_root == 'results/experiments'
     assert config.domain_padding is None and config.activation == 'gelu' and config.bottom_boundary_deg_c == 13.
     with pytest.raises(ValueError):

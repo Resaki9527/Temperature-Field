@@ -9,7 +9,8 @@ import pytest
 import torch
 from torch.utils.data import RandomSampler, SequentialSampler
 
-from src.dataset import (WEATHER_NAMES, file_sha256, load_field_data,
+from src.rollout_loss import WindowDataset
+from src.dataset import (FieldData, TemperatureStepDataset, WEATHER_NAMES, file_sha256, load_field_data,
                          prepare_data_loaders, split_target_indices, build_validation_report, main)
 from src.normalization import Normalizer, fit_normalizer, training_time_nodes
 
@@ -290,3 +291,44 @@ def test_independent_source_comparison_and_raw_hash(tmp_path,synthetic_arrays):
     raw_paths[0].write_text('changed synthetic source')
     with pytest.raises(ValueError,match='raw_temperature_file'):
         load_field_data(path,expected_times=8,expected_depths=6)
+
+
+def test_actual_hour_partition_and_cross_year():
+    split = split_target_indices(175201, 17520, 8760, 148920)
+    assert [len(split[k]) for k in ("train", "val", "test")] == [17520, 8760, 148920]
+    assert split["train"][-1] == 17520 and split["val"][0] == 17521 and split["test"][0] == 26281
+    for key in split:
+        starts = split[key][:-23] - 1
+        assert (starts + 24 <= split[key][-1]).all()
+        assert (starts + 1 >= split[key][0]).all()
+    assert 8759 in split["train"][:-23] - 1
+
+
+def test_training_statistics_and_window_do_not_read_heldout_targets(tmp_path):
+    # 合成的24小时“年”仅用于索引和统计检验，不代表真实路面数据。
+    split = split_target_indices(121, 48, 24, 48)
+    temperature = np.arange(121 * 5, dtype=float).reshape(121, 5)
+    weather = {k: np.arange(121, dtype=float) + i for i, k in enumerate(WEATHER_NAMES)}
+    norm = fit_normalizer(temperature, weather, split["train"], "a" * 64)
+    assert norm.fit_time_indices == tuple(range(49))
+    assert norm.statistics["temperature"].mean == temperature[:49].mean()
+    changed = temperature.copy()
+    changed[49:] += 1e8
+    heldout = {k: v.copy() for k, v in weather.items()}
+    for value in heldout.values():
+        value[49:] += 1e8
+    assert fit_normalizer(changed, heldout, split["train"], "a" * 64) == norm
+    arrays = {
+        "temperature": temperature,
+        "depth": np.linspace(0, 3.74, 5),
+        "time": np.arange(121),
+        "weather_time_index": np.maximum(1, np.arange(121)),
+        **weather,
+    }
+    data = FieldData(arrays, tmp_path / "synthetic.npz", "a" * 64, {})
+    ds = TemperatureStepDataset(data, norm, split["train"], "train")
+    windows = WindowDataset(ds, 24)
+    assert len(windows) == 25 and windows[-1]["time_h"].tolist() == list(range(24, 49))
+    cross = windows[23]
+    assert cross["time_h"].tolist() == list(range(23, 48))
+    assert torch.isfinite(cross["target"]).all()

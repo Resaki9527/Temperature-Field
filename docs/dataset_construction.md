@@ -1,5 +1,17 @@
 # 统一数据集构建
 
+## 连续导出与单年导出的区别
+
+单年仍执行下文的固定范围检查。连续 20 年另有已确认的 175201 个逐时节点。两个入口共享按编号查气象的逻辑。原 1539 个节点对照一年网格，同深度横向等权平均，最大横向温差超过已有 0.1 K 筛查值即停止。分段线性插值至 0…3.74 m 均匀 512 点，分块写 NPY，NPZ 保存气象、原始标签、坐标及层位。新格式清单保存哈希、范围、单位、确认依据与往返误差，读取方式见[配置指南](configured_experiments.md)。
+
+以下仅用于用户独立重建已确认的威海长序列版本，需较大内存和磁盘空间。读取先前清单核对原始文件哈希，不依赖旧模型。拒绝覆盖同名目标，成功后为新版本单独登记清单路径和 SHA-256。现有数据无需重算。
+
+```powershell
+uv run --locked python -m src.align_data --rebuild-manifest data/processed/weihai-20a/raw20a_20261219_152846_87cf689c/manifest.json --output-dir data/processed/weihai-20a/rebuild_01 --confirm-comsol-mapping
+```
+
+## 原一年数据流程
+
 ## 确认依据与范围
 
 用户已通过COMSOL全局计算验证Tair(t)、Uwind(t)、Qsolar(t)：0 h和1 h均使用原气象编号1，从2 h开始仿真时间（h）与原气象编号直接对应。此前ordered_one_to_one假设已被替换，不能继续使用。

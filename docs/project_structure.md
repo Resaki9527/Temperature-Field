@@ -1,5 +1,9 @@
 # 目录职责与清理规则
 
+新实验由 src.experiment 解析 YAML 并复用 src.train.fit，src.experiment_data 将两种存储组织为相同 FieldData 和 DataBundle，src.continuous_prediction 调用 src.rollout 的自主核心，src.trajectory_analysis 负责误差和图表。配置按 datasets、structures、training、prediction 组织。新增数据或年限参考[配置指南](configured_experiments.md)。
+
+旧两年运行不再续训。既有冻结模型依赖 src/train.py、dataset.py、evaluate.py、preflight.py 等文件的精确字节。保留原签名实现，旧固定配置和独立脚本已退役。原 train、preflight、rollout 的旧默认配置路径不再提供，新任务统一使用 src.experiment；公共算法及用于已有模型核验的源码字节保留。历史脚本可通过 Git 及结果快照追溯。
+
 流程文档采用任务名命名，例如`fno_baseline.md`；具体数据、归一化参数和结果报告保留城市/数据实例标识。通用名称不代表已经验证其他城市、网格或结构。
 
 ## 源码、实验与测试
@@ -10,8 +14,7 @@
 | `src/preflight.py` | 真实输入数据的只读训练前验收、来源及审核统计量校验 | 不训练，不重新拟合统计量 |
 | `src/evaluate.py` | 正式训练结束后，冻结最佳模型的独立测试集评价、图表及推理计时 | 不训练、不调参，不等同于pytest |
 | `src/rollout.py`及rollout_metrics/rollout_plots | 自主状态反馈、防真值泄露、事后指标与图表 | 复用已有冻结模型，不改训练代码 |
-| `experiments/` | 配置、特定研究算例与实验级验证入口 | fno_baseline.yaml、heat_equation.py、verify_fno_official.py |
-| `experiments/archive/` | 带固定日期/路径的一次性历史汇总脚本 | 原始代码留档，不作日常入口 |
+| `experiments/` | 配置、特定研究算例与实验级验证入口 | benchmark、migration 及[方案目录](../experiments/README.md) |
 | `tests/` | 合成数据、数学手算及接口回归的自动化测试 | 临时目录输出，不依赖真实数据 |
 | `docs/` | 公式、单位、数据约定、通用执行流程及局限 | 不存实验权重和数值结果 |
 
@@ -35,7 +38,7 @@ results/
       organization_20261129/  本次迁移清单、旧文档及精简测试记录
 ```
 
-原`results/fno/formal/`已迁到`results/experiments/formal/`；原fno下的smoke合并到已有smoke_tests，前置报告转入metrics归档。没有删除权重、数值数据、日志、图片或有效检查结果。原空出的fno目录不再保留。
+原`results/fno/formal/`已迁到`results/experiments/fno/formal/`；原fno下的smoke合并到已有smoke_tests，前置报告转入metrics归档。没有删除权重、数值数据、日志、图片或有效检查结果。原空出的fno目录不再保留。
 
 旧JSON、Checkpoint、源码快照及科研报告中的路径是生成时的来源记录，保持原字节及哈希，不将其改写成好像当时就在新目录。当前操作命令使用新路径；历史旧路径由迁移清单对应到新位置。目录移动不改变原数据单位、划分、数学模型或已有数值结果。
 

@@ -1,5 +1,9 @@
 # 自主连续递推：数学接口与执行约定
 
+旧固定方案及命令已退役，本文保留相应数学方法和历史验证范围。当前执行方式见[统一实验指南](configured_experiments.md)。
+
+> 这里保留原基线的接口及适用范围。新增的连续 20 年数据、两阶段 PINO、分块递推与独立评价见[统一实验指南](configured_experiments.md)。
+
 来源为第六阶段用户任务。沿用第五阶段官方8通道残差FNO、1 h步长及固定训练统计量，不训练、不改权重、不重新拟合归一化。
 
 ## 实现前的数学约定
@@ -34,42 +38,9 @@ E6-1～4的H=24/72/168/720，各5个起点，`floor(linspace(7446,8761-H,5))`，
 
 若模型产生NaN/Inf，保存最后有限前缀和失败步，不裁剪或重置；只汇报实际完成前缀，请求终点未到达则终点指标为空并说明。不能将部分轨迹称为完整运行。
 
-## 代码与命令
+## 当前入口
 
-实现分为`src/rollout.py`（防泄露核心、完整性、独立运行）、`src/rollout_metrics.py`（事后指标）、`src/rollout_plots.py`（图表）。配置为`experiments/fno_rollout.yaml`。输出新建于results/experiments/rollout，不覆盖第五阶段。
-
-CLI已经核实。开发期只运行合成测试及4步真实数据流程检查，不运行1315/8761步正式实验。完整评价由用户独立终端启动，结束后再通知分析，不轮询长时间进度。自动检查不等于人工科研验收。
-
-以下命令均在项目根目录PowerShell执行，默认`--stage all`同时完成预测、指标和图表。
-
-独立测试区间E6-1～5（原始FNO，21条预定窗口）：
-
-```powershell
-uv run --locked python -m src.rollout --config experiments/fno_rollout.yaml --suite test --bc raw
-```
-
-全年原始FNO（E6-6，0 h真实导出初值，8761次连续推进）：
-
-```powershell
-uv run --locked python -m src.rollout --config experiments/fno_rollout.yaml --suite year --bc raw
-```
-
-统一完成E6-1～7，包括全部测试窗口、全年及底部硬约束配对（推荐独立终端运行这一条，不必重复上面两条）：
-
-```powershell
-uv run --locked python -m src.rollout --config experiments/fno_rollout.yaml --suite all --bc compare
-```
-
-如果需要先保存预测、之后另行分析：
-
-```powershell
-uv run --locked python -m src.rollout --config experiments/fno_rollout.yaml --suite all --bc compare --stage run
-$run = Get-ChildItem -LiteralPath .\results\experiments\rollout -Directory -Filter 'rollout_*' | Sort-Object Name | Select-Object -Last 1
-if ($null -eq $run) { throw '没有递推输出目录' }
-uv run --locked python -m src.rollout --stage analyze --run $run.FullName
-```
-
-analyze不调用网络，只读取已存预测后评价未来参考。若已分析则拒绝覆盖，不静默重写同名指标或图表。多个任务同时运行时，应手动指定本次确切目录，避免选错最新目录。
+旧固定方案的运行命令已退役，当前检查、训练、评价和递推统一见[实验指南](configured_experiments.md)。已有结果和源码快照保持历史记录。
 
 ## 单工况完整计算效率
 
@@ -77,18 +48,13 @@ analyze不调用网络，只读取已存预测后评价未来参考。若已分�
 
 若需对24/168/720/1315/8761 h分别测量从新进程读入到图表写出的单工况时间，使用显式timing套件（每个命令新建独立目录）：
 
-```powershell
-foreach ($h in 24,168,720,1315,8761) {
-    uv run --locked python -m src.rollout --config experiments/fno_rollout.yaml --suite timing --horizon $h --bc raw
-    if ($LASTEXITCODE -ne 0) { throw "计时实验失败，H=$h" }
-}
-```
+相关旧命令已退役，当前操作见[统一实验指南](configured_experiments.md)。
 
 这是额外的正式计算，不由Codex启动。前四种从7446 h开始，全年从0 h开始；`fresh_single_condition_end_to_end=true`表示实际独立调用，无单步乘法估算。整次墙钟计时从进入CLI main（依赖已导入）开始，包括模型/数据校验、预热、状态传输、反归一化、指标、压缩输出及图表，不含uv/解释器启动及模块导入；纯前向和递推计时不含预热。未测量的多轨迹并行吞吐率明确标为not measured。
 
 ## 输出与数据追溯
 
-每次新建`results/experiments/rollout/rollout_时间_后缀/`，含rollout_config.yaml、normalization.json、prediction_index.json、progress.jsonl、execution.json、标准化预测分片、源码快照及以下事后文件：
+每次新建`results/experiments/fno/rollout/rollout_时间_后缀/`，含rollout_config.yaml、normalization.json、prediction_index.json、progress.jsonl、execution.json、标准化预测分片、源码快照及以下事后文件：
 
 - rollout_evaluation.json：来源审计、所有轨迹/区域、前缀、配对底部诊断及失败案例。
 - trajectory_metrics.csv：终点与全轨迹分别列出，区域含SMA/AC及源土基标记。

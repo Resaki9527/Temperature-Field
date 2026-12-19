@@ -1,5 +1,7 @@
 # 第二阶段：官方一维路面温度场FNO
 
+> 这里保留原基线的接口及适用范围。新增的连续 20 年数据、两阶段 PINO、分块递推与独立评价见[统一实验指南](configured_experiments.md)。
+
 ## 开发范围与证据来源
 
 本阶段依据用户给定的网络映射和初始配置，新增 `src/fno_official.py`，仅封装NeuralOperator官方FNO，不自行实现傅里叶卷积。已有数据处理、归一化、Dataset、DataLoader、划分和NPZ均不变，不开展正式训练或超参数优化。
@@ -206,11 +208,7 @@ h=K_3(v)+S_3(v),\qquad v_4=M_3(h)+G_3(v).
 
 ## 运行与独立验证
 
-```powershell
-uv run --locked pytest
-uv run --locked python -m experiments.verify_fno_official --real-batch
-# 默认只做合成检查；需要重写本次JSON报告时显式添加 --overwrite。
-```
+相关旧命令已退役，当前操作见[统一实验指南](configured_experiments.md)。
 
 真实Batch入口加载已有归一化参数，不重新拟合、不写NPZ，不改变Dataset和划分；仅迭代训练DataLoader。只在合成数据上执行一次SGD参数更新测试，真实Batch只前反向、不执行optimizer.step、不保存权重。参数更新说明接口可用，不是正式训练，也不作为科研正确性的唯一依据。
 

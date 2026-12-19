@@ -1,0 +1,28 @@
+{
+  "status": "complete",
+  "completed_steps": 175200,
+  "raw_sources_unchanged": true,
+  "global": {
+    "rmse_k": 3.5206448380428523,
+    "mae_k": 2.093179504306484,
+    "bias_k": 1.79590823308423,
+    "max_absolute_k": 14.672634892491565,
+    "p95_absolute_k": 8.90977370563017,
+    "p99_absolute_k": 10.827016287486515,
+    "elements": 89702400
+  },
+  "asphalt": {
+    "rmse_k": 1.7317192628732336,
+    "mae_k": 1.156573196020175,
+    "bias_k": 0.9069025759487911,
+    "max_absolute_k": 7.554217038445735,
+    "p95_absolute_k": 4.002154660653468,
+    "p99_absolute_k": 5.1302210898123795,
+    "elements": 4380000
+  },
+  "manual_scientific_acceptance": "pending",
+  "tests_passed": 51,
+  "independent_verification": "passed",
+  "streaming_intermediate_removed_after_verified_archive": true,
+  "report": "REPORT.md"
+}

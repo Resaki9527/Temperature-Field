@@ -1,0 +1,1305 @@
+{
+  "purpose": "核对用户把旧一年 FNO formal、rollout、smoke_tests 放入 fno 子目录后的文件对应",
+  "path_mappings": {
+    "results/experiments/formal/": "results/experiments/fno/formal/",
+    "results/experiments/rollout/": "results/experiments/fno/rollout/",
+    "results/experiments/smoke_tests/": "results/experiments/fno/smoke_tests/"
+  },
+  "tracked_files_checked": 245,
+  "all_tracked_blobs_match": true,
+  "verification": "git hash-object --path=old_path compared with git index blob; ignores untracked numeric arrays",
+  "files": [
+    {
+      "old_path": "results/experiments/formal/train_20261129_142000_d8241922/asphalt_rmse.png",
+      "current_path": "results\\experiments\\fno\\formal\\train_20261129_142000_d8241922\\asphalt_rmse.png",
+      "matches_index": true
+    },
+    {
+      "old_path": "results/experiments/formal/train_20261129_142000_d8241922/evaluation/single_step_20261129_150600_5dd27475/depth_errors.csv",
+      "current_path": "results\\experiments\\fno\\formal\\train_20261129_142000_d8241922\\evaluation\\single_step_20261129_150600_5dd27475\\depth_errors.csv",
+      "matches_index": true
+    },
+    {
+      "old_path": "results/experiments/formal/train_20261129_142000_d8241922/evaluation/single_step_20261129_150600_5dd27475/depth_rmse_scatter.png",
+      "current_path": "results\\experiments\\fno\\formal\\train_20261129_142000_d8241922\\evaluation\\single_step_20261129_150600_5dd27475\\depth_rmse_scatter.png",
+      "matches_index": true
+    },
+    {
+      "old_path": "results/experiments/formal/train_20261129_142000_d8241922/evaluation/single_step_20261129_150600_5dd27475/evaluation.json",
+      "current_path": "results\\experiments\\fno\\formal\\train_20261129_142000_d8241922\\evaluation\\single_step_20261129_150600_5dd27475\\evaluation.json",
+      "matches_index": true
+    },
+    {
+      "old_path": "results/experiments/formal/train_20261129_142000_d8241922/evaluation/single_step_20261129_150600_5dd27475/heatmaps_asphalt.png",
+      "current_path": "results\\experiments\\fno\\formal\\train_20261129_142000_d8241922\\evaluation\\single_step_20261129_150600_5dd27475\\heatmaps_asphalt.png",
+      "matches_index": true
+    },
+    {
+      "old_path": "results/experiments/formal/train_20261129_142000_d8241922/evaluation/single_step_20261129_150600_5dd27475/heatmaps_full.png",
+      "current_path": "results\\experiments\\fno\\formal\\train_20261129_142000_d8241922\\evaluation\\single_step_20261129_150600_5dd27475\\heatmaps_full.png",
+      "matches_index": true
+    },
+    {
+      "old_path": "results/experiments/formal/train_20261129_142000_d8241922/evaluation/single_step_20261129_150600_5dd27475/per_time_rmse.png",
+      "current_path": "results\\experiments\\fno\\formal\\train_20261129_142000_d8241922\\evaluation\\single_step_20261129_150600_5dd27475\\per_time_rmse.png",
+      "matches_index": true
+    },
+    {
+      "old_path": "results/experiments/formal/train_20261129_142000_d8241922/evaluation/single_step_20261129_150600_5dd27475/profiles_asphalt.png",
+      "current_path": "results\\experiments\\fno\\formal\\train_20261129_142000_d8241922\\evaluation\\single_step_20261129_150600_5dd27475\\profiles_asphalt.png",
+      "matches_index": true
+    },
+    {
+      "old_path": "results/experiments/formal/train_20261129_142000_d8241922/evaluation/single_step_20261129_150600_5dd27475/profiles_full.png",
+      "current_path": "results\\experiments\\fno\\formal\\train_20261129_142000_d8241922\\evaluation\\single_step_20261129_150600_5dd27475\\profiles_full.png",
+      "matches_index": true
+    },
+    {
+      "old_path": "results/experiments/formal/train_20261129_142000_d8241922/evaluation/single_step_20261129_150600_5dd27475/temperature_timeseries.png",
+      "current_path": "results\\experiments\\fno\\formal\\train_20261129_142000_d8241922\\evaluation\\single_step_20261129_150600_5dd27475\\temperature_timeseries.png",
+      "matches_index": true
+    },
+    {
+      "old_path": "results/experiments/formal/train_20261129_142000_d8241922/evaluation/single_step_20261129_150600_5dd27475/time_errors.csv",
+      "current_path": "results\\experiments\\fno\\formal\\train_20261129_142000_d8241922\\evaluation\\single_step_20261129_150600_5dd27475\\time_errors.csv",
+      "matches_index": true
+    },
+    {
+      "old_path": "results/experiments/formal/train_20261129_142000_d8241922/history.csv",
+      "current_path": "results\\experiments\\fno\\formal\\train_20261129_142000_d8241922\\history.csv",
+      "matches_index": true
+    },
+    {
+      "old_path": "results/experiments/formal/train_20261129_142000_d8241922/history.json",
+      "current_path": "results\\experiments\\fno\\formal\\train_20261129_142000_d8241922\\history.json",
+      "matches_index": true
+    },
+    {
+      "old_path": "results/experiments/formal/train_20261129_142000_d8241922/learning_rate.png",
+      "current_path": "results\\experiments\\fno\\formal\\train_20261129_142000_d8241922\\learning_rate.png",
+      "matches_index": true
+    },
+    {
+      "old_path": "results/experiments/formal/train_20261129_142000_d8241922/loss.png",
+      "current_path": "results\\experiments\\fno\\formal\\train_20261129_142000_d8241922\\loss.png",
+      "matches_index": true
+    },
+    {
+      "old_path": "results/experiments/formal/train_20261129_142000_d8241922/loss_log.png",
+      "current_path": "results\\experiments\\fno\\formal\\train_20261129_142000_d8241922\\loss_log.png",
+      "matches_index": true
+    },
+    {
+      "old_path": "results/experiments/formal/train_20261129_142000_d8241922/normalization.json",
+      "current_path": "results\\experiments\\fno\\formal\\train_20261129_142000_d8241922\\normalization.json",
+      "matches_index": true
+    },
+    {
+      "old_path": "results/experiments/formal/train_20261129_142000_d8241922/rmse.png",
+      "current_path": "results\\experiments\\fno\\formal\\train_20261129_142000_d8241922\\rmse.png",
+      "matches_index": true
+    },
+    {
+      "old_path": "results/experiments/formal/train_20261129_142000_d8241922/run_config.json",
+      "current_path": "results\\experiments\\fno\\formal\\train_20261129_142000_d8241922\\run_config.json",
+      "matches_index": true
+    },
+    {
+      "old_path": "results/experiments/formal/train_20261129_142000_d8241922/source_snapshot/configuration.yaml",
+      "current_path": "results\\experiments\\fno\\formal\\train_20261129_142000_d8241922\\source_snapshot\\configuration.yaml",
+      "matches_index": true
+    },
+    {
+      "old_path": "results/experiments/formal/train_20261129_142000_d8241922/source_snapshot/pyproject.toml",
+      "current_path": "results\\experiments\\fno\\formal\\train_20261129_142000_d8241922\\source_snapshot\\pyproject.toml",
+      "matches_index": true
+    },
+    {
+      "old_path": "results/experiments/formal/train_20261129_142000_d8241922/source_snapshot/src/dataset.py",
+      "current_path": "results\\experiments\\fno\\formal\\train_20261129_142000_d8241922\\source_snapshot\\src\\dataset.py",
+      "matches_index": true
+    },
+    {
+      "old_path": "results/experiments/formal/train_20261129_142000_d8241922/source_snapshot/src/evaluate.py",
+      "current_path": "results\\experiments\\fno\\formal\\train_20261129_142000_d8241922\\source_snapshot\\src\\evaluate.py",
+      "matches_index": true
+    },
+    {
+      "old_path": "results/experiments/formal/train_20261129_142000_d8241922/source_snapshot/src/fno_official.py",
+      "current_path": "results\\experiments\\fno\\formal\\train_20261129_142000_d8241922\\source_snapshot\\src\\fno_official.py",
+      "matches_index": true
+    },
+    {
+      "old_path": "results/experiments/formal/train_20261129_142000_d8241922/source_snapshot/src/losses.py",
+      "current_path": "results\\experiments\\fno\\formal\\train_20261129_142000_d8241922\\source_snapshot\\src\\losses.py",
+      "matches_index": true
+    },
+    {
+      "old_path": "results/experiments/formal/train_20261129_142000_d8241922/source_snapshot/src/normalization.py",
+      "current_path": "results\\experiments\\fno\\formal\\train_20261129_142000_d8241922\\source_snapshot\\src\\normalization.py",
+      "matches_index": true
+    },
+    {
+      "old_path": "results/experiments/formal/train_20261129_142000_d8241922/source_snapshot/src/preflight.py",
+      "current_path": "results\\experiments\\fno\\formal\\train_20261129_142000_d8241922\\source_snapshot\\src\\preflight.py",
+      "matches_index": true
+    },
+    {
+      "old_path": "results/experiments/formal/train_20261129_142000_d8241922/source_snapshot/src/train.py",
+      "current_path": "results\\experiments\\fno\\formal\\train_20261129_142000_d8241922\\source_snapshot\\src\\train.py",
+      "matches_index": true
+    },
+    {
+      "old_path": "results/experiments/formal/train_20261129_142000_d8241922/source_snapshot/uv.lock",
+      "current_path": "results\\experiments\\fno\\formal\\train_20261129_142000_d8241922\\source_snapshot\\uv.lock",
+      "matches_index": true
+    },
+    {
+      "old_path": "results/experiments/formal/train_20261129_142000_d8241922/source_snapshot_manifest.json",
+      "current_path": "results\\experiments\\fno\\formal\\train_20261129_142000_d8241922\\source_snapshot_manifest.json",
+      "matches_index": true
+    },
+    {
+      "old_path": "results/experiments/formal/train_20261129_142000_d8241922/summarize_evaluation.py",
+      "current_path": "results\\experiments\\fno\\formal\\train_20261129_142000_d8241922\\summarize_evaluation.py",
+      "matches_index": true
+    },
+    {
+      "old_path": "results/experiments/formal/train_20261129_142000_d8241922/summary.json",
+      "current_path": "results\\experiments\\fno\\formal\\train_20261129_142000_d8241922\\summary.json",
+      "matches_index": true
+    },
+    {
+      "old_path": "results/experiments/rollout/rollout_20261129_161650_096ff930/REVIEW_REPORT.md",
+      "current_path": "results\\experiments\\fno\\rollout\\rollout_20261129_161650_096ff930\\REVIEW_REPORT.md",
+      "matches_index": true
+    },
+    {
+      "old_path": "results/experiments/rollout/rollout_20261129_161650_096ff930/depth_metrics.csv",
+      "current_path": "results\\experiments\\fno\\rollout\\rollout_20261129_161650_096ff930\\depth_metrics.csv",
+      "matches_index": true
+    },
+    {
+      "old_path": "results/experiments/rollout/rollout_20261129_161650_096ff930/diurnal_metrics.csv",
+      "current_path": "results\\experiments\\fno\\rollout\\rollout_20261129_161650_096ff930\\diurnal_metrics.csv",
+      "matches_index": true
+    },
+    {
+      "old_path": "results/experiments/rollout/rollout_20261129_161650_096ff930/execution.json",
+      "current_path": "results\\experiments\\fno\\rollout\\rollout_20261129_161650_096ff930\\execution.json",
+      "matches_index": true
+    },
+    {
+      "old_path": "results/experiments/rollout/rollout_20261129_161650_096ff930/figures/SMOKE_error_curves.png",
+      "current_path": "results\\experiments\\fno\\rollout\\rollout_20261129_161650_096ff930\\figures\\SMOKE_error_curves.png",
+      "matches_index": true
+    },
+    {
+      "old_path": "results/experiments/rollout/rollout_20261129_161650_096ff930/figures/SMOKE_s7446/bottom_and_deep_drift.png",
+      "current_path": "results\\experiments\\fno\\rollout\\rollout_20261129_161650_096ff930\\figures\\SMOKE_s7446\\bottom_and_deep_drift.png",
+      "matches_index": true
+    },
+    {
+      "old_path": "results/experiments/rollout/rollout_20261129_161650_096ff930/figures/SMOKE_s7446/bottom_correction.png",
+      "current_path": "results\\experiments\\fno\\rollout\\rollout_20261129_161650_096ff930\\figures\\SMOKE_s7446\\bottom_correction.png",
+      "matches_index": true
+    },
+    {
+      "old_path": "results/experiments/rollout/rollout_20261129_161650_096ff930/figures/SMOKE_s7446/depth_rmse_scatter_asphalt.png",
+      "current_path": "results\\experiments\\fno\\rollout\\rollout_20261129_161650_096ff930\\figures\\SMOKE_s7446\\depth_rmse_scatter_asphalt.png",
+      "matches_index": true
+    },
+    {
+      "old_path": "results/experiments/rollout/rollout_20261129_161650_096ff930/figures/SMOKE_s7446/depth_rmse_scatter_full.png",
+      "current_path": "results\\experiments\\fno\\rollout\\rollout_20261129_161650_096ff930\\figures\\SMOKE_s7446\\depth_rmse_scatter_full.png",
+      "matches_index": true
+    },
+    {
+      "old_path": "results/experiments/rollout/rollout_20261129_161650_096ff930/figures/SMOKE_s7446/heatmap_asphalt_bottom_bc.png",
+      "current_path": "results\\experiments\\fno\\rollout\\rollout_20261129_161650_096ff930\\figures\\SMOKE_s7446\\heatmap_asphalt_bottom_bc.png",
+      "matches_index": true
+    },
+    {
+      "old_path": "results/experiments/rollout/rollout_20261129_161650_096ff930/figures/SMOKE_s7446/heatmap_asphalt_raw.png",
+      "current_path": "results\\experiments\\fno\\rollout\\rollout_20261129_161650_096ff930\\figures\\SMOKE_s7446\\heatmap_asphalt_raw.png",
+      "matches_index": true
+    },
+    {
+      "old_path": "results/experiments/rollout/rollout_20261129_161650_096ff930/figures/SMOKE_s7446/heatmap_full_bottom_bc.png",
+      "current_path": "results\\experiments\\fno\\rollout\\rollout_20261129_161650_096ff930\\figures\\SMOKE_s7446\\heatmap_full_bottom_bc.png",
+      "matches_index": true
+    },
+    {
+      "old_path": "results/experiments/rollout/rollout_20261129_161650_096ff930/figures/SMOKE_s7446/heatmap_full_raw.png",
+      "current_path": "results\\experiments\\fno\\rollout\\rollout_20261129_161650_096ff930\\figures\\SMOKE_s7446\\heatmap_full_raw.png",
+      "matches_index": true
+    },
+    {
+      "old_path": "results/experiments/rollout/rollout_20261129_161650_096ff930/figures/SMOKE_s7446/profiles_asphalt.png",
+      "current_path": "results\\experiments\\fno\\rollout\\rollout_20261129_161650_096ff930\\figures\\SMOKE_s7446\\profiles_asphalt.png",
+      "matches_index": true
+    },
+    {
+      "old_path": "results/experiments/rollout/rollout_20261129_161650_096ff930/figures/SMOKE_s7446/profiles_full.png",
+      "current_path": "results\\experiments\\fno\\rollout\\rollout_20261129_161650_096ff930\\figures\\SMOKE_s7446\\profiles_full.png",
+      "matches_index": true
+    },
+    {
+      "old_path": "results/experiments/rollout/rollout_20261129_161650_096ff930/figures/SMOKE_s7446/temperature_full.png",
+      "current_path": "results\\experiments\\fno\\rollout\\rollout_20261129_161650_096ff930\\figures\\SMOKE_s7446\\temperature_full.png",
+      "matches_index": true
+    },
+    {
+      "old_path": "results/experiments/rollout/rollout_20261129_161650_096ff930/figures/horizon_endpoint_comparison.png",
+      "current_path": "results\\experiments\\fno\\rollout\\rollout_20261129_161650_096ff930\\figures\\horizon_endpoint_comparison.png",
+      "matches_index": true
+    },
+    {
+      "old_path": "results/experiments/rollout/rollout_20261129_161650_096ff930/horizon_metrics.csv",
+      "current_path": "results\\experiments\\fno\\rollout\\rollout_20261129_161650_096ff930\\horizon_metrics.csv",
+      "matches_index": true
+    },
+    {
+      "old_path": "results/experiments/rollout/rollout_20261129_161650_096ff930/normalization.json",
+      "current_path": "results\\experiments\\fno\\rollout\\rollout_20261129_161650_096ff930\\normalization.json",
+      "matches_index": true
+    },
+    {
+      "old_path": "results/experiments/rollout/rollout_20261129_161650_096ff930/prediction_index.json",
+      "current_path": "results\\experiments\\fno\\rollout\\rollout_20261129_161650_096ff930\\prediction_index.json",
+      "matches_index": true
+    },
+    {
+      "old_path": "results/experiments/rollout/rollout_20261129_161650_096ff930/progress.jsonl",
+      "current_path": "results\\experiments\\fno\\rollout\\rollout_20261129_161650_096ff930\\progress.jsonl",
+      "matches_index": true
+    },
+    {
+      "old_path": "results/experiments/rollout/rollout_20261129_161650_096ff930/rollout_config.yaml",
+      "current_path": "results\\experiments\\fno\\rollout\\rollout_20261129_161650_096ff930\\rollout_config.yaml",
+      "matches_index": true
+    },
+    {
+      "old_path": "results/experiments/rollout/rollout_20261129_161650_096ff930/rollout_evaluation.json",
+      "current_path": "results\\experiments\\fno\\rollout\\rollout_20261129_161650_096ff930\\rollout_evaluation.json",
+      "matches_index": true
+    },
+    {
+      "old_path": "results/experiments/rollout/rollout_20261129_161650_096ff930/source_snapshot/src/rollout.py",
+      "current_path": "results\\experiments\\fno\\rollout\\rollout_20261129_161650_096ff930\\source_snapshot\\src\\rollout.py",
+      "matches_index": true
+    },
+    {
+      "old_path": "results/experiments/rollout/rollout_20261129_161650_096ff930/source_snapshot/src/rollout_metrics.py",
+      "current_path": "results\\experiments\\fno\\rollout\\rollout_20261129_161650_096ff930\\source_snapshot\\src\\rollout_metrics.py",
+      "matches_index": true
+    },
+    {
+      "old_path": "results/experiments/rollout/rollout_20261129_161650_096ff930/source_snapshot/src/rollout_plots.py",
+      "current_path": "results\\experiments\\fno\\rollout\\rollout_20261129_161650_096ff930\\source_snapshot\\src\\rollout_plots.py",
+      "matches_index": true
+    },
+    {
+      "old_path": "results/experiments/rollout/rollout_20261129_161650_096ff930/time_metrics.csv",
+      "current_path": "results\\experiments\\fno\\rollout\\rollout_20261129_161650_096ff930\\time_metrics.csv",
+      "matches_index": true
+    },
+    {
+      "old_path": "results/experiments/rollout/rollout_20261129_161650_096ff930/timing_report.json",
+      "current_path": "results\\experiments\\fno\\rollout\\rollout_20261129_161650_096ff930\\timing_report.json",
+      "matches_index": true
+    },
+    {
+      "old_path": "results/experiments/rollout/rollout_20261129_161650_096ff930/trajectory_metrics.csv",
+      "current_path": "results\\experiments\\fno\\rollout\\rollout_20261129_161650_096ff930\\trajectory_metrics.csv",
+      "matches_index": true
+    },
+    {
+      "old_path": "results/experiments/rollout/rollout_20261129_162429_42950126/REVIEW_REPORT.md",
+      "current_path": "results\\experiments\\fno\\rollout\\rollout_20261129_162429_42950126\\REVIEW_REPORT.md",
+      "matches_index": true
+    },
+    {
+      "old_path": "results/experiments/rollout/rollout_20261129_162429_42950126/depth_metrics.csv",
+      "current_path": "results\\experiments\\fno\\rollout\\rollout_20261129_162429_42950126\\depth_metrics.csv",
+      "matches_index": true
+    },
+    {
+      "old_path": "results/experiments/rollout/rollout_20261129_162429_42950126/diurnal_metrics.csv",
+      "current_path": "results\\experiments\\fno\\rollout\\rollout_20261129_162429_42950126\\diurnal_metrics.csv",
+      "matches_index": true
+    },
+    {
+      "old_path": "results/experiments/rollout/rollout_20261129_162429_42950126/execution.json",
+      "current_path": "results\\experiments\\fno\\rollout\\rollout_20261129_162429_42950126\\execution.json",
+      "matches_index": true
+    },
+    {
+      "old_path": "results/experiments/rollout/rollout_20261129_162429_42950126/figures/SMOKE_error_curves.png",
+      "current_path": "results\\experiments\\fno\\rollout\\rollout_20261129_162429_42950126\\figures\\SMOKE_error_curves.png",
+      "matches_index": true
+    },
+    {
+      "old_path": "results/experiments/rollout/rollout_20261129_162429_42950126/figures/SMOKE_s7446/bottom_and_deep_drift.png",
+      "current_path": "results\\experiments\\fno\\rollout\\rollout_20261129_162429_42950126\\figures\\SMOKE_s7446\\bottom_and_deep_drift.png",
+      "matches_index": true
+    },
+    {
+      "old_path": "results/experiments/rollout/rollout_20261129_162429_42950126/figures/SMOKE_s7446/bottom_correction.png",
+      "current_path": "results\\experiments\\fno\\rollout\\rollout_20261129_162429_42950126\\figures\\SMOKE_s7446\\bottom_correction.png",
+      "matches_index": true
+    },
+    {
+      "old_path": "results/experiments/rollout/rollout_20261129_162429_42950126/figures/SMOKE_s7446/depth_rmse_scatter_asphalt.png",
+      "current_path": "results\\experiments\\fno\\rollout\\rollout_20261129_162429_42950126\\figures\\SMOKE_s7446\\depth_rmse_scatter_asphalt.png",
+      "matches_index": true
+    },
+    {
+      "old_path": "results/experiments/rollout/rollout_20261129_162429_42950126/figures/SMOKE_s7446/depth_rmse_scatter_full.png",
+      "current_path": "results\\experiments\\fno\\rollout\\rollout_20261129_162429_42950126\\figures\\SMOKE_s7446\\depth_rmse_scatter_full.png",
+      "matches_index": true
+    },
+    {
+      "old_path": "results/experiments/rollout/rollout_20261129_162429_42950126/figures/SMOKE_s7446/heatmap_asphalt_bottom_bc.png",
+      "current_path": "results\\experiments\\fno\\rollout\\rollout_20261129_162429_42950126\\figures\\SMOKE_s7446\\heatmap_asphalt_bottom_bc.png",
+      "matches_index": true
+    },
+    {
+      "old_path": "results/experiments/rollout/rollout_20261129_162429_42950126/figures/SMOKE_s7446/heatmap_asphalt_raw.png",
+      "current_path": "results\\experiments\\fno\\rollout\\rollout_20261129_162429_42950126\\figures\\SMOKE_s7446\\heatmap_asphalt_raw.png",
+      "matches_index": true
+    },
+    {
+      "old_path": "results/experiments/rollout/rollout_20261129_162429_42950126/figures/SMOKE_s7446/heatmap_full_bottom_bc.png",
+      "current_path": "results\\experiments\\fno\\rollout\\rollout_20261129_162429_42950126\\figures\\SMOKE_s7446\\heatmap_full_bottom_bc.png",
+      "matches_index": true
+    },
+    {
+      "old_path": "results/experiments/rollout/rollout_20261129_162429_42950126/figures/SMOKE_s7446/heatmap_full_raw.png",
+      "current_path": "results\\experiments\\fno\\rollout\\rollout_20261129_162429_42950126\\figures\\SMOKE_s7446\\heatmap_full_raw.png",
+      "matches_index": true
+    },
+    {
+      "old_path": "results/experiments/rollout/rollout_20261129_162429_42950126/figures/SMOKE_s7446/profiles_asphalt.png",
+      "current_path": "results\\experiments\\fno\\rollout\\rollout_20261129_162429_42950126\\figures\\SMOKE_s7446\\profiles_asphalt.png",
+      "matches_index": true
+    },
+    {
+      "old_path": "results/experiments/rollout/rollout_20261129_162429_42950126/figures/SMOKE_s7446/profiles_full.png",
+      "current_path": "results\\experiments\\fno\\rollout\\rollout_20261129_162429_42950126\\figures\\SMOKE_s7446\\profiles_full.png",
+      "matches_index": true
+    },
+    {
+      "old_path": "results/experiments/rollout/rollout_20261129_162429_42950126/figures/SMOKE_s7446/temperature_full.png",
+      "current_path": "results\\experiments\\fno\\rollout\\rollout_20261129_162429_42950126\\figures\\SMOKE_s7446\\temperature_full.png",
+      "matches_index": true
+    },
+    {
+      "old_path": "results/experiments/rollout/rollout_20261129_162429_42950126/figures/horizon_endpoint_comparison.png",
+      "current_path": "results\\experiments\\fno\\rollout\\rollout_20261129_162429_42950126\\figures\\horizon_endpoint_comparison.png",
+      "matches_index": true
+    },
+    {
+      "old_path": "results/experiments/rollout/rollout_20261129_162429_42950126/horizon_metrics.csv",
+      "current_path": "results\\experiments\\fno\\rollout\\rollout_20261129_162429_42950126\\horizon_metrics.csv",
+      "matches_index": true
+    },
+    {
+      "old_path": "results/experiments/rollout/rollout_20261129_162429_42950126/normalization.json",
+      "current_path": "results\\experiments\\fno\\rollout\\rollout_20261129_162429_42950126\\normalization.json",
+      "matches_index": true
+    },
+    {
+      "old_path": "results/experiments/rollout/rollout_20261129_162429_42950126/prediction_index.json",
+      "current_path": "results\\experiments\\fno\\rollout\\rollout_20261129_162429_42950126\\prediction_index.json",
+      "matches_index": true
+    },
+    {
+      "old_path": "results/experiments/rollout/rollout_20261129_162429_42950126/progress.jsonl",
+      "current_path": "results\\experiments\\fno\\rollout\\rollout_20261129_162429_42950126\\progress.jsonl",
+      "matches_index": true
+    },
+    {
+      "old_path": "results/experiments/rollout/rollout_20261129_162429_42950126/rollout_config.yaml",
+      "current_path": "results\\experiments\\fno\\rollout\\rollout_20261129_162429_42950126\\rollout_config.yaml",
+      "matches_index": true
+    },
+    {
+      "old_path": "results/experiments/rollout/rollout_20261129_162429_42950126/rollout_evaluation.json",
+      "current_path": "results\\experiments\\fno\\rollout\\rollout_20261129_162429_42950126\\rollout_evaluation.json",
+      "matches_index": true
+    },
+    {
+      "old_path": "results/experiments/rollout/rollout_20261129_162429_42950126/source_snapshot/src/rollout.py",
+      "current_path": "results\\experiments\\fno\\rollout\\rollout_20261129_162429_42950126\\source_snapshot\\src\\rollout.py",
+      "matches_index": true
+    },
+    {
+      "old_path": "results/experiments/rollout/rollout_20261129_162429_42950126/source_snapshot/src/rollout_metrics.py",
+      "current_path": "results\\experiments\\fno\\rollout\\rollout_20261129_162429_42950126\\source_snapshot\\src\\rollout_metrics.py",
+      "matches_index": true
+    },
+    {
+      "old_path": "results/experiments/rollout/rollout_20261129_162429_42950126/source_snapshot/src/rollout_plots.py",
+      "current_path": "results\\experiments\\fno\\rollout\\rollout_20261129_162429_42950126\\source_snapshot\\src\\rollout_plots.py",
+      "matches_index": true
+    },
+    {
+      "old_path": "results/experiments/rollout/rollout_20261129_162429_42950126/time_metrics.csv",
+      "current_path": "results\\experiments\\fno\\rollout\\rollout_20261129_162429_42950126\\time_metrics.csv",
+      "matches_index": true
+    },
+    {
+      "old_path": "results/experiments/rollout/rollout_20261129_162429_42950126/timing_report.json",
+      "current_path": "results\\experiments\\fno\\rollout\\rollout_20261129_162429_42950126\\timing_report.json",
+      "matches_index": true
+    },
+    {
+      "old_path": "results/experiments/rollout/rollout_20261129_162429_42950126/trajectory_metrics.csv",
+      "current_path": "results\\experiments\\fno\\rollout\\rollout_20261129_162429_42950126\\trajectory_metrics.csv",
+      "matches_index": true
+    },
+    {
+      "old_path": "results/experiments/rollout/rollout_20261129_162841_e8a08df2/REVIEW_REPORT.md",
+      "current_path": "results\\experiments\\fno\\rollout\\rollout_20261129_162841_e8a08df2\\REVIEW_REPORT.md",
+      "matches_index": true
+    },
+    {
+      "old_path": "results/experiments/rollout/rollout_20261129_162841_e8a08df2/depth_metrics.csv",
+      "current_path": "results\\experiments\\fno\\rollout\\rollout_20261129_162841_e8a08df2\\depth_metrics.csv",
+      "matches_index": true
+    },
+    {
+      "old_path": "results/experiments/rollout/rollout_20261129_162841_e8a08df2/diurnal_metrics.csv",
+      "current_path": "results\\experiments\\fno\\rollout\\rollout_20261129_162841_e8a08df2\\diurnal_metrics.csv",
+      "matches_index": true
+    },
+    {
+      "old_path": "results/experiments/rollout/rollout_20261129_162841_e8a08df2/execution.json",
+      "current_path": "results\\experiments\\fno\\rollout\\rollout_20261129_162841_e8a08df2\\execution.json",
+      "matches_index": true
+    },
+    {
+      "old_path": "results/experiments/rollout/rollout_20261129_162841_e8a08df2/figures/E6-1_error_curves.png",
+      "current_path": "results\\experiments\\fno\\rollout\\rollout_20261129_162841_e8a08df2\\figures\\E6-1_error_curves.png",
+      "matches_index": true
+    },
+    {
+      "old_path": "results/experiments/rollout/rollout_20261129_162841_e8a08df2/figures/E6-2_error_curves.png",
+      "current_path": "results\\experiments\\fno\\rollout\\rollout_20261129_162841_e8a08df2\\figures\\E6-2_error_curves.png",
+      "matches_index": true
+    },
+    {
+      "old_path": "results/experiments/rollout/rollout_20261129_162841_e8a08df2/figures/E6-3_error_curves.png",
+      "current_path": "results\\experiments\\fno\\rollout\\rollout_20261129_162841_e8a08df2\\figures\\E6-3_error_curves.png",
+      "matches_index": true
+    },
+    {
+      "old_path": "results/experiments/rollout/rollout_20261129_162841_e8a08df2/figures/E6-4_error_curves.png",
+      "current_path": "results\\experiments\\fno\\rollout\\rollout_20261129_162841_e8a08df2\\figures\\E6-4_error_curves.png",
+      "matches_index": true
+    },
+    {
+      "old_path": "results/experiments/rollout/rollout_20261129_162841_e8a08df2/figures/E6-5_error_curves.png",
+      "current_path": "results\\experiments\\fno\\rollout\\rollout_20261129_162841_e8a08df2\\figures\\E6-5_error_curves.png",
+      "matches_index": true
+    },
+    {
+      "old_path": "results/experiments/rollout/rollout_20261129_162841_e8a08df2/figures/E6-6_error_curves.png",
+      "current_path": "results\\experiments\\fno\\rollout\\rollout_20261129_162841_e8a08df2\\figures\\E6-6_error_curves.png",
+      "matches_index": true
+    },
+    {
+      "old_path": "results/experiments/rollout/rollout_20261129_162841_e8a08df2/figures/E6_1_s7446/bottom_and_deep_drift.png",
+      "current_path": "results\\experiments\\fno\\rollout\\rollout_20261129_162841_e8a08df2\\figures\\E6_1_s7446\\bottom_and_deep_drift.png",
+      "matches_index": true
+    },
+    {
+      "old_path": "results/experiments/rollout/rollout_20261129_162841_e8a08df2/figures/E6_1_s7446/bottom_correction.png",
+      "current_path": "results\\experiments\\fno\\rollout\\rollout_20261129_162841_e8a08df2\\figures\\E6_1_s7446\\bottom_correction.png",
+      "matches_index": true
+    },
+    {
+      "old_path": "results/experiments/rollout/rollout_20261129_162841_e8a08df2/figures/E6_1_s7446/depth_rmse_scatter_asphalt.png",
+      "current_path": "results\\experiments\\fno\\rollout\\rollout_20261129_162841_e8a08df2\\figures\\E6_1_s7446\\depth_rmse_scatter_asphalt.png",
+      "matches_index": true
+    },
+    {
+      "old_path": "results/experiments/rollout/rollout_20261129_162841_e8a08df2/figures/E6_1_s7446/depth_rmse_scatter_full.png",
+      "current_path": "results\\experiments\\fno\\rollout\\rollout_20261129_162841_e8a08df2\\figures\\E6_1_s7446\\depth_rmse_scatter_full.png",
+      "matches_index": true
+    },
+    {
+      "old_path": "results/experiments/rollout/rollout_20261129_162841_e8a08df2/figures/E6_1_s7446/heatmap_asphalt_bottom_bc.png",
+      "current_path": "results\\experiments\\fno\\rollout\\rollout_20261129_162841_e8a08df2\\figures\\E6_1_s7446\\heatmap_asphalt_bottom_bc.png",
+      "matches_index": true
+    },
+    {
+      "old_path": "results/experiments/rollout/rollout_20261129_162841_e8a08df2/figures/E6_1_s7446/heatmap_asphalt_raw.png",
+      "current_path": "results\\experiments\\fno\\rollout\\rollout_20261129_162841_e8a08df2\\figures\\E6_1_s7446\\heatmap_asphalt_raw.png",
+      "matches_index": true
+    },
+    {
+      "old_path": "results/experiments/rollout/rollout_20261129_162841_e8a08df2/figures/E6_1_s7446/heatmap_full_bottom_bc.png",
+      "current_path": "results\\experiments\\fno\\rollout\\rollout_20261129_162841_e8a08df2\\figures\\E6_1_s7446\\heatmap_full_bottom_bc.png",
+      "matches_index": true
+    },
+    {
+      "old_path": "results/experiments/rollout/rollout_20261129_162841_e8a08df2/figures/E6_1_s7446/heatmap_full_raw.png",
+      "current_path": "results\\experiments\\fno\\rollout\\rollout_20261129_162841_e8a08df2\\figures\\E6_1_s7446\\heatmap_full_raw.png",
+      "matches_index": true
+    },
+    {
+      "old_path": "results/experiments/rollout/rollout_20261129_162841_e8a08df2/figures/E6_1_s7446/profiles_asphalt.png",
+      "current_path": "results\\experiments\\fno\\rollout\\rollout_20261129_162841_e8a08df2\\figures\\E6_1_s7446\\profiles_asphalt.png",
+      "matches_index": true
+    },
+    {
+      "old_path": "results/experiments/rollout/rollout_20261129_162841_e8a08df2/figures/E6_1_s7446/profiles_full.png",
+      "current_path": "results\\experiments\\fno\\rollout\\rollout_20261129_162841_e8a08df2\\figures\\E6_1_s7446\\profiles_full.png",
+      "matches_index": true
+    },
+    {
+      "old_path": "results/experiments/rollout/rollout_20261129_162841_e8a08df2/figures/E6_1_s7446/temperature_first24.png",
+      "current_path": "results\\experiments\\fno\\rollout\\rollout_20261129_162841_e8a08df2\\figures\\E6_1_s7446\\temperature_first24.png",
+      "matches_index": true
+    },
+    {
+      "old_path": "results/experiments/rollout/rollout_20261129_162841_e8a08df2/figures/E6_1_s7446/temperature_full.png",
+      "current_path": "results\\experiments\\fno\\rollout\\rollout_20261129_162841_e8a08df2\\figures\\E6_1_s7446\\temperature_full.png",
+      "matches_index": true
+    },
+    {
+      "old_path": "results/experiments/rollout/rollout_20261129_162841_e8a08df2/figures/E6_2_s7446/bottom_and_deep_drift.png",
+      "current_path": "results\\experiments\\fno\\rollout\\rollout_20261129_162841_e8a08df2\\figures\\E6_2_s7446\\bottom_and_deep_drift.png",
+      "matches_index": true
+    },
+    {
+      "old_path": "results/experiments/rollout/rollout_20261129_162841_e8a08df2/figures/E6_2_s7446/bottom_correction.png",
+      "current_path": "results\\experiments\\fno\\rollout\\rollout_20261129_162841_e8a08df2\\figures\\E6_2_s7446\\bottom_correction.png",
+      "matches_index": true
+    },
+    {
+      "old_path": "results/experiments/rollout/rollout_20261129_162841_e8a08df2/figures/E6_2_s7446/depth_rmse_scatter_asphalt.png",
+      "current_path": "results\\experiments\\fno\\rollout\\rollout_20261129_162841_e8a08df2\\figures\\E6_2_s7446\\depth_rmse_scatter_asphalt.png",
+      "matches_index": true
+    },
+    {
+      "old_path": "results/experiments/rollout/rollout_20261129_162841_e8a08df2/figures/E6_2_s7446/depth_rmse_scatter_full.png",
+      "current_path": "results\\experiments\\fno\\rollout\\rollout_20261129_162841_e8a08df2\\figures\\E6_2_s7446\\depth_rmse_scatter_full.png",
+      "matches_index": true
+    },
+    {
+      "old_path": "results/experiments/rollout/rollout_20261129_162841_e8a08df2/figures/E6_2_s7446/heatmap_asphalt_bottom_bc.png",
+      "current_path": "results\\experiments\\fno\\rollout\\rollout_20261129_162841_e8a08df2\\figures\\E6_2_s7446\\heatmap_asphalt_bottom_bc.png",
+      "matches_index": true
+    },
+    {
+      "old_path": "results/experiments/rollout/rollout_20261129_162841_e8a08df2/figures/E6_2_s7446/heatmap_asphalt_raw.png",
+      "current_path": "results\\experiments\\fno\\rollout\\rollout_20261129_162841_e8a08df2\\figures\\E6_2_s7446\\heatmap_asphalt_raw.png",
+      "matches_index": true
+    },
+    {
+      "old_path": "results/experiments/rollout/rollout_20261129_162841_e8a08df2/figures/E6_2_s7446/heatmap_full_bottom_bc.png",
+      "current_path": "results\\experiments\\fno\\rollout\\rollout_20261129_162841_e8a08df2\\figures\\E6_2_s7446\\heatmap_full_bottom_bc.png",
+      "matches_index": true
+    },
+    {
+      "old_path": "results/experiments/rollout/rollout_20261129_162841_e8a08df2/figures/E6_2_s7446/heatmap_full_raw.png",
+      "current_path": "results\\experiments\\fno\\rollout\\rollout_20261129_162841_e8a08df2\\figures\\E6_2_s7446\\heatmap_full_raw.png",
+      "matches_index": true
+    },
+    {
+      "old_path": "results/experiments/rollout/rollout_20261129_162841_e8a08df2/figures/E6_2_s7446/profiles_asphalt.png",
+      "current_path": "results\\experiments\\fno\\rollout\\rollout_20261129_162841_e8a08df2\\figures\\E6_2_s7446\\profiles_asphalt.png",
+      "matches_index": true
+    },
+    {
+      "old_path": "results/experiments/rollout/rollout_20261129_162841_e8a08df2/figures/E6_2_s7446/profiles_full.png",
+      "current_path": "results\\experiments\\fno\\rollout\\rollout_20261129_162841_e8a08df2\\figures\\E6_2_s7446\\profiles_full.png",
+      "matches_index": true
+    },
+    {
+      "old_path": "results/experiments/rollout/rollout_20261129_162841_e8a08df2/figures/E6_2_s7446/temperature_first24.png",
+      "current_path": "results\\experiments\\fno\\rollout\\rollout_20261129_162841_e8a08df2\\figures\\E6_2_s7446\\temperature_first24.png",
+      "matches_index": true
+    },
+    {
+      "old_path": "results/experiments/rollout/rollout_20261129_162841_e8a08df2/figures/E6_2_s7446/temperature_full.png",
+      "current_path": "results\\experiments\\fno\\rollout\\rollout_20261129_162841_e8a08df2\\figures\\E6_2_s7446\\temperature_full.png",
+      "matches_index": true
+    },
+    {
+      "old_path": "results/experiments/rollout/rollout_20261129_162841_e8a08df2/figures/E6_3_s7446/bottom_and_deep_drift.png",
+      "current_path": "results\\experiments\\fno\\rollout\\rollout_20261129_162841_e8a08df2\\figures\\E6_3_s7446\\bottom_and_deep_drift.png",
+      "matches_index": true
+    },
+    {
+      "old_path": "results/experiments/rollout/rollout_20261129_162841_e8a08df2/figures/E6_3_s7446/bottom_correction.png",
+      "current_path": "results\\experiments\\fno\\rollout\\rollout_20261129_162841_e8a08df2\\figures\\E6_3_s7446\\bottom_correction.png",
+      "matches_index": true
+    },
+    {
+      "old_path": "results/experiments/rollout/rollout_20261129_162841_e8a08df2/figures/E6_3_s7446/depth_rmse_scatter_asphalt.png",
+      "current_path": "results\\experiments\\fno\\rollout\\rollout_20261129_162841_e8a08df2\\figures\\E6_3_s7446\\depth_rmse_scatter_asphalt.png",
+      "matches_index": true
+    },
+    {
+      "old_path": "results/experiments/rollout/rollout_20261129_162841_e8a08df2/figures/E6_3_s7446/depth_rmse_scatter_full.png",
+      "current_path": "results\\experiments\\fno\\rollout\\rollout_20261129_162841_e8a08df2\\figures\\E6_3_s7446\\depth_rmse_scatter_full.png",
+      "matches_index": true
+    },
+    {
+      "old_path": "results/experiments/rollout/rollout_20261129_162841_e8a08df2/figures/E6_3_s7446/heatmap_asphalt_bottom_bc.png",
+      "current_path": "results\\experiments\\fno\\rollout\\rollout_20261129_162841_e8a08df2\\figures\\E6_3_s7446\\heatmap_asphalt_bottom_bc.png",
+      "matches_index": true
+    },
+    {
+      "old_path": "results/experiments/rollout/rollout_20261129_162841_e8a08df2/figures/E6_3_s7446/heatmap_asphalt_raw.png",
+      "current_path": "results\\experiments\\fno\\rollout\\rollout_20261129_162841_e8a08df2\\figures\\E6_3_s7446\\heatmap_asphalt_raw.png",
+      "matches_index": true
+    },
+    {
+      "old_path": "results/experiments/rollout/rollout_20261129_162841_e8a08df2/figures/E6_3_s7446/heatmap_full_bottom_bc.png",
+      "current_path": "results\\experiments\\fno\\rollout\\rollout_20261129_162841_e8a08df2\\figures\\E6_3_s7446\\heatmap_full_bottom_bc.png",
+      "matches_index": true
+    },
+    {
+      "old_path": "results/experiments/rollout/rollout_20261129_162841_e8a08df2/figures/E6_3_s7446/heatmap_full_raw.png",
+      "current_path": "results\\experiments\\fno\\rollout\\rollout_20261129_162841_e8a08df2\\figures\\E6_3_s7446\\heatmap_full_raw.png",
+      "matches_index": true
+    },
+    {
+      "old_path": "results/experiments/rollout/rollout_20261129_162841_e8a08df2/figures/E6_3_s7446/profiles_asphalt.png",
+      "current_path": "results\\experiments\\fno\\rollout\\rollout_20261129_162841_e8a08df2\\figures\\E6_3_s7446\\profiles_asphalt.png",
+      "matches_index": true
+    },
+    {
+      "old_path": "results/experiments/rollout/rollout_20261129_162841_e8a08df2/figures/E6_3_s7446/profiles_full.png",
+      "current_path": "results\\experiments\\fno\\rollout\\rollout_20261129_162841_e8a08df2\\figures\\E6_3_s7446\\profiles_full.png",
+      "matches_index": true
+    },
+    {
+      "old_path": "results/experiments/rollout/rollout_20261129_162841_e8a08df2/figures/E6_3_s7446/temperature_first168.png",
+      "current_path": "results\\experiments\\fno\\rollout\\rollout_20261129_162841_e8a08df2\\figures\\E6_3_s7446\\temperature_first168.png",
+      "matches_index": true
+    },
+    {
+      "old_path": "results/experiments/rollout/rollout_20261129_162841_e8a08df2/figures/E6_3_s7446/temperature_first24.png",
+      "current_path": "results\\experiments\\fno\\rollout\\rollout_20261129_162841_e8a08df2\\figures\\E6_3_s7446\\temperature_first24.png",
+      "matches_index": true
+    },
+    {
+      "old_path": "results/experiments/rollout/rollout_20261129_162841_e8a08df2/figures/E6_3_s7446/temperature_full.png",
+      "current_path": "results\\experiments\\fno\\rollout\\rollout_20261129_162841_e8a08df2\\figures\\E6_3_s7446\\temperature_full.png",
+      "matches_index": true
+    },
+    {
+      "old_path": "results/experiments/rollout/rollout_20261129_162841_e8a08df2/figures/E6_4_s7446/bottom_and_deep_drift.png",
+      "current_path": "results\\experiments\\fno\\rollout\\rollout_20261129_162841_e8a08df2\\figures\\E6_4_s7446\\bottom_and_deep_drift.png",
+      "matches_index": true
+    },
+    {
+      "old_path": "results/experiments/rollout/rollout_20261129_162841_e8a08df2/figures/E6_4_s7446/bottom_correction.png",
+      "current_path": "results\\experiments\\fno\\rollout\\rollout_20261129_162841_e8a08df2\\figures\\E6_4_s7446\\bottom_correction.png",
+      "matches_index": true
+    },
+    {
+      "old_path": "results/experiments/rollout/rollout_20261129_162841_e8a08df2/figures/E6_4_s7446/depth_rmse_scatter_asphalt.png",
+      "current_path": "results\\experiments\\fno\\rollout\\rollout_20261129_162841_e8a08df2\\figures\\E6_4_s7446\\depth_rmse_scatter_asphalt.png",
+      "matches_index": true
+    },
+    {
+      "old_path": "results/experiments/rollout/rollout_20261129_162841_e8a08df2/figures/E6_4_s7446/depth_rmse_scatter_full.png",
+      "current_path": "results\\experiments\\fno\\rollout\\rollout_20261129_162841_e8a08df2\\figures\\E6_4_s7446\\depth_rmse_scatter_full.png",
+      "matches_index": true
+    },
+    {
+      "old_path": "results/experiments/rollout/rollout_20261129_162841_e8a08df2/figures/E6_4_s7446/heatmap_asphalt_bottom_bc.png",
+      "current_path": "results\\experiments\\fno\\rollout\\rollout_20261129_162841_e8a08df2\\figures\\E6_4_s7446\\heatmap_asphalt_bottom_bc.png",
+      "matches_index": true
+    },
+    {
+      "old_path": "results/experiments/rollout/rollout_20261129_162841_e8a08df2/figures/E6_4_s7446/heatmap_asphalt_raw.png",
+      "current_path": "results\\experiments\\fno\\rollout\\rollout_20261129_162841_e8a08df2\\figures\\E6_4_s7446\\heatmap_asphalt_raw.png",
+      "matches_index": true
+    },
+    {
+      "old_path": "results/experiments/rollout/rollout_20261129_162841_e8a08df2/figures/E6_4_s7446/heatmap_full_bottom_bc.png",
+      "current_path": "results\\experiments\\fno\\rollout\\rollout_20261129_162841_e8a08df2\\figures\\E6_4_s7446\\heatmap_full_bottom_bc.png",
+      "matches_index": true
+    },
+    {
+      "old_path": "results/experiments/rollout/rollout_20261129_162841_e8a08df2/figures/E6_4_s7446/heatmap_full_raw.png",
+      "current_path": "results\\experiments\\fno\\rollout\\rollout_20261129_162841_e8a08df2\\figures\\E6_4_s7446\\heatmap_full_raw.png",
+      "matches_index": true
+    },
+    {
+      "old_path": "results/experiments/rollout/rollout_20261129_162841_e8a08df2/figures/E6_4_s7446/profiles_asphalt.png",
+      "current_path": "results\\experiments\\fno\\rollout\\rollout_20261129_162841_e8a08df2\\figures\\E6_4_s7446\\profiles_asphalt.png",
+      "matches_index": true
+    },
+    {
+      "old_path": "results/experiments/rollout/rollout_20261129_162841_e8a08df2/figures/E6_4_s7446/profiles_full.png",
+      "current_path": "results\\experiments\\fno\\rollout\\rollout_20261129_162841_e8a08df2\\figures\\E6_4_s7446\\profiles_full.png",
+      "matches_index": true
+    },
+    {
+      "old_path": "results/experiments/rollout/rollout_20261129_162841_e8a08df2/figures/E6_4_s7446/temperature_first168.png",
+      "current_path": "results\\experiments\\fno\\rollout\\rollout_20261129_162841_e8a08df2\\figures\\E6_4_s7446\\temperature_first168.png",
+      "matches_index": true
+    },
+    {
+      "old_path": "results/experiments/rollout/rollout_20261129_162841_e8a08df2/figures/E6_4_s7446/temperature_first24.png",
+      "current_path": "results\\experiments\\fno\\rollout\\rollout_20261129_162841_e8a08df2\\figures\\E6_4_s7446\\temperature_first24.png",
+      "matches_index": true
+    },
+    {
+      "old_path": "results/experiments/rollout/rollout_20261129_162841_e8a08df2/figures/E6_4_s7446/temperature_full.png",
+      "current_path": "results\\experiments\\fno\\rollout\\rollout_20261129_162841_e8a08df2\\figures\\E6_4_s7446\\temperature_full.png",
+      "matches_index": true
+    },
+    {
+      "old_path": "results/experiments/rollout/rollout_20261129_162841_e8a08df2/figures/E6_5_s7446/bottom_and_deep_drift.png",
+      "current_path": "results\\experiments\\fno\\rollout\\rollout_20261129_162841_e8a08df2\\figures\\E6_5_s7446\\bottom_and_deep_drift.png",
+      "matches_index": true
+    },
+    {
+      "old_path": "results/experiments/rollout/rollout_20261129_162841_e8a08df2/figures/E6_5_s7446/bottom_correction.png",
+      "current_path": "results\\experiments\\fno\\rollout\\rollout_20261129_162841_e8a08df2\\figures\\E6_5_s7446\\bottom_correction.png",
+      "matches_index": true
+    },
+    {
+      "old_path": "results/experiments/rollout/rollout_20261129_162841_e8a08df2/figures/E6_5_s7446/depth_rmse_scatter_asphalt.png",
+      "current_path": "results\\experiments\\fno\\rollout\\rollout_20261129_162841_e8a08df2\\figures\\E6_5_s7446\\depth_rmse_scatter_asphalt.png",
+      "matches_index": true
+    },
+    {
+      "old_path": "results/experiments/rollout/rollout_20261129_162841_e8a08df2/figures/E6_5_s7446/depth_rmse_scatter_full.png",
+      "current_path": "results\\experiments\\fno\\rollout\\rollout_20261129_162841_e8a08df2\\figures\\E6_5_s7446\\depth_rmse_scatter_full.png",
+      "matches_index": true
+    },
+    {
+      "old_path": "results/experiments/rollout/rollout_20261129_162841_e8a08df2/figures/E6_5_s7446/heatmap_asphalt_bottom_bc.png",
+      "current_path": "results\\experiments\\fno\\rollout\\rollout_20261129_162841_e8a08df2\\figures\\E6_5_s7446\\heatmap_asphalt_bottom_bc.png",
+      "matches_index": true
+    },
+    {
+      "old_path": "results/experiments/rollout/rollout_20261129_162841_e8a08df2/figures/E6_5_s7446/heatmap_asphalt_raw.png",
+      "current_path": "results\\experiments\\fno\\rollout\\rollout_20261129_162841_e8a08df2\\figures\\E6_5_s7446\\heatmap_asphalt_raw.png",
+      "matches_index": true
+    },
+    {
+      "old_path": "results/experiments/rollout/rollout_20261129_162841_e8a08df2/figures/E6_5_s7446/heatmap_full_bottom_bc.png",
+      "current_path": "results\\experiments\\fno\\rollout\\rollout_20261129_162841_e8a08df2\\figures\\E6_5_s7446\\heatmap_full_bottom_bc.png",
+      "matches_index": true
+    },
+    {
+      "old_path": "results/experiments/rollout/rollout_20261129_162841_e8a08df2/figures/E6_5_s7446/heatmap_full_raw.png",
+      "current_path": "results\\experiments\\fno\\rollout\\rollout_20261129_162841_e8a08df2\\figures\\E6_5_s7446\\heatmap_full_raw.png",
+      "matches_index": true
+    },
+    {
+      "old_path": "results/experiments/rollout/rollout_20261129_162841_e8a08df2/figures/E6_5_s7446/known_8553h_diagnostic.png",
+      "current_path": "results\\experiments\\fno\\rollout\\rollout_20261129_162841_e8a08df2\\figures\\E6_5_s7446\\known_8553h_diagnostic.png",
+      "matches_index": true
+    },
+    {
+      "old_path": "results/experiments/rollout/rollout_20261129_162841_e8a08df2/figures/E6_5_s7446/profiles_asphalt.png",
+      "current_path": "results\\experiments\\fno\\rollout\\rollout_20261129_162841_e8a08df2\\figures\\E6_5_s7446\\profiles_asphalt.png",
+      "matches_index": true
+    },
+    {
+      "old_path": "results/experiments/rollout/rollout_20261129_162841_e8a08df2/figures/E6_5_s7446/profiles_full.png",
+      "current_path": "results\\experiments\\fno\\rollout\\rollout_20261129_162841_e8a08df2\\figures\\E6_5_s7446\\profiles_full.png",
+      "matches_index": true
+    },
+    {
+      "old_path": "results/experiments/rollout/rollout_20261129_162841_e8a08df2/figures/E6_5_s7446/temperature_first168.png",
+      "current_path": "results\\experiments\\fno\\rollout\\rollout_20261129_162841_e8a08df2\\figures\\E6_5_s7446\\temperature_first168.png",
+      "matches_index": true
+    },
+    {
+      "old_path": "results/experiments/rollout/rollout_20261129_162841_e8a08df2/figures/E6_5_s7446/temperature_first24.png",
+      "current_path": "results\\experiments\\fno\\rollout\\rollout_20261129_162841_e8a08df2\\figures\\E6_5_s7446\\temperature_first24.png",
+      "matches_index": true
+    },
+    {
+      "old_path": "results/experiments/rollout/rollout_20261129_162841_e8a08df2/figures/E6_5_s7446/temperature_full.png",
+      "current_path": "results\\experiments\\fno\\rollout\\rollout_20261129_162841_e8a08df2\\figures\\E6_5_s7446\\temperature_full.png",
+      "matches_index": true
+    },
+    {
+      "old_path": "results/experiments/rollout/rollout_20261129_162841_e8a08df2/figures/E6_6_s0/actual_initial_profile.png",
+      "current_path": "results\\experiments\\fno\\rollout\\rollout_20261129_162841_e8a08df2\\figures\\E6_6_s0\\actual_initial_profile.png",
+      "matches_index": true
+    },
+    {
+      "old_path": "results/experiments/rollout/rollout_20261129_162841_e8a08df2/figures/E6_6_s0/bottom_and_deep_drift.png",
+      "current_path": "results\\experiments\\fno\\rollout\\rollout_20261129_162841_e8a08df2\\figures\\E6_6_s0\\bottom_and_deep_drift.png",
+      "matches_index": true
+    },
+    {
+      "old_path": "results/experiments/rollout/rollout_20261129_162841_e8a08df2/figures/E6_6_s0/bottom_correction.png",
+      "current_path": "results\\experiments\\fno\\rollout\\rollout_20261129_162841_e8a08df2\\figures\\E6_6_s0\\bottom_correction.png",
+      "matches_index": true
+    },
+    {
+      "old_path": "results/experiments/rollout/rollout_20261129_162841_e8a08df2/figures/E6_6_s0/depth_rmse_scatter_asphalt.png",
+      "current_path": "results\\experiments\\fno\\rollout\\rollout_20261129_162841_e8a08df2\\figures\\E6_6_s0\\depth_rmse_scatter_asphalt.png",
+      "matches_index": true
+    },
+    {
+      "old_path": "results/experiments/rollout/rollout_20261129_162841_e8a08df2/figures/E6_6_s0/depth_rmse_scatter_full.png",
+      "current_path": "results\\experiments\\fno\\rollout\\rollout_20261129_162841_e8a08df2\\figures\\E6_6_s0\\depth_rmse_scatter_full.png",
+      "matches_index": true
+    },
+    {
+      "old_path": "results/experiments/rollout/rollout_20261129_162841_e8a08df2/figures/E6_6_s0/early_adjustment_profiles.png",
+      "current_path": "results\\experiments\\fno\\rollout\\rollout_20261129_162841_e8a08df2\\figures\\E6_6_s0\\early_adjustment_profiles.png",
+      "matches_index": true
+    },
+    {
+      "old_path": "results/experiments/rollout/rollout_20261129_162841_e8a08df2/figures/E6_6_s0/heatmap_asphalt_bottom_bc.png",
+      "current_path": "results\\experiments\\fno\\rollout\\rollout_20261129_162841_e8a08df2\\figures\\E6_6_s0\\heatmap_asphalt_bottom_bc.png",
+      "matches_index": true
+    },
+    {
+      "old_path": "results/experiments/rollout/rollout_20261129_162841_e8a08df2/figures/E6_6_s0/heatmap_asphalt_raw.png",
+      "current_path": "results\\experiments\\fno\\rollout\\rollout_20261129_162841_e8a08df2\\figures\\E6_6_s0\\heatmap_asphalt_raw.png",
+      "matches_index": true
+    },
+    {
+      "old_path": "results/experiments/rollout/rollout_20261129_162841_e8a08df2/figures/E6_6_s0/heatmap_full_bottom_bc.png",
+      "current_path": "results\\experiments\\fno\\rollout\\rollout_20261129_162841_e8a08df2\\figures\\E6_6_s0\\heatmap_full_bottom_bc.png",
+      "matches_index": true
+    },
+    {
+      "old_path": "results/experiments/rollout/rollout_20261129_162841_e8a08df2/figures/E6_6_s0/heatmap_full_raw.png",
+      "current_path": "results\\experiments\\fno\\rollout\\rollout_20261129_162841_e8a08df2\\figures\\E6_6_s0\\heatmap_full_raw.png",
+      "matches_index": true
+    },
+    {
+      "old_path": "results/experiments/rollout/rollout_20261129_162841_e8a08df2/figures/E6_6_s0/known_8553h_diagnostic.png",
+      "current_path": "results\\experiments\\fno\\rollout\\rollout_20261129_162841_e8a08df2\\figures\\E6_6_s0\\known_8553h_diagnostic.png",
+      "matches_index": true
+    },
+    {
+      "old_path": "results/experiments/rollout/rollout_20261129_162841_e8a08df2/figures/E6_6_s0/profiles_asphalt.png",
+      "current_path": "results\\experiments\\fno\\rollout\\rollout_20261129_162841_e8a08df2\\figures\\E6_6_s0\\profiles_asphalt.png",
+      "matches_index": true
+    },
+    {
+      "old_path": "results/experiments/rollout/rollout_20261129_162841_e8a08df2/figures/E6_6_s0/profiles_full.png",
+      "current_path": "results\\experiments\\fno\\rollout\\rollout_20261129_162841_e8a08df2\\figures\\E6_6_s0\\profiles_full.png",
+      "matches_index": true
+    },
+    {
+      "old_path": "results/experiments/rollout/rollout_20261129_162841_e8a08df2/figures/E6_6_s0/temperature_first168.png",
+      "current_path": "results\\experiments\\fno\\rollout\\rollout_20261129_162841_e8a08df2\\figures\\E6_6_s0\\temperature_first168.png",
+      "matches_index": true
+    },
+    {
+      "old_path": "results/experiments/rollout/rollout_20261129_162841_e8a08df2/figures/E6_6_s0/temperature_first24.png",
+      "current_path": "results\\experiments\\fno\\rollout\\rollout_20261129_162841_e8a08df2\\figures\\E6_6_s0\\temperature_first24.png",
+      "matches_index": true
+    },
+    {
+      "old_path": "results/experiments/rollout/rollout_20261129_162841_e8a08df2/figures/E6_6_s0/temperature_full.png",
+      "current_path": "results\\experiments\\fno\\rollout\\rollout_20261129_162841_e8a08df2\\figures\\E6_6_s0\\temperature_full.png",
+      "matches_index": true
+    },
+    {
+      "old_path": "results/experiments/rollout/rollout_20261129_162841_e8a08df2/figures/horizon_endpoint_comparison.png",
+      "current_path": "results\\experiments\\fno\\rollout\\rollout_20261129_162841_e8a08df2\\figures\\horizon_endpoint_comparison.png",
+      "matches_index": true
+    },
+    {
+      "old_path": "results/experiments/rollout/rollout_20261129_162841_e8a08df2/horizon_metrics.csv",
+      "current_path": "results\\experiments\\fno\\rollout\\rollout_20261129_162841_e8a08df2\\horizon_metrics.csv",
+      "matches_index": true
+    },
+    {
+      "old_path": "results/experiments/rollout/rollout_20261129_162841_e8a08df2/normalization.json",
+      "current_path": "results\\experiments\\fno\\rollout\\rollout_20261129_162841_e8a08df2\\normalization.json",
+      "matches_index": true
+    },
+    {
+      "old_path": "results/experiments/rollout/rollout_20261129_162841_e8a08df2/prediction_index.json",
+      "current_path": "results\\experiments\\fno\\rollout\\rollout_20261129_162841_e8a08df2\\prediction_index.json",
+      "matches_index": true
+    },
+    {
+      "old_path": "results/experiments/rollout/rollout_20261129_162841_e8a08df2/progress.jsonl",
+      "current_path": "results\\experiments\\fno\\rollout\\rollout_20261129_162841_e8a08df2\\progress.jsonl",
+      "matches_index": true
+    },
+    {
+      "old_path": "results/experiments/rollout/rollout_20261129_162841_e8a08df2/review_20261129/annual_failure_review.png",
+      "current_path": "results\\experiments\\fno\\rollout\\rollout_20261129_162841_e8a08df2\\review_20261129\\annual_failure_review.png",
+      "matches_index": true
+    },
+    {
+      "old_path": "results/experiments/rollout/rollout_20261129_162841_e8a08df2/review_20261129/horizon_review.png",
+      "current_path": "results\\experiments\\fno\\rollout\\rollout_20261129_162841_e8a08df2\\review_20261129\\horizon_review.png",
+      "matches_index": true
+    },
+    {
+      "old_path": "results/experiments/rollout/rollout_20261129_162841_e8a08df2/review_20261129/independent_review.json",
+      "current_path": "results\\experiments\\fno\\rollout\\rollout_20261129_162841_e8a08df2\\review_20261129\\independent_review.json",
+      "matches_index": true
+    },
+    {
+      "old_path": "results/experiments/rollout/rollout_20261129_162841_e8a08df2/review_20261129/independent_review.py",
+      "current_path": "results\\experiments\\fno\\rollout\\rollout_20261129_162841_e8a08df2\\review_20261129\\independent_review.py",
+      "matches_index": true
+    },
+    {
+      "old_path": "results/experiments/rollout/rollout_20261129_162841_e8a08df2/review_20261129/log_axes_update_20261130.json",
+      "current_path": "results\\experiments\\fno\\rollout\\rollout_20261129_162841_e8a08df2\\review_20261129\\log_axes_update_20261130.json",
+      "matches_index": true
+    },
+    {
+      "old_path": "results/experiments/rollout/rollout_20261129_162841_e8a08df2/review_20261129/replot_log_axes.py",
+      "current_path": "results\\experiments\\fno\\rollout\\rollout_20261129_162841_e8a08df2\\review_20261129\\replot_log_axes.py",
+      "matches_index": true
+    },
+    {
+      "old_path": "results/experiments/rollout/rollout_20261129_162841_e8a08df2/rollout_config.yaml",
+      "current_path": "results\\experiments\\fno\\rollout\\rollout_20261129_162841_e8a08df2\\rollout_config.yaml",
+      "matches_index": true
+    },
+    {
+      "old_path": "results/experiments/rollout/rollout_20261129_162841_e8a08df2/rollout_evaluation.json",
+      "current_path": "results\\experiments\\fno\\rollout\\rollout_20261129_162841_e8a08df2\\rollout_evaluation.json",
+      "matches_index": true
+    },
+    {
+      "old_path": "results/experiments/rollout/rollout_20261129_162841_e8a08df2/source_snapshot/src/rollout.py",
+      "current_path": "results\\experiments\\fno\\rollout\\rollout_20261129_162841_e8a08df2\\source_snapshot\\src\\rollout.py",
+      "matches_index": true
+    },
+    {
+      "old_path": "results/experiments/rollout/rollout_20261129_162841_e8a08df2/source_snapshot/src/rollout_metrics.py",
+      "current_path": "results\\experiments\\fno\\rollout\\rollout_20261129_162841_e8a08df2\\source_snapshot\\src\\rollout_metrics.py",
+      "matches_index": true
+    },
+    {
+      "old_path": "results/experiments/rollout/rollout_20261129_162841_e8a08df2/source_snapshot/src/rollout_plots.py",
+      "current_path": "results\\experiments\\fno\\rollout\\rollout_20261129_162841_e8a08df2\\source_snapshot\\src\\rollout_plots.py",
+      "matches_index": true
+    },
+    {
+      "old_path": "results/experiments/rollout/rollout_20261129_162841_e8a08df2/time_metrics.csv",
+      "current_path": "results\\experiments\\fno\\rollout\\rollout_20261129_162841_e8a08df2\\time_metrics.csv",
+      "matches_index": true
+    },
+    {
+      "old_path": "results/experiments/rollout/rollout_20261129_162841_e8a08df2/timing_report.json",
+      "current_path": "results\\experiments\\fno\\rollout\\rollout_20261129_162841_e8a08df2\\timing_report.json",
+      "matches_index": true
+    },
+    {
+      "old_path": "results/experiments/rollout/rollout_20261129_162841_e8a08df2/trajectory_metrics.csv",
+      "current_path": "results\\experiments\\fno\\rollout\\rollout_20261129_162841_e8a08df2\\trajectory_metrics.csv",
+      "matches_index": true
+    },
+    {
+      "old_path": "results/experiments/smoke_tests/overfit_20261128_173223_261459e9/history.csv",
+      "current_path": "results\\experiments\\fno\\smoke_tests\\overfit_20261128_173223_261459e9\\history.csv",
+      "matches_index": true
+    },
+    {
+      "old_path": "results/experiments/smoke_tests/overfit_20261128_173223_261459e9/history.json",
+      "current_path": "results\\experiments\\fno\\smoke_tests\\overfit_20261128_173223_261459e9\\history.json",
+      "matches_index": true
+    },
+    {
+      "old_path": "results/experiments/smoke_tests/overfit_20261128_173223_261459e9/initial_metrics.json",
+      "current_path": "results\\experiments\\fno\\smoke_tests\\overfit_20261128_173223_261459e9\\initial_metrics.json",
+      "matches_index": true
+    },
+    {
+      "old_path": "results/experiments/smoke_tests/overfit_20261128_173223_261459e9/learning_rate.png",
+      "current_path": "results\\experiments\\fno\\smoke_tests\\overfit_20261128_173223_261459e9\\learning_rate.png",
+      "matches_index": true
+    },
+    {
+      "old_path": "results/experiments/smoke_tests/overfit_20261128_173223_261459e9/loss.png",
+      "current_path": "results\\experiments\\fno\\smoke_tests\\overfit_20261128_173223_261459e9\\loss.png",
+      "matches_index": true
+    },
+    {
+      "old_path": "results/experiments/smoke_tests/overfit_20261128_173223_261459e9/normalization.json",
+      "current_path": "results\\experiments\\fno\\smoke_tests\\overfit_20261128_173223_261459e9\\normalization.json",
+      "matches_index": true
+    },
+    {
+      "old_path": "results/experiments/smoke_tests/overfit_20261128_173223_261459e9/rmse.png",
+      "current_path": "results\\experiments\\fno\\smoke_tests\\overfit_20261128_173223_261459e9\\rmse.png",
+      "matches_index": true
+    },
+    {
+      "old_path": "results/experiments/smoke_tests/overfit_20261128_173223_261459e9/run_config.json",
+      "current_path": "results\\experiments\\fno\\smoke_tests\\overfit_20261128_173223_261459e9\\run_config.json",
+      "matches_index": true
+    },
+    {
+      "old_path": "results/experiments/smoke_tests/overfit_20261128_173223_261459e9/summary.json",
+      "current_path": "results\\experiments\\fno\\smoke_tests\\overfit_20261128_173223_261459e9\\summary.json",
+      "matches_index": true
+    },
+    {
+      "old_path": "results/experiments/smoke_tests/smoke_20261128_173418_b8aeb8e8/history.csv",
+      "current_path": "results\\experiments\\fno\\smoke_tests\\smoke_20261128_173418_b8aeb8e8\\history.csv",
+      "matches_index": true
+    },
+    {
+      "old_path": "results/experiments/smoke_tests/smoke_20261128_173418_b8aeb8e8/history.json",
+      "current_path": "results\\experiments\\fno\\smoke_tests\\smoke_20261128_173418_b8aeb8e8\\history.json",
+      "matches_index": true
+    },
+    {
+      "old_path": "results/experiments/smoke_tests/smoke_20261128_173418_b8aeb8e8/learning_rate.png",
+      "current_path": "results\\experiments\\fno\\smoke_tests\\smoke_20261128_173418_b8aeb8e8\\learning_rate.png",
+      "matches_index": true
+    },
+    {
+      "old_path": "results/experiments/smoke_tests/smoke_20261128_173418_b8aeb8e8/loss.png",
+      "current_path": "results\\experiments\\fno\\smoke_tests\\smoke_20261128_173418_b8aeb8e8\\loss.png",
+      "matches_index": true
+    },
+    {
+      "old_path": "results/experiments/smoke_tests/smoke_20261128_173418_b8aeb8e8/normalization.json",
+      "current_path": "results\\experiments\\fno\\smoke_tests\\smoke_20261128_173418_b8aeb8e8\\normalization.json",
+      "matches_index": true
+    },
+    {
+      "old_path": "results/experiments/smoke_tests/smoke_20261128_173418_b8aeb8e8/rmse.png",
+      "current_path": "results\\experiments\\fno\\smoke_tests\\smoke_20261128_173418_b8aeb8e8\\rmse.png",
+      "matches_index": true
+    },
+    {
+      "old_path": "results/experiments/smoke_tests/smoke_20261128_173418_b8aeb8e8/run_config.json",
+      "current_path": "results\\experiments\\fno\\smoke_tests\\smoke_20261128_173418_b8aeb8e8\\run_config.json",
+      "matches_index": true
+    },
+    {
+      "old_path": "results/experiments/smoke_tests/smoke_20261128_173418_b8aeb8e8/summary.json",
+      "current_path": "results\\experiments\\fno\\smoke_tests\\smoke_20261128_173418_b8aeb8e8\\summary.json",
+      "matches_index": true
+    },
+    {
+      "old_path": "results/experiments/smoke_tests/smoke_20261128_173519_dc081e52/history.csv",
+      "current_path": "results\\experiments\\fno\\smoke_tests\\smoke_20261128_173519_dc081e52\\history.csv",
+      "matches_index": true
+    },
+    {
+      "old_path": "results/experiments/smoke_tests/smoke_20261128_173519_dc081e52/history.json",
+      "current_path": "results\\experiments\\fno\\smoke_tests\\smoke_20261128_173519_dc081e52\\history.json",
+      "matches_index": true
+    },
+    {
+      "old_path": "results/experiments/smoke_tests/smoke_20261128_173519_dc081e52/learning_rate.png",
+      "current_path": "results\\experiments\\fno\\smoke_tests\\smoke_20261128_173519_dc081e52\\learning_rate.png",
+      "matches_index": true
+    },
+    {
+      "old_path": "results/experiments/smoke_tests/smoke_20261128_173519_dc081e52/loss.png",
+      "current_path": "results\\experiments\\fno\\smoke_tests\\smoke_20261128_173519_dc081e52\\loss.png",
+      "matches_index": true
+    },
+    {
+      "old_path": "results/experiments/smoke_tests/smoke_20261128_173519_dc081e52/normalization.json",
+      "current_path": "results\\experiments\\fno\\smoke_tests\\smoke_20261128_173519_dc081e52\\normalization.json",
+      "matches_index": true
+    },
+    {
+      "old_path": "results/experiments/smoke_tests/smoke_20261128_173519_dc081e52/rmse.png",
+      "current_path": "results\\experiments\\fno\\smoke_tests\\smoke_20261128_173519_dc081e52\\rmse.png",
+      "matches_index": true
+    },
+    {
+      "old_path": "results/experiments/smoke_tests/smoke_20261128_173519_dc081e52/run_config.json",
+      "current_path": "results\\experiments\\fno\\smoke_tests\\smoke_20261128_173519_dc081e52\\run_config.json",
+      "matches_index": true
+    },
+    {
+      "old_path": "results/experiments/smoke_tests/smoke_20261128_173519_dc081e52/summary.json",
+      "current_path": "results\\experiments\\fno\\smoke_tests\\smoke_20261128_173519_dc081e52\\summary.json",
+      "matches_index": true
+    },
+    {
+      "old_path": "results/experiments/smoke_tests/smoke_20261129_141502_22bcf568/asphalt_rmse.png",
+      "current_path": "results\\experiments\\fno\\smoke_tests\\smoke_20261129_141502_22bcf568\\asphalt_rmse.png",
+      "matches_index": true
+    },
+    {
+      "old_path": "results/experiments/smoke_tests/smoke_20261129_141502_22bcf568/history.csv",
+      "current_path": "results\\experiments\\fno\\smoke_tests\\smoke_20261129_141502_22bcf568\\history.csv",
+      "matches_index": true
+    },
+    {
+      "old_path": "results/experiments/smoke_tests/smoke_20261129_141502_22bcf568/history.json",
+      "current_path": "results\\experiments\\fno\\smoke_tests\\smoke_20261129_141502_22bcf568\\history.json",
+      "matches_index": true
+    },
+    {
+      "old_path": "results/experiments/smoke_tests/smoke_20261129_141502_22bcf568/learning_rate.png",
+      "current_path": "results\\experiments\\fno\\smoke_tests\\smoke_20261129_141502_22bcf568\\learning_rate.png",
+      "matches_index": true
+    },
+    {
+      "old_path": "results/experiments/smoke_tests/smoke_20261129_141502_22bcf568/loss.png",
+      "current_path": "results\\experiments\\fno\\smoke_tests\\smoke_20261129_141502_22bcf568\\loss.png",
+      "matches_index": true
+    },
+    {
+      "old_path": "results/experiments/smoke_tests/smoke_20261129_141502_22bcf568/loss_log.png",
+      "current_path": "results\\experiments\\fno\\smoke_tests\\smoke_20261129_141502_22bcf568\\loss_log.png",
+      "matches_index": true
+    },
+    {
+      "old_path": "results/experiments/smoke_tests/smoke_20261129_141502_22bcf568/normalization.json",
+      "current_path": "results\\experiments\\fno\\smoke_tests\\smoke_20261129_141502_22bcf568\\normalization.json",
+      "matches_index": true
+    },
+    {
+      "old_path": "results/experiments/smoke_tests/smoke_20261129_141502_22bcf568/rmse.png",
+      "current_path": "results\\experiments\\fno\\smoke_tests\\smoke_20261129_141502_22bcf568\\rmse.png",
+      "matches_index": true
+    },
+    {
+      "old_path": "results/experiments/smoke_tests/smoke_20261129_141502_22bcf568/run_config.json",
+      "current_path": "results\\experiments\\fno\\smoke_tests\\smoke_20261129_141502_22bcf568\\run_config.json",
+      "matches_index": true
+    },
+    {
+      "old_path": "results/experiments/smoke_tests/smoke_20261129_141502_22bcf568/source_snapshot/configuration.yaml",
+      "current_path": "results\\experiments\\fno\\smoke_tests\\smoke_20261129_141502_22bcf568\\source_snapshot\\configuration.yaml",
+      "matches_index": true
+    },
+    {
+      "old_path": "results/experiments/smoke_tests/smoke_20261129_141502_22bcf568/source_snapshot/pyproject.toml",
+      "current_path": "results\\experiments\\fno\\smoke_tests\\smoke_20261129_141502_22bcf568\\source_snapshot\\pyproject.toml",
+      "matches_index": true
+    },
+    {
+      "old_path": "results/experiments/smoke_tests/smoke_20261129_141502_22bcf568/source_snapshot/src/dataset.py",
+      "current_path": "results\\experiments\\fno\\smoke_tests\\smoke_20261129_141502_22bcf568\\source_snapshot\\src\\dataset.py",
+      "matches_index": true
+    },
+    {
+      "old_path": "results/experiments/smoke_tests/smoke_20261129_141502_22bcf568/source_snapshot/src/evaluate.py",
+      "current_path": "results\\experiments\\fno\\smoke_tests\\smoke_20261129_141502_22bcf568\\source_snapshot\\src\\evaluate.py",
+      "matches_index": true
+    },
+    {
+      "old_path": "results/experiments/smoke_tests/smoke_20261129_141502_22bcf568/source_snapshot/src/fno_official.py",
+      "current_path": "results\\experiments\\fno\\smoke_tests\\smoke_20261129_141502_22bcf568\\source_snapshot\\src\\fno_official.py",
+      "matches_index": true
+    },
+    {
+      "old_path": "results/experiments/smoke_tests/smoke_20261129_141502_22bcf568/source_snapshot/src/losses.py",
+      "current_path": "results\\experiments\\fno\\smoke_tests\\smoke_20261129_141502_22bcf568\\source_snapshot\\src\\losses.py",
+      "matches_index": true
+    },
+    {
+      "old_path": "results/experiments/smoke_tests/smoke_20261129_141502_22bcf568/source_snapshot/src/normalization.py",
+      "current_path": "results\\experiments\\fno\\smoke_tests\\smoke_20261129_141502_22bcf568\\source_snapshot\\src\\normalization.py",
+      "matches_index": true
+    },
+    {
+      "old_path": "results/experiments/smoke_tests/smoke_20261129_141502_22bcf568/source_snapshot/src/preflight.py",
+      "current_path": "results\\experiments\\fno\\smoke_tests\\smoke_20261129_141502_22bcf568\\source_snapshot\\src\\preflight.py",
+      "matches_index": true
+    },
+    {
+      "old_path": "results/experiments/smoke_tests/smoke_20261129_141502_22bcf568/source_snapshot/src/train.py",
+      "current_path": "results\\experiments\\fno\\smoke_tests\\smoke_20261129_141502_22bcf568\\source_snapshot\\src\\train.py",
+      "matches_index": true
+    },
+    {
+      "old_path": "results/experiments/smoke_tests/smoke_20261129_141502_22bcf568/source_snapshot/uv.lock",
+      "current_path": "results\\experiments\\fno\\smoke_tests\\smoke_20261129_141502_22bcf568\\source_snapshot\\uv.lock",
+      "matches_index": true
+    },
+    {
+      "old_path": "results/experiments/smoke_tests/smoke_20261129_141502_22bcf568/source_snapshot_manifest.json",
+      "current_path": "results\\experiments\\fno\\smoke_tests\\smoke_20261129_141502_22bcf568\\source_snapshot_manifest.json",
+      "matches_index": true
+    },
+    {
+      "old_path": "results/experiments/smoke_tests/smoke_20261129_141502_22bcf568/summary.json",
+      "current_path": "results\\experiments\\fno\\smoke_tests\\smoke_20261129_141502_22bcf568\\summary.json",
+      "matches_index": true
+    }
+  ],
+  "two_year_run": "user deleted; no restoration or scientific acceptance claim",
+  "temporary_file_scan": "no .tmp/.temp/.bak/.log/.xml or __pycache__ found",
+  "manual_scientific_acceptance": "pending",
+  "checkpoints": {
+    "best.pt": {
+      "epoch": 92,
+      "checkpoint_signature_matches_run": true,
+      "strict_model_loading": true
+    },
+    "last.pt": {
+      "epoch": 100,
+      "checkpoint_signature_matches_run": true,
+      "strict_model_loading": true
+    }
+  },
+  "source_snapshot_checks": [
+    {
+      "path": "src\\train.py",
+      "raw_sha256_matches": false,
+      "lf_newlines_sha256_matches": true
+    },
+    {
+      "path": "src\\losses.py",
+      "raw_sha256_matches": false,
+      "lf_newlines_sha256_matches": true
+    },
+    {
+      "path": "src\\dataset.py",
+      "raw_sha256_matches": false,
+      "lf_newlines_sha256_matches": true
+    },
+    {
+      "path": "src\\normalization.py",
+      "raw_sha256_matches": false,
+      "lf_newlines_sha256_matches": true
+    },
+    {
+      "path": "src\\fno_official.py",
+      "raw_sha256_matches": false,
+      "lf_newlines_sha256_matches": true
+    },
+    {
+      "path": "src\\evaluate.py",
+      "raw_sha256_matches": false,
+      "lf_newlines_sha256_matches": true
+    },
+    {
+      "path": "src\\preflight.py",
+      "raw_sha256_matches": false,
+      "lf_newlines_sha256_matches": true
+    }
+  ],
+  "current_shared_entry": {
+    "status": "blocked_by_preexisting_signature_schema_difference",
+    "training_difference": {
+      "lambda_pde": {
+        "historical": "absent",
+        "current": 0.0
+      }
+    },
+    "other_differences": [
+      "code_sha256",
+      "gpu_name"
+    ],
+    "scope": "read-only load_context attempted; strict weight loading separately passed; no forward prediction or historical files changed"
+  },
+  "snapshot_limitation": "7 Python snapshot files match their signed SHA-256 only after CRLF -> LF in memory. Files unchanged. git blob match is not raw-byte identity with original training environment."
+}

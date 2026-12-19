@@ -1,5 +1,16 @@
 # 数据管理
 
+## 数据版本
+
+| 入口 | 存储与范围 |
+|---|---|
+| [一年](../experiments/datasets/weihai_1y.yaml) | dataset_512.npz，(8762, 512)，0…8761 h |
+| [连续 20 年](../experiments/datasets/weihai_20y.yaml) | [manifest.json](processed/weihai-20a/raw20a_20261219_152846_87cf689c/manifest.json) 绑定 reference_deg_c.npy 与 coordinates_weather.npz，(175201, 512)，0…175200 h |
+
+新清单从既有验证报告和两年元信息生成，保留原报告哈希、原文件哈希与现有数组哈希。只增加说明文件，不重复写温度数组。新训练不依赖旧递推目录。weihai-two-year 目录是历史训练的划分及统计量，保留供历史追溯。输入轴、单位、方法限制和时间边界见[统一指南](../docs/configured_experiments.md)。
+
+## 原一年数据说明
+
 - `raw/`：原始 COMSOL 温度场导出与原始气象数据，只读输入。
 - `interim/`：可复现生成的中间文件。
 - `processed/`：处理后用于分析或后续建模的数据集。

@@ -292,7 +292,7 @@ def test_official_model_checkpoint_safe_roundtrip_and_mismatch(tmp_path):
 
 
 def test_baseline_configuration():
-    c = TrainConfig.load('experiments/fno_baseline.yaml')
+    c = TrainConfig()
     assert c.epochs == 100 and c.device == 'cuda' and c.lambda_asphalt == 1
     assert c.n_modes == (32,) and c.residual_prediction and c.positional_embedding is None
     with pytest.raises(ValueError):

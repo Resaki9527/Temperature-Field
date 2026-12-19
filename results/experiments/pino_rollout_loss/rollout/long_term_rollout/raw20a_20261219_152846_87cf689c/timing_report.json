@@ -1,0 +1,18 @@
+{
+  "gpu": "NVIDIA GeForce RTX 3060",
+  "model_state_load_h2d_seconds": 0.0787553999980446,
+  "rollout_wall_seconds": 401.2196302000084,
+  "model_forward_seconds": 364.35429556184994,
+  "mean_step_forward_seconds": 0.0020796478057183215,
+  "peak_allocated_bytes": 38738944,
+  "peak_reserved_bytes": 60817408,
+  "chunk_steps": 720,
+  "chunk_initialization": "previous prediction only",
+  "warmup_per_chunk": 1,
+  "COMSOL_solver_time": null,
+  "preprocessing_seconds": 83.8861060999916,
+  "analysis_and_save_seconds": 51.134287299995776,
+  "COMSOL_speedup": null,
+  "reason": "no actual COMSOL elapsed time record supplied",
+  "standalone_model_construct_load_h2d_seconds": 0.13151479998487048
+}

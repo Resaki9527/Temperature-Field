@@ -1,0 +1,10 @@
+{
+  "annual_global_rmse_slope_k_per_year": 0.03751521303218242,
+  "last5_year_global_rmse_range_k": [
+    3.2258072673313047,
+    3.7919390145183276
+  ],
+  "last5_year_global_rmse_slope_k_per_year": 0.07487490311219085,
+  "hourly_rmse_lag8760_correlation": 0.8932247071853321,
+  "interpretation": "descriptive statistics; annual forcing differs; no universal boundedness or engineering acceptance proof"
+}

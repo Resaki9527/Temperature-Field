@@ -1,5 +1,9 @@
 # FNO损失、评价指标与训练机制
 
+旧固定方案及命令已退役，本文保留相应数学方法和历史验证范围。当前执行方式见[统一实验指南](configured_experiments.md)。
+
+> 这里保留原基线的接口及适用范围。新增的连续 20 年数据、两阶段 PINO、分块递推与独立评价见[统一实验指南](configured_experiments.md)。
+
 ## 范围、接口与依据
 
 损失和训练方案来自本阶段用户要求。保留第一阶段的归一化、通道、顺序划分和第二阶段FNO配置：输入 `(B,8,N)`，模型输出 `(B,1,N)` 为下一时刻**标准化绝对温度**，残差已经在 `OfficialFNO1d.forward` 内完成。`src/train.py` 直接比较模型输出与Dataset的target，不再次添加当前温度。
@@ -73,11 +77,11 @@ L=L_g+\lambda_aL_a.
 4. 验证阶段model.eval和torch.no_grad，不进行梯度或参数更新，累计全Epoch验证指标。
 5. 更新最佳值、调度器、Early Stopping；保存完整边界Checkpoint、CSV/JSON/TensorBoard，最后绘图与总结。无测试集评价。
 
-基准配置见 `experiments/fno_baseline.yaml`，100 Epoch仅为未来暂定配置；本次只运行smoke和overfit。程序不会自行搜索参数。
+旧固定训练配置已退役，当前训练方案见[统一指南](configured_experiments.md)。历史基线设为100 Epoch。程序不会自行搜索参数。
 
 ## 实验输出及恢复
 
-每次新建 `results/experiments/smoke_tests/<mode>_<timestamp>_<uuid>/`；未来显式train模式写formal子目录。既有实验不复用、不清空。输出包括run_config.json、normalization.json、history.csv/json、best.pt、last.pt、summary.json、loss.png、rmse.png、learning_rate.png、tensorboard目录，overfit另有initial_metrics.json。
+每次新建 `results/experiments/fno/smoke_tests/<mode>_<timestamp>_<uuid>/`；未来显式train模式写formal子目录。既有实验不复用、不清空。输出包括run_config.json、normalization.json、history.csv/json、best.pt、last.pt、summary.json、loss.png、rmse.png、learning_rate.png、tensorboard目录，overfit另有initial_metrics.json。
 
 run_config记录实际配置、模型配置、模式、训练子集索引、数据/代码/归一化签名、来源哈希、Git提交和未提交状态、依赖版本。summary记录GPU型号、PyTorch峰值allocated/reserved显存、Epoch训练耗时和会话墙钟耗时；峰值显存不包含所有CUDA驱动/其他进程占用，不应与nvidia-smi总占用混同。
 
@@ -91,22 +95,7 @@ Checkpoint保存模型张量、AdamW状态、调度器、已完成Epoch、最佳
 
 ## 命令
 
-```powershell
-uv sync --locked
-uv run --locked pytest
-
-# 固定8组训练样本，最多200次更新；非独立验证成绩
-uv run --locked python -m src.train --config experiments/fno_baseline.yaml --mode overfit --overfit-samples 8 --epochs 200
-
-# 只运行1 Epoch完整训练/验证流程
-uv run --locked python -m src.train --config experiments/fno_baseline.yaml --mode smoke --epochs 1
-
-# 从上一条生成的last.pt恢复到第2 Epoch（路径替换为实际实验目录）
-uv run --locked python -m src.train --config experiments/fno_baseline.yaml --mode smoke --epochs 2 --resume results/experiments/smoke_tests/实际目录/last.pt
-
-# 查看指定实验的事件日志
-uv run --locked tensorboard --logdir results/experiments/smoke_tests
-```
+相关旧命令已退役，当前操作见[统一实验指南](configured_experiments.md)。
 
 默认CLI模式就是smoke、2 Epoch。CPU需显式 `--device cpu`。模型/数据维度约定固定，λa、优化参数等可在配置文件显式修改并记录。不要将overfit探针、2 Epoch检查或单年连续时间划分的结果推广为泛化能力。
 

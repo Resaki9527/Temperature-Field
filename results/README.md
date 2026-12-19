@@ -1,9 +1,37 @@
 # 实验结果与用途索引
 
+## 当前目录与清理状态
+
+| 目录 | 内容 |
+|---|---|
+| [experiments/fno](experiments/fno/README.md) | 一年残差 FNO 正式训练、单步评价、短程及自主递推 |
+| [experiments/pino_absolute](experiments/pino_absolute/README.md) | 一年绝对场 PINO、冻结评价及预测验收复查 |
+| [experiments/pino_rollout_loss](experiments/pino_rollout_loss/README.md) | 24 h 窗口微调、单步评价、一年及20年自主递推 |
+| [benchmark](benchmark/README.md) | 解析热传导独立基准 |
+| [metrics](metrics/README.md) | 数据、方法核查和详细结果报告 |
+
+FNO 移动后的245个已跟踪文件与 Git 索引内容一致，best/last 原 SHA-256 一致。[位置核对记录](metrics/fno_relocation_20261219.json)保留检查范围。原配置、权重和报告未回写。
+
+当前扫描未发现 .tmp、.temp、.bak、.log、.xml 或 Python 缓存。短程运行、未完成实验和 TensorBoard 日志保留。旧 FNO 权重可严格加载，现行共享入口仍因历史签名字段差异拒绝完整验签；7个源码快照还存在 CRLF 与原 LF 的字节差异，详见 FNO 子索引，不能把文件移动核对解释为现行入口已恢复。
+
+## 两年训练记录
+
+用户已删除旧两年训练运行，后续[从头训练](../docs/configured_experiments.md)。此前索引曾记录第 19 轮及续训第 81 轮中断、最佳第 74 轮，当前目录不再提供这些文件，未重新核对或恢复。第二阶段及冻结评价没有完成证据，不能视为完成实验或科研验收。
+
+## 第九阶段 20年自主递推输入检查（2026-12-19）
+
+- **完整20年raw已完成**。[raw20a_20261219_152846_87cf689c报告](experiments/pino_rollout_loss/rollout/long_term_rollout/raw20a_20261219_152846_87cf689c/REPORT.md)使用第八阶段微调Epoch9 best及其原归一化，用户确认时间设置、气象映射、物性边界一致和连续求解，每8760 h分年。初值仅用一次真实场，175200步均有限。全场RMSE/MAE/Bias为3.520645/2.093180/+1.795908 K，面层为1.731719/1.156573/+0.906903 K。第一年全场RMSE0.901696 K，随后年度约3.2–3.8 K周期波动，路基暖偏差持续，不能认定科研或工程精度通过。底温12.55846–15.40661℃，未做硬修正。
+- 该完整运行保留89,702,400个全场误差的全部定量评价、20个年度及累计指标、16幅图和压缩预测归档。RTX3060递推墙钟401.220 s、平均纯前向2.080 ms/步、峰值分配36.94 MiB，预处理83.886 s，评价/保存51.134 s。无COMSOL计时记录，不报告加速比。51项相关测试通过，独立重算差异最大1.78e-15 K，原始文件及模型哈希不变。预测科研人工验收待进行，未训练或调参。
+
+- [先前输入检查input_audit_20261219_152124_a9548420](experiments/pino_rollout_loss/rollout/long_term_rollout/input_audit_20261219_152124_a9548420/REPORT.md)记录当时发现的67680处重复时间标签及阻塞状态。后续用户明确确认原时间设置为range(0,1,175200) h、气象映射、材料边界和连续求解，按8760 h分年；在新的raw20a运行中保留舍入标签并使用已确认时间向量。原检查证据保留，不回写成成功预测。
+- 第八阶段正式运行train_20261219_124704_e5cba374已实际29轮早停，验证递推最佳Epoch9，完整签名匹配、权重严格加载通过。第九阶段使用该已冻结模型，历史训练状态文件未改写。
+
 ## 第八阶段 24 h Rollout Loss（2026-12-19）
 
 - [smoke_20261219_123407_5f4d6636](experiments/pino_rollout_loss/smoke_tests/smoke_20261219_123407_5f4d6636/) 从第七阶段Epoch94初始化，沿用原数据与归一化。RTX 3060，32个训练窗口、16个验证窗口、batch 16、权重0.2、完整反传24步，2轮完成。峰值分配1585.93 MiB。首个训练窗口加权递推梯度范数为首步的5.75倍。验证24 h全场RMSE从父模型0.09085 K升到微调第1轮best的0.25397 K、第2轮last的0.38238 K。独立复算一致，窗口高度重叠，未验证长期改善。
-- [实现与核查报告](experiments/pino_rollout_loss/implementation_report.md)记录224项自动测试、历史模型复现检查、正式微调和评价命令。尚未执行正式训练、测试集或全年评价，人工科研验收待进行。
+- [实现与核查报告](experiments/pino_rollout_loss/implementation_report.md)记录224项自动测试、历史模型复现检查、正式微调和评价命令。该实现报告生成时尚未执行正式训练，后续状态见下方补记，人工科研验收待进行。
+
+- [正式微调 train_20261219_124704_e5cba374](experiments/pino_rollout_loss/formal/train_20261219_124704_e5cba374/summary.json)实际29轮早停，最佳第9轮。其冻结模型用于上述20年递推。[分类索引](experiments/pino_rollout_loss/README.md)列出已有运行及评价范围。
 
 ## 第七阶段：PINO与直接绝对温度（2026-12-17）
 
@@ -16,9 +44,9 @@
 - 该运行[最终后检查](experiments/pino_absolute/smoke_tests/smoke_20261217_183607_fc725852/postchecks/check_20261217_183809_a4448208/verification.json)：严格best加载、同16样本单步及0 h真实初值8步raw自主递推完成；无NaN/Inf，8步RMSE=3.48363 K。保存逐步温度、RMSE/MAE/最大误差；这只是短程流程检查，未执行1315步或全年递推。早期postchecks根目录证据保留，最终check子目录补齐逐步MAE/最大误差。COMSOL内部时间设置及“明显发散”阈值待确认；不声称长期稳定性改善或人工验收通过。
 
 - **2026-12-17 新工位运行接管：PASS（推理）**。94项迁移文件大小/SHA256一致，445项历史数据与结果未变；原203项及一次性迁移37项测试全部通过，无失败或跳过。原生产加载、正式best/last加载、完整1315组单步评价及原始/底部约束各4步递推通过，预测均有限；单步RMSE 0.01509717 K温差。本次是迁移运行检查，不是新训练、全年稳定性验证或科研人工验收；跨GPU恢复训练仍需另行审核。
-- **运行依赖与清理**：保留[src/migration.py](../src/migration.py)及[显式兼容配置](../experiments/migration_20261217.json)；生产入口继续使用`--migration-config experiments/migration_20261217.json`。按用户要求清理本次详细迁移报告、验收/备份目录、临时评价和递推输出、一次性迁移测试及根manifest.csv；简要验收证据保留在兼容配置中。原有科研数据、正式权重、历史实验、tests/和.gitignore规则不受清理影响。
+- **运行依赖与清理**：保留[src/migration.py](../src/migration.py)及[显式兼容配置](../experiments/migration/migration_20261217.json)；生产入口继续使用`--migration-config experiments/migration/migration_20261217.json`。按用户要求清理本次详细迁移报告、验收/备份目录、临时评价和递推输出、一次性迁移测试及根manifest.csv；简要验收证据保留在兼容配置中。原有科研数据、正式权重、历史实验、tests/和.gitignore规则不受清理影响。
 
-最后核对：2026-12-08。这里按实际运行目录记录“做了什么、为什么做、结果如何、去哪里看”，日期/随机后缀用于区分运行，不代表研究目的。后续新增、完成或分析实验时同步维护本页；不依靠文件夹名称猜测实验内容。
+目录与来源记录核对于2026-12-19。这里按实际运行目录记录“做了什么、为什么做、结果如何、去哪里看”，日期/随机后缀用于区分运行，不代表研究目的。后续新增、完成或分析实验时同步维护本页；不依靠文件夹名称猜测实验内容。
 
 ## 优先查看
 
@@ -31,9 +59,9 @@
 
 | 位置 | 内容 |
 | --- | --- |
-| experiments/formal/ | 正式路面训练：配置/统计、best/last、CSV/JSON、TensorBoard、源码快照及评价 |
-| experiments/smoke_tests/ | 固定子集、短程及恢复检查；保留成功/失败证据和已有权重 |
-| experiments/rollout/ | 自主递推各次独立运行；suite=smoke仅短程检查，test/year/all才是正式请求实验 |
+| experiments/fno/formal/ | 正式路面训练：配置/统计、best/last、CSV/JSON、TensorBoard、源码快照及评价 |
+| experiments/fno/smoke_tests/ | 固定子集、短程及恢复检查；保留成功/失败证据和已有权重 |
+| experiments/fno/rollout/ | 自主递推各次独立运行；suite=smoke仅短程检查，test/year/all才是正式请求实验 |
 | benchmark/ | 独立无量纲解析热传导数据、训练和冻结评价 |
 | metrics/ | 具体数据实例的预处理、验收、归一化与评价报告 |
 | metrics/archive/ | 已完成前置验收、精简测试报告、路径迁移及旧文档 |
@@ -46,10 +74,10 @@
 
 | 运行目录 | 做了什么 / 为什么做 | 已记录结果及与其他运行的区别 |
 | --- | --- | --- |
-| [overfit_20261128_173223_261459e9](experiments/smoke_tests/overfit_20261128_173223_261459e9/) | 固定训练目标1～8 h的8组样本，过拟合200轮，检查模型和优化器能否拟合小样本 | 完成；小样本诊断，不是泛化精度验证 |
-| [smoke_20261128_173418_b8aeb8e8](experiments/smoke_tests/smoke_20261128_173418_b8aeb8e8/) | 原完整训练/验证划分跑1轮，检查真实数据、CUDA、验证、Checkpoint及日志 | 完成；是下面恢复实验的起点 |
-| [smoke_20261128_173519_dc081e52](experiments/smoke_tests/smoke_20261128_173519_dc081e52/) | 从上一目录last.pt恢复，继续到累计第2轮 | 完成；本次只追加1轮，用于检查恢复状态，不是另一个独立2轮基准 |
-| [smoke_20261129_141502_22bcf568](experiments/smoke_tests/smoke_20261129_141502_22bcf568/) | 第五阶段正式训练前，对通用训练接口及新增记录功能做1轮路面回归检查 | 完成；验证全场RMSE约0.05987 K温差，检查第四阶段接口调整没有破坏路面流程 |
+| [overfit_20261128_173223_261459e9](experiments/fno/smoke_tests/overfit_20261128_173223_261459e9/) | 固定训练目标1～8 h的8组样本，过拟合200轮，检查模型和优化器能否拟合小样本 | 完成；小样本诊断，不是泛化精度验证 |
+| [smoke_20261128_173418_b8aeb8e8](experiments/fno/smoke_tests/smoke_20261128_173418_b8aeb8e8/) | 原完整训练/验证划分跑1轮，检查真实数据、CUDA、验证、Checkpoint及日志 | 完成；是下面恢复实验的起点 |
+| [smoke_20261128_173519_dc081e52](experiments/fno/smoke_tests/smoke_20261128_173519_dc081e52/) | 从上一目录last.pt恢复，继续到累计第2轮 | 完成；本次只追加1轮，用于检查恢复状态，不是另一个独立2轮基准 |
+| [smoke_20261129_141502_22bcf568](experiments/fno/smoke_tests/smoke_20261129_141502_22bcf568/) | 第五阶段正式训练前，对通用训练接口及新增记录功能做1轮路面回归检查 | 完成；验证全场RMSE约0.05987 K温差，检查第四阶段接口调整没有破坏路面流程 |
 
 细节见[第三阶段训练验证](metrics/weihai_fno_training_validation.md)及[第五阶段准备检查](metrics/weihai_fno_stage5_validation.md)。这里的Epoch数量以实际summary为准；Loss在标准化空间计算，不标为℃。
 
@@ -71,8 +99,8 @@
 
 | 运行目录 | 做了什么 / 为什么做 | 已记录结果及局限 |
 | --- | --- | --- |
-| [train_20261129_142000_d8241922](experiments/formal/train_20261129_142000_d8241922/) | 威海一年数据、512深度节点、8通道残差FNO，固定连续时间划分，正式训练最多100轮 | 实际完成100轮，最佳第92轮，验证总Loss约4.77248e-5；本目录是后续第六阶段冻结模型来源 |
-| [single_step_20261129_150600_5dd27475](experiments/formal/train_20261129_142000_d8241922/evaluation/single_step_20261129_150600_5dd27475/) | 冻结best.pt，评价1315组测试时间对；每次输入COMSOL真实当前场（Teacher Forcing），并比较单步持续性基线 | 全场/沥青/路表RMSE约0.01510/0.05543/0.06957 K温差，最大绝对误差约0.62388 K；不是自主递推结果 |
+| [train_20261129_142000_d8241922](experiments/fno/formal/train_20261129_142000_d8241922/) | 威海一年数据、512深度节点、8通道残差FNO，固定连续时间划分，正式训练最多100轮 | 实际完成100轮，最佳第92轮，验证总Loss约4.77248e-5；本目录是后续第六阶段冻结模型来源 |
+| [single_step_20261129_150600_5dd27475](experiments/fno/formal/train_20261129_142000_d8241922/evaluation/single_step_20261129_150600_5dd27475/) | 冻结best.pt，评价1315组测试时间对；每次输入COMSOL真实当前场（Teacher Forcing），并比较单步持续性基线 | 全场/沥青/路表RMSE约0.01510/0.05543/0.06957 K温差，最大绝对误差约0.62388 K；不是自主递推结果 |
 
 训练summary中的`test_set_evaluated=false`记录训练结束时状态，后续评价另存，不回写历史。实际指标、图表和效率口径见[正式单步评价报告](metrics/weihai_fno_formal_evaluation.md)。
 
@@ -82,9 +110,9 @@
 
 | 运行目录 | 做了什么 / 为什么做 | 已记录结果及与其他运行的区别 |
 | --- | --- | --- |
-| [rollout_20261129_161650_096ff930](experiments/rollout/rollout_20261129_161650_096ff930/) | 开发期从7446 h出发，原始/底部约束各递推4步，检查防真值泄露、保存、指标和绘图 | 两组4步完成；最早绘图选点版本，不能当作正式长期实验 |
-| [rollout_20261129_162429_42950126](experiments/rollout/rollout_20261129_162429_42950126/) | 修正“沥青底部”代表点为源掩码内最深节点0.175656 m后，再做4步检查 | 两组4步完成；预测数组与上一运行逐项相同，修正的是图表/日内诊断代表点；作为最终开发短程证据 |
-| [rollout_20261129_162841_e8a08df2](experiments/rollout/rollout_20261129_162841_e8a08df2/) | 用户独立执行all：预定多起点测试、完整1315步测试、全年演示，以及同窗口底部约束配对 | 44条模型轨迹中，测试区间42条完成；全年原始组5026 h首次NaN、BC组5039 h首次NaN。状态为completed_with_nonfinite_cases，不是成功完成全年 |
+| [rollout_20261129_161650_096ff930](experiments/fno/rollout/rollout_20261129_161650_096ff930/) | 开发期从7446 h出发，原始/底部约束各递推4步，检查防真值泄露、保存、指标和绘图 | 两组4步完成；最早绘图选点版本，不能当作正式长期实验 |
+| [rollout_20261129_162429_42950126](experiments/fno/rollout/rollout_20261129_162429_42950126/) | 修正“沥青底部”代表点为源掩码内最深节点0.175656 m后，再做4步检查 | 两组4步完成；预测数组与上一运行逐项相同，修正的是图表/日内诊断代表点；作为最终开发短程证据 |
+| [rollout_20261129_162841_e8a08df2](experiments/fno/rollout/rollout_20261129_162841_e8a08df2/) | 用户独立执行all：预定多起点测试、完整1315步测试、全年演示，以及同窗口底部约束配对 | 44条模型轨迹中，测试区间42条完成；全年原始组5026 h首次NaN、BC组5039 h首次NaN。状态为completed_with_nonfinite_cases，不是成功完成全年 |
 
 正式运行中的实验编号：
 
@@ -99,8 +127,8 @@
 
 - [开发检查报告](metrics/weihai_fno_rollout_preparation.md)：合成测试和4步检查，不是正式长时结果。
 - [正式递推结果分析](metrics/weihai_fno_rollout_evaluation.md)：误差累积、深部漂移、昼夜特征、8553 h工况、发散和实测计时。
-- [独立复核](experiments/rollout/rollout_20261129_162841_e8a08df2/review_20261129/independent_review.json)：不运行模型，从保存数组核算4263项误差统计。
-- [2026-11-30显示更新记录](experiments/rollout/rollout_20261129_162841_e8a08df2/review_20261129/log_axes_update_20261130.json)：按用户要求覆盖10张发散相关PNG，改为对数/对称对数显示；预测及统计不变。旧审计的图片哈希代表更新前版本，新记录关联前后哈希。
+- [独立复核](experiments/fno/rollout/rollout_20261129_162841_e8a08df2/review_20261129/independent_review.json)：不运行模型，从保存数组核算4263项误差统计。
+- [2026-11-30显示更新记录](experiments/fno/rollout/rollout_20261129_162841_e8a08df2/review_20261129/log_axes_update_20261130.json)：按用户要求覆盖10张发散相关PNG，改为对数/对称对数显示；预测及统计不变。旧审计的图片哈希代表更新前版本，新记录关联前后哈希。
 
 ## 保存及维护约定
 
@@ -108,7 +136,7 @@
 
 用户在独立终端运行期间不持续轮询；收到完成通知后一次性核对结果并更新。自动化测试、数值核查、训练完成和人工科研验收分别记录，不把局部检查推广为整体验收。
 
-正式路面实验已迁入`experiments/formal/train_20261129_142000_d8241922/`，已有单步评价在其evaluation子目录；模型best/last及预测NPZ均保留。原results/fno/smoke_tests已合并到experiments/smoke_tests；旧preflight报告移到metrics/archive/preflight。原results/fno空目录已移除。
+FNO 一年训练及相关短程、递推目录的现位置为 experiments/fno/，详见其[分类索引](experiments/fno/README.md)。PINO 与窗口微调分别保留在 pino_absolute、pino_rollout_loss 下。
 
 JSON、Checkpoint和科学报告中的旧路径记录原生成位置，不回写历史数据或哈希；请使用本索引/通用文档的现行路径，旧路径可按`metrics/archive/organization_20261129/manifest.json`查找。
 

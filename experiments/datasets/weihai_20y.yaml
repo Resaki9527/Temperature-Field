@@ -1,0 +1,4 @@
+path: data/processed/weihai-20a/raw20a_20261219_152846_87cf689c/manifest.json
+sha256: 6dffcccaa7086343ce5b1a2d863fa8590e4a929eeb0f503260d0f3b16dbe6f90
+time_nodes: 175201
+structure: experiments/structures/weihai.yaml

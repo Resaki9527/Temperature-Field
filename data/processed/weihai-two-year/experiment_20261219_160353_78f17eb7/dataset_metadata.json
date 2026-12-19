@@ -1,0 +1,58 @@
+{
+  "source_run": "results\\experiments\\pino_rollout_loss\\rollout\\long_term_rollout\\raw20a_20261219_152846_87cf689c",
+  "source_validation_sha256": "5c64b3b04808664b70674f310d9618e0ed672751c79fcc00c78489adc02b16ff",
+  "source_hashes": {
+    "data\\processed\\weihai-20a\\raw20a_20261219_152846_87cf689c\\reference_deg_c.npy": "5249adab2cabef4055a70a99d81a97ded0f3e3f70811f7d472233ddefcf45871",
+    "data\\processed\\weihai-20a\\raw20a_20261219_152846_87cf689c\\coordinates_weather.npz": "f822e6e2e7bc29ff07d662a0984027c3c840422340bf47232877c65a5897daec"
+  },
+  "raw_sources": {
+    "Air-Temperature.txt": {
+      "path": "data\\raw\\weihai-20a\\Air-Temperature.txt",
+      "sha256": "28c65e0d53dd391a7249c8f42f9c62a8a00dc6e84806cef0cf81887b3b472491",
+      "bytes": 2820251
+    },
+    "Solar-Radiation.txt": {
+      "path": "data\\raw\\weihai-20a\\Solar-Radiation.txt",
+      "sha256": "7909affb46d0ea225e69b8af7d86fd387f1c02f4c835c8ae0a9724acc1378881",
+      "bytes": 2724104
+    },
+    "Temperature_Field-Export.txt": {
+      "path": "data\\raw\\weihai-20a\\Temperature_Field-Export.txt",
+      "sha256": "4ab92bac772529d3af0a6319126b1c78817bd9d224562feae83982df88a8f476",
+      "bytes": 6745309046
+    },
+    "Wind-Speed.txt": {
+      "path": "data\\raw\\weihai-20a\\Wind-Speed.txt",
+      "sha256": "d66be50195d2929cd9f880d3bfd47e157392e88c6da89a75f28591b88940b2c5",
+      "bytes": 3562109
+    }
+  },
+  "time_unit": "h",
+  "temperature_unit": "degC",
+  "depth_unit": "m",
+  "year_h": 8760,
+  "splits": {
+    "train": [
+      1,
+      17520,
+      17520
+    ],
+    "val": [
+      17521,
+      26280,
+      8760
+    ],
+    "test": [
+      26281,
+      175200,
+      148920
+    ]
+  },
+  "fit_nodes_h": [
+    0,
+    17520
+  ],
+  "cross_year_windows": true,
+  "future_truth_feedback": false,
+  "user_time_confirmation": "2026-12-19 range(0,1,175200) hours; stored rounded tags preserved"
+}

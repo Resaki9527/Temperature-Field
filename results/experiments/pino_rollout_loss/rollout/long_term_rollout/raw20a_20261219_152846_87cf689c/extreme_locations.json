@@ -1,0 +1,13 @@
+{
+  "max_error_location": {
+    "time_h": 159212,
+    "depth_m": 1.4198825831702544,
+    "reference_deg_c": 11.447350771645375,
+    "prediction_deg_c": 26.11998566413694,
+    "error_k": 14.672634892491565
+  },
+  "bottom_temperature_range_deg_c": [
+    12.55845877235653,
+    15.406613200901418
+  ]
+}

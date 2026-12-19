@@ -1,2 +1,4 @@
 # Python源码保持LF，避免Windows检出改变科研代码字节哈希。
 *.py text eol=lf
+# 数据清单按文件字节校验，保持 LF。
+data/processed/**/manifest.json text eol=lf

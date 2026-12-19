@@ -1,0 +1,5 @@
+# 当前已确认的固定结构。变结构须先审核材料、边界、PDE与深度归一化。
+layers: [SMA, AC, base, subbase, subgrade]
+boundaries_m: [0, 0.04, 0.18, 0.54, 0.74, 3.74]
+bottom_deg_c: 13.0
+nodes: 512

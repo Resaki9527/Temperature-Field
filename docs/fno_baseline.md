@@ -1,5 +1,9 @@
 # 固定结构温度场FNO训练与评价流程
 
+旧固定方案及命令已退役，本文保留相应数学方法和历史验证范围。当前执行方式见[统一实验指南](configured_experiments.md)。
+
+> 这里保留原基线的接口及适用范围。新增的连续 20 年数据、两阶段 PINO、分块递推与独立评价见[统一实验指南](configured_experiments.md)。
+
 本说明按任务组织训练前验收、训练、恢复和独立评价流程。当前配置与数值示例来自威海固定结构数据；名称通用不意味着已有Dataset支持任意城市、时间长度或材料结构。更换数据实例必须重新核对来源、单位、时间映射、划分和训练统计量，不得只改文件名。
 
 现有实例已完成100轮训练及冻结最佳模型的单步评价，结果见results/metrics/weihai_fno_formal_evaluation.md。新实验仍由用户独立启动，Codex不启动或轮询长期训练；人工科研验收状态单独记录。
@@ -20,7 +24,7 @@
 
 ## 配置、损失与日志
 
-配置为`experiments/fno_baseline.yaml`：32 n_modes、hidden64、4层、8→1通道、GELU、自动位置嵌入关闭、domain_padding=None、外部残差开启、float32/CUDA。官方实数FFT每层实际保留17个非负频率系数；配置值32不等于32个非负系数。参数元素330049个，按复数的两个实自由度计为608577个实标量；两种口径分开记录。
+历史基线参数为32 n_modes、hidden64、4层、8→1通道、GELU、自动位置嵌入关闭、domain_padding=None、外部残差开启、float32/CUDA。官方实数FFT每层实际保留17个非负频率系数；配置值32不等于32个非负系数。参数元素330049个，按复数的两个实自由度计为608577个实标量；两种口径分开记录。
 
 默认batch16、100轮上限、AdamW lr0.001、weight_decay0.0001、seed42；ReduceLROnPlateau factor0.5/patience5/min_lr1e-6；Early Stopping patience20；梯度裁剪范数1。未开展参数搜索，100轮不是保证执行轮数。
 
@@ -57,43 +61,9 @@ Checkpoint保存模型、AdamW、调度器、Epoch、最佳验证值、Early Sto
 
 不报告COMSOL加速倍数。有限计时结果受硬件、软件版本及系统负载影响，必须附带配置，不能把该单步teacher forcing吞吐率称为整年自主求解效率。
 
-## PowerShell命令（项目根目录）
+## 当前入口
 
-先做只读核查：
-
-```powershell
-uv run --locked python -m src.preflight --config experiments/fno_baseline.yaml
-```
-
-正式训练（由用户独立启动）：
-
-```powershell
-uv run --locked python -m src.train --config experiments/fno_baseline.yaml --mode train
-```
-
-另开终端监控TensorBoard：
-
-```powershell
-uv run --locked tensorboard --logdir results/experiments/formal --port 6006
-```
-
-中断后，选择按自动命名排序的最近正式运行恢复；也可手动设置`$run`为需要恢复的确切目录。若没有Checkpoint，命令明确报错，不启动新的“伪恢复”：
-
-```powershell
-$run = Get-ChildItem -LiteralPath .\results\experiments\formal -Directory -Filter 'train_*' | Sort-Object Name | Select-Object -Last 1
-if ($null -eq $run -or -not (Test-Path -LiteralPath (Join-Path $run.FullName 'last.pt'))) { throw '没有可恢复的正式训练Checkpoint' }
-uv run --locked python -m src.train --config experiments/fno_baseline.yaml --mode train --resume (Join-Path $run.FullName 'last.pt')
-```
-
-训练完成后的独立单步评价：
-
-```powershell
-$run = Get-ChildItem -LiteralPath .\results\experiments\formal -Directory -Filter 'train_*' | Sort-Object Name | Select-Object -Last 1
-if ($null -eq $run) { throw '没有正式训练目录' }
-uv run --locked python -m src.evaluate --run $run.FullName
-```
-
-上述选择规则不会判断哪个实验更好；评价程序会再次验证运行已完成、最佳模型确由验证集选择。若同时存在多个实验，建议显式指定本次目标目录。输出自动新建在该运行的evaluation下，不覆盖以前评价。
+旧固定方案的运行命令已退役，当前检查、训练、评价和递推统一见[实验指南](configured_experiments.md)。已有结果和源码快照保持历史记录。
 
 ## 第四阶段遗留问题
 
@@ -106,6 +76,6 @@ uv run --locked python -m src.evaluate --run $run.FullName
 
 ## 目录整理后的使用约定
 
-通用源码保留在src，配置与专用算例放在experiments；具体职责和缓存说明见[目录维护说明](project_structure.md)。src/preflight.py是实际数据验收而非pytest测试；src/evaluate.py是训练后冻结模型评价，均保留。一次性历史报告脚本移至experiments/archive，不作为通用流程。
+通用源码保留在src，配置与专用算例放在experiments；具体职责和缓存说明见[目录维护说明](project_structure.md)。src/preflight.py是实际数据验收而非pytest测试；src/evaluate.py是训练后冻结模型评价，均保留。独立检查由 tests 中的合成、解析及手算用例维护，历史验证报告保留于 results。
 
 旧results/fno目录已合并到results/experiments。历史JSON、Checkpoint和源码快照不改写，旧路径对应关系见results/metrics/archive/organization_20261129/manifest.json。前置验收旧报告已归档，smoke运行合并保留，目录整理没有删除模型权重。data/processed/.gitkeep在历史审计中曾被恢复；现因目录非空且保护机制已区分占位文件，经本次授权移除，不改变原审计的历史记录。

@@ -1,0 +1,23 @@
+{
+  "steps": 24,
+  "finite": true,
+  "timing": {
+    "requested_steps": 24,
+    "completed_steps": 24,
+    "attempted_model_forwards": 24,
+    "batch_trajectories": 1,
+    "warmup_steps": 10,
+    "model_forward_seconds": 0.05037267231941223,
+    "autoregressive_loop_seconds": 0.055317899998044595,
+    "final_device_to_host_seconds": 0.0002905000001192093,
+    "mean_completed_step_seconds": 0.0023049124999185247,
+    "completed_state_updates_per_second": 433.85594899387655,
+    "gpu_peak_allocated_bytes": 37300224,
+    "gpu_peak_reserved_bytes": 37748736,
+    "pure_timing_method": "CUDA Event per forward, sync at loop end",
+    "multi_trajectory_parallel_throughput": "not measured by CLI; one trajectory at a time"
+  },
+  "checkpoint_sha256": "ccc3272242408fa00caee065e4851857223d36d4169f6d0dffa4aa649c3edd43",
+  "signature": "exact_match",
+  "normalization_refit": false
+}

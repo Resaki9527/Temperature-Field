@@ -1,0 +1,12 @@
+{
+  "stage": 9,
+  "checkpoint": "results\\experiments\\pino_rollout_loss\\formal\\train_20261219_124704_e5cba374\\best.pt",
+  "normalization": "results\\experiments\\pino_rollout_loss\\formal\\train_20261219_124704_e5cba374\\normalization.json",
+  "mode": "raw",
+  "bottom_correction": false,
+  "year_h": 8760,
+  "steps": 175200,
+  "git_commit": "5733bda7eb0a3c7b317754f0f5058fd5ea473f83",
+  "git_branch": "experiment/pino-rollout-loss",
+  "script_sha256": "df24122cfbb1e660c23d6e71feba1da3346fe21c40cae6658a8653b0deffcf6a"
+}

@@ -1,0 +1,4 @@
+path: data/processed/weihai/dataset_512.npz
+sha256: 089934fb1ea42e4e48281fcf0c8ba0961ecd1aa2bab402963041808265867c9c
+time_nodes: 8762
+structure: experiments/structures/weihai.yaml

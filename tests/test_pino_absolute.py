@@ -122,7 +122,8 @@ def test_reject_invalid_depth_or_mm_units(depth):
         HeatEquationLoss(depth,4.)
 
 
-def test_stage7_configuration():
-    config = TrainConfig.load('experiments/pino_absolute.yaml')
+def test_absolute_configuration():
+    config = TrainConfig(residual_prediction=False, lambda_pde=1., output_root='results/experiments/pino_absolute')
+    config.validate()
     assert not config.residual_prediction and config.lambda_pde==1.
     assert config.output_root=='results/experiments/pino_absolute'

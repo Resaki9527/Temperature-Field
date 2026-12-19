@@ -1,0 +1,7 @@
+{
+  "range": "0..8761 h",
+  "reference_comparison_rmse_k": 0.1408073447752393,
+  "reference_max_absolute_difference_k": 1.8361928282724875,
+  "initial_max_difference_k": 0.1693052291847401,
+  "interpretation": "new COMSOL export is actual reference; no replacement with historical single-year fields"
+}

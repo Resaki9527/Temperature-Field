@@ -1,0 +1,128 @@
+{
+  "status": "blocked_invalid_exported_time_coordinates",
+  "source_files": {
+    "Air-Temperature.txt": {
+      "path": "data\\raw\\weihai-20a\\Air-Temperature.txt",
+      "bytes": 2820251,
+      "sha256": "28c65e0d53dd391a7249c8f42f9c62a8a00dc6e84806cef0cf81887b3b472491"
+    },
+    "Solar-Radiation.txt": {
+      "path": "data\\raw\\weihai-20a\\Solar-Radiation.txt",
+      "bytes": 2724104,
+      "sha256": "7909affb46d0ea225e69b8af7d86fd387f1c02f4c835c8ae0a9724acc1378881"
+    },
+    "Temperature_Field-Export.txt": {
+      "path": "data\\raw\\weihai-20a\\Temperature_Field-Export.txt",
+      "bytes": 6745309046,
+      "sha256": "4ab92bac772529d3af0a6319126b1c78817bd9d224562feae83982df88a8f476"
+    },
+    "Wind-Speed.txt": {
+      "path": "data\\raw\\weihai-20a\\Wind-Speed.txt",
+      "bytes": 3562109,
+      "sha256": "d66be50195d2929cd9f880d3bfd47e157392e88c6da89a75f28591b88940b2c5"
+    }
+  },
+  "headers": [
+    "% Model:              粘弹性老化-温度计算程序-原威海.mph",
+    "% Version:            COMSOL 6.3.0.290",
+    "% Date:               Dec 19 2026, 12:53",
+    "% Dimension:          2",
+    "% Nodes:              1539",
+    "% Expressions:        175201",
+    "% Description:        温度",
+    "% Length unit:        m"
+  ],
+  "weather": {
+    "Air-Temperature.txt": {
+      "encoding": "gbk",
+      "records": 176280,
+      "index_range": [
+        1.0,
+        176280.0
+      ],
+      "range": [
+        -14.91,
+        35.7
+      ],
+      "exact_repetition_at_index_lag": {
+        "8760": false,
+        "8761": false,
+        "8762": false
+      },
+      "nonfinite_count": 0,
+      "unit": "unconfirmed_for_new_source",
+      "same_first_single_year_records": true
+    },
+    "Wind-Speed.txt": {
+      "encoding": "gbk",
+      "records": 176280,
+      "index_range": [
+        1.0,
+        176280.0
+      ],
+      "range": [
+        0.01,
+        11.46670397
+      ],
+      "exact_repetition_at_index_lag": {
+        "8760": false,
+        "8761": false,
+        "8762": false
+      },
+      "nonfinite_count": 0,
+      "unit": "unconfirmed_for_new_source",
+      "same_first_single_year_records": true
+    },
+    "Solar-Radiation.txt": {
+      "encoding": "gbk",
+      "records": 176280,
+      "index_range": [
+        1.0,
+        176280.0
+      ],
+      "range": [
+        -0.000444444,
+        976.2311111
+      ],
+      "exact_repetition_at_index_lag": {
+        "8760": false,
+        "8761": false,
+        "8762": false
+      },
+      "nonfinite_count": 0,
+      "unit": "unconfirmed_for_new_source",
+      "same_first_single_year_records": true
+    }
+  },
+  "temperature": {
+    "time_count": 175201,
+    "coordinate_range": [
+      0.0,
+      175200.0
+    ],
+    "unique_time_values": 107521,
+    "nonincreasing_adjacent_pairs": 67680,
+    "first_bad_pair_column_zero_based": 100000,
+    "tokens_near_first_bad_pair": [
+      "T (degC) @ t=99999",
+      "T (degC) @ t=1E5",
+      "T (degC) @ t=1E5",
+      "T (degC) @ t=1E5",
+      "T (degC) @ t=1E5"
+    ],
+    "time_unit": "unconfirmed",
+    "numeric_field_scan_in_this_run": false
+  },
+  "unresolved": [
+    "exact per-column time vector and time unit",
+    "weather units and time-index mapping; 176280 weather records",
+    "material/layer and boundary configuration equality",
+    "continuous solve versus annual resets and year definition"
+  ],
+  "execution": {
+    "smoke_performed": false,
+    "full_rollout_performed": false,
+    "metrics_computed": false
+  },
+  "scan_elapsed_seconds": 4.291302400000859
+}
