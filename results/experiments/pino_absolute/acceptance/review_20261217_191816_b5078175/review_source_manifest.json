@@ -1,0 +1,11 @@
+{
+  "files": {
+    "src/migration.py": "9f200a7ca1fa6cc76e29b345b2b5a2cf023e17be472ec06c73eb331823bf93f3",
+    "experiments/pino_absolute_rollout.yaml": "45d1a470c063d192bdb09bf6d2c187097f53d0da18bfccb8239a25b2c6f95561",
+    "experiments/compare_pino_acceptance.py": "50fe158dfbb57ecde9ec6e79bb8491bbba04c37913e8374210939876c95d7569",
+    "experiments/pino_acceptance_dynamics.py": "e2f67cacb2a4d50203c3d217db89051d236c934cea272c3355c590c7d0a3fc85",
+    "tests/test_exact_signature.py": "dddf4cefc9a123070fceb4a23e9238badf07175d1506bc89681d5130414aa347"
+  },
+  "git_commit": "8fd9cc5ce37f9e1f6f95869b23c55f6dd02487bf",
+  "git_status": " M experiments/pino_absolute_rollout.yaml\n M src/migration.py\n?? experiments/compare_pino_acceptance.py\n?? experiments/pino_acceptance_dynamics.py\n?? results/experiments/pino_absolute/acceptance/\n?? results/experiments/pino_absolute/formal/\n?? results/experiments/pino_absolute/rollout/\n?? tests/test_exact_signature.py\n"
+}

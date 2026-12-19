@@ -90,6 +90,11 @@ def verify_signature(historical: dict[str, Any], current: dict[str, Any], *,
     """
     if purpose not in ('inference', 'resume'):
         raise ValueError('未知签名验证用途')
+    # 新工位新训练的完整签名相等时无需迁移授权；policy仍可用于源文件路径查找。
+    # 不相等的签名继续进入下面全部迁移检查，不能以路径映射替代权重/源码授权。
+    if historical == current:
+        return {'status':'exact_signature_match','purpose':purpose,
+                'historical_signature':historical,'runtime_signature':current}
     if purpose == 'resume' and historical != current:
         raise ValueError('恢复训练签名不一致；推理迁移授权不适用于恢复训练，需另行审核训练迁移')
     if policy is None or purpose == 'resume':

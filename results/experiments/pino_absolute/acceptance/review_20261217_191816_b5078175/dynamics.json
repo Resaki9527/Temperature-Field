@@ -1,0 +1,45 @@
+{
+  "descriptive_dynamics": {
+    "PINO": {
+      "completed_steps": 8761,
+      "largest_one_hour_rmse_increase_k": 0.09940728050827996,
+      "increase_target_time_h": 483,
+      "rmse_before_k": 3.2482629330332085,
+      "rmse_after_k": 3.3476702135414884,
+      "peak_step_rmse_k": 9.098965942164295,
+      "peak_step_rmse_time_h": 1483,
+      "temperature_range_deg_c": [
+        3.156963678527168,
+        64.88292315269625
+      ]
+    },
+    "FNO": {
+      "completed_steps": 5025,
+      "largest_one_hour_rmse_increase_k": 1.6727147089172472e+35,
+      "increase_target_time_h": 5025,
+      "rmse_before_k": 3.495247595038912e+36,
+      "rmse_after_k": 3.662519065930637e+36,
+      "peak_step_rmse_k": 3.662519065930637e+36,
+      "peak_step_rmse_time_h": 5025,
+      "temperature_range_deg_c": [
+        -8.124958018891767e+36,
+        7.26444894246573e+36
+      ]
+    }
+  },
+  "common_finite_prefix": {
+    "PINO": {
+      "steps": 5025,
+      "rmse_k": 4.845066413303392,
+      "mae_k": 3.3153157587024746
+    },
+    "FNO": {
+      "steps": 5025,
+      "rmse_k": 1.7289900683486726e+35,
+      "mae_k": 1.2267930507634627e+34
+    }
+  },
+  "dataset_and_normalization_identical": true,
+  "engineering_divergence_threshold": "not supplied",
+  "script_sha256": "e2f67cacb2a4d50203c3d217db89051d236c934cea272c3355c590c7d0a3fc85"
+}

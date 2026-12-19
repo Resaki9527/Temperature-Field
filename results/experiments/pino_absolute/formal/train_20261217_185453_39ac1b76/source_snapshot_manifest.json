@@ -1,0 +1,32 @@
+{
+  "files": {
+    "src\\train.py": "e217cd64ba57bdd267cfc49fe410d20ca5a49a76d932ccf597f3df9c6004e86f",
+    "src\\losses.py": "41a7065ab317c7e7800bcd88585f38ba672b3f2be9a15ef33611e7d663ad40cd",
+    "src\\pde_loss.py": "f31f6e0f28a5a0a59acde46eaf7f592569ad588d7b24897390098f8c583f9503",
+    "src\\dataset.py": "3d06c1bc475002d94ebede21402e2674a67f4dbfa3a8a5862321c1586ef1fc9b",
+    "src\\normalization.py": "68273185ec57ff7a0d7768e1457a8308a906f69905c62ea6c319abbb1bb5f995",
+    "src\\fno_official.py": "f4538083a2393f4b89c39c9693a52a614e5086a8feb0edbed576834159964be9",
+    "src\\evaluate.py": "5798c5497ab19397e5b982b5516ee1f7940495945510768be8dde1bab96db3b7",
+    "src\\preflight.py": "962d4c248abe1e94ead2324e7594d6eca706a0ad0bc1e0bfdc7d43c3f2d4f2f5",
+    "pyproject.toml": "03af3dbd7ff950b605d1f547d63eb4f81f02597b9eebdc4b2bd565910ede47c8",
+    "uv.lock": "d15a391261729065592711b03ca7ec53d6f6bd5216204e453de48c0b40e03873",
+    "configuration.yaml": "bdbd1f1b831cda096aa43d6ffca6566e24fa539448373cd73d7dc38f0ce607d5"
+  },
+  "git_status": "",
+  "model_parameter_elements": 330049,
+  "real_scalar_parameters": 608577,
+  "actual_retained_modes_per_layer": [
+    [
+      17
+    ],
+    [
+      17
+    ],
+    [
+      17
+    ],
+    [
+      17
+    ]
+  ]
+}

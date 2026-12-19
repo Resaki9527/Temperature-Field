@@ -2,7 +2,11 @@
 
 ## 第七阶段：PINO与直接绝对温度（2026-12-17）
 
-- [实现报告](experiments/pino_absolute/implementation_report.md)：独立分支`experiment/pino-absolute`，稳定来源`7b1a9d6`；复用原NPZ、时间划分及训练归一化，关闭模型外部温度残差，加入守恒内部PDE Loss。215项自动测试通过，人工科研验收待完成，完整正式训练未启动。
+- [实现报告](experiments/pino_absolute/implementation_report.md)：独立分支`experiment/pino-absolute`，稳定来源`7b1a9d6`；复用原NPZ、时间划分及训练归一化，关闭模型外部温度残差，加入守恒内部PDE Loss。该报告保留实施时215项自动测试及未启动正式训练的历史状态；后续正式训练已获用户人工审核，预测验收状态见下。
+- [正式训练train_20261217_185453_39ac1b76](experiments/pino_absolute/formal/train_20261217_185453_39ac1b76/)：用户独立完成100轮且已人工审核，RTX 3060、原全量时间划分/归一化、直接输出绝对温度、lambda_pde=1；验证Total最佳Epoch94=0.000130796，验证RMSE=0.0298946 K。历史训练summary未改写。
+- [冻结单步single_step_20261217_191541_8b2eeab4](experiments/pino_absolute/formal/train_20261217_185453_39ac1b76/evaluation/single_step_20261217_191541_8b2eeab4/)：Epoch94 best，完整1315组独立测试样本评价完成，RMSE=0.0383197 K、MAE=0.0263955 K；原FNO为0.0150972/0.00709087 K，新模型总体单步误差较大，未用测试结果调参。
+- [raw自主递推rollout_20261217_191557_53be5ec7](experiments/pino_absolute/rollout/rollout_20261217_191557_53be5ec7/)：第六阶段相同初值、气候、起点及窗口，24/72/168/720 h各5条、1315 h一条、全年8761步一条，共22条全部完整且无NaN/Inf；未加底部硬约束、未用真值反馈。1315 h RMSE/MAE=1.77745/1.22799 K，全年=3.76239/2.27406 K。未复现旧FNO全年5026 h NaN失败，但五种测试窗口的全场及面层RMSE/MAE均较旧模型退化；1315 h底部MAE由2.67896降至0.38114 K。
+- [第七阶段预测验收报告](experiments/pino_absolute/prediction_acceptance_report.md)及[独立对比review_20261217_191816_b5078175](experiments/pino_absolute/acceptance/review_20261217_191816_b5078175/)：生产指标与独立NumPy重算一致，181个受保护文件前后哈希相同；包含时长比较、逐步误差、不同深度温度、热图、面层/底部漂移及数值失败证据。入口完整签名与旧路径迁移策略兼容修正后217项测试通过。预测科研人工验收待完成，工程发散阈值未提供，不能由全年有限自动认定精度通过；未重训或调权。
 - [smoke_20261217_183607_fc725852](experiments/pino_absolute/smoke_tests/smoke_20261217_183607_fc725852/)：真实数据RTX 3060短程流程检查，32训练/16验证样本、2轮、lambda_pde=1，其他优化配置沿用基准；完整完成，best为第1轮，验证RMSE=12.39849 K，误差较大，不能解释为精度改善。独立损失参数梯度有限且非零，初始PDE/Data梯度范数比0.4933；未评价测试集。
 - 该运行[最终后检查](experiments/pino_absolute/smoke_tests/smoke_20261217_183607_fc725852/postchecks/check_20261217_183809_a4448208/verification.json)：严格best加载、同16样本单步及0 h真实初值8步raw自主递推完成；无NaN/Inf，8步RMSE=3.48363 K。保存逐步温度、RMSE/MAE/最大误差；这只是短程流程检查，未执行1315步或全年递推。早期postchecks根目录证据保留，最终check子目录补齐逐步MAE/最大误差。COMSOL内部时间设置及“明显发散”阈值待确认；不声称长期稳定性改善或人工验收通过。
 

@@ -1,6 +1,6 @@
-# 人工审核并完成正式训练/单步评价后，填入对应新运行路径；本次不运行完整套件。
-trained_run: results/experiments/pino_absolute/formal/REPLACE_WITH_TRAIN_RUN
-single_step_evaluation: results/experiments/pino_absolute/formal/REPLACE_WITH_TRAIN_RUN/evaluation/REPLACE_WITH_EVALUATION
+# 用户已审核正式训练，Epoch94冻结模型；仅使用raw模式进行预测验收。
+trained_run: results/experiments/pino_absolute/formal/train_20261217_185453_39ac1b76
+single_step_evaluation: results/experiments/pino_absolute/formal/train_20261217_185453_39ac1b76/evaluation/single_step_20261217_191541_8b2eeab4
 output_root: results/experiments/pino_absolute/rollout
 test_start_h: 7446
 test_end_h: 8761
