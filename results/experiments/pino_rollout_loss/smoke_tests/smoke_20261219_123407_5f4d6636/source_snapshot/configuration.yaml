@@ -1,0 +1,35 @@
+# 第八阶段从Epoch 94仅加载模型，沿用其当轮学习率，重建AdamW及调度器。
+initial_checkpoint: results/experiments/pino_absolute/formal/train_20261217_185453_39ac1b76/best.pt
+rollout_steps: 24
+lambda_rollout: 0.2
+grid_size: 512
+in_channels: 8
+out_channels: 1
+n_modes: [32]
+hidden_channels: 64
+n_layers: 4
+residual_prediction: false
+positional_embedding: null
+domain_padding: null
+activation: gelu
+batch_size: 16
+epochs: 100
+optimizer: AdamW
+learning_rate: 0.0000078125
+weight_decay: 0.0001
+lambda_asphalt: 1.0
+scheduler: ReduceLROnPlateau
+scheduler_factor: 0.5
+scheduler_patience: 5
+min_learning_rate: 0.000001
+early_stopping_patience: 20
+gradient_clip_norm: 1.0
+seed: 42
+dtype: float32
+device: cuda
+data_path: data/processed/weihai/dataset_512.npz
+normalization_path: results/metrics/weihai_fno_normalization.json
+output_root: results/experiments/pino_rollout_loss
+bottom_boundary_deg_c: 13.0
+
+lambda_pde: 1.0

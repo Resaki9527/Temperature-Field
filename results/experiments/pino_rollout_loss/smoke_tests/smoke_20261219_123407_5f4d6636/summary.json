@@ -1,0 +1,21 @@
+{
+  "status": "completed",
+  "completed_epochs": 2,
+  "best_epoch": 1,
+  "best_validation_loss": 0.25396871932160286,
+  "checkpoint_training_seconds": 1.6616661000007298,
+  "session_wall_seconds": 2.393064600008074,
+  "interrupted": false,
+  "gpu_peak_allocated_bytes": 1662964224,
+  "gpu_peak_reserved_bytes": 1832910848,
+  "mean_epoch_seconds": 0.7895917999994708,
+  "device": "cuda",
+  "metric_unit": "K",
+  "gpu_name": "NVIDIA GeForce RTX 3060",
+  "test_set_evaluated": false,
+  "manual_scientific_acceptance": "pending",
+  "resume_from": null,
+  "selection_metric": "val_rollout_global_rmse_k",
+  "batch_size": 16,
+  "input_hashes_unchanged": true
+}

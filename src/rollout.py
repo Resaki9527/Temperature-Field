@@ -258,20 +258,22 @@ def load_context(config: RolloutConfig) -> dict[str,Any]:
                                   seed=train_config.seed,migration_config=policy)
     check_reviewed_data(bundle,train_config.normalization_path)
     stage7 = not train_config.residual_prediction
-    if stage7 and not Path(config.output_root).resolve().is_relative_to(Path('results/experiments/pino_absolute').resolve()):
-        raise ValueError('第七阶段递推输出必须在results/experiments/pino_absolute内')
+    root = 'pino_rollout_loss' if train_config.initial_checkpoint else 'pino_absolute'
+    if stage7 and not Path(config.output_root).resolve().is_relative_to((Path('results/experiments')/root).resolve()):
+        raise ValueError('递推输出必须在对应阶段目录内')
     model = OfficialFNO1d(FNOConfig(residual=False)) if stage7 else OfficialFNO1d()
     signature = road_signature(train_config,bundle,model)
     signature_verification = verify_signature(metadata['signature'],signature,policy=policy,checkpoint=run/'best.pt')
     best = torch.load(run/'best.pt',map_location='cpu',weights_only=True)
     history = json.loads((run/'history.json').read_text(encoding='utf-8'))
-    selected = min(history,key=lambda row:row['val_loss_total'])
+    metric = 'val_rollout_global_rmse_k' if train_config.initial_checkpoint else 'val_loss_total'
+    selected = min(history,key=lambda row:row[metric])
     expected_epoch = summary['best_epoch'] if stage7 else 92
     if (best['signature']!=metadata['signature'] or best['epoch']!=expected_epoch or selected['epoch']!=expected_epoch or summary['best_epoch']!=expected_epoch
-        or summary['best_validation_loss']!=selected['val_loss_total'] or evaluation['selected_epoch']!=expected_epoch
+        or summary['best_validation_loss']!=selected[metric] or evaluation['selected_epoch']!=expected_epoch
         or evaluation['best_sha256']!=file_sha256(run/'best.pt') or evaluation['last_sha256']!=file_sha256(run/'last.pt')
         or evaluation['dataset_sha256']!=bundle.data.sha256 or not evaluation['input_hashes_unchanged']):
-        raise ValueError('Epoch92最佳模型、独立评价或数据来源不符')
+        raise ValueError('最佳模型、独立评价或数据来源不符')
     source_files = [Path(record['path']) for record in bundle.data.acceptance['source_hashes'].values()]
     source_files += [Path(train_config.data_path),Path(train_config.normalization_path)]
     source_files += [p for p in run.rglob('*') if p.is_file()]
@@ -308,7 +310,7 @@ def execute(config: RolloutConfig,suite: str,bc: str,timing_horizon: int | None 
     started = time.perf_counter()
     context = load_context(config)
     if not context['metadata']['config'].get('residual_prediction',True) and bc != 'raw':
-        raise ValueError('第七阶段仅运行原始绝对温度递推，不附加底部硬修正')
+        raise ValueError('绝对温度模型仅运行原始绝对温度递推，不附加底部硬修正')
     loaded_seconds = time.perf_counter()-started
     cases = plan_cases(config,suite,timing_horizon)
     methods = ['raw','bottom_bc'] if bc=='compare' else ['raw'] if bc=='raw' else ['bottom_bc']
@@ -566,7 +568,7 @@ def analyze(directory: Path) -> Path:
         'versions':c['versions'],'device':c['device'],
         'gpu_name':c.get('runtime_gpu_name',source_meta['signature']['gpu_name']),
         'historical_training_gpu_name':source_meta['signature']['gpu_name']}
-    report = {'stage':6,'suite':c['suite'],'preflight':c['preflight'],'normalization':c['normalization'],
+    report = {'stage':8 if source_meta['config'].get('initial_checkpoint') else (7 if source_meta['config'].get('residual_prediction') is False else 6),'suite':c['suite'],'preflight':c['preflight'],'normalization':c['normalization'],
         'trajectory_plan':c['cases'],'trajectories':trajectories,'horizon_summary':horizon_rows,
         'paired_bottom_bc_comparisons':paired,
         'teacher_forcing_reference':json.loads((single/'evaluation.json').read_text(encoding='utf-8')),

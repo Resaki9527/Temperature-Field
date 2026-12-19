@@ -65,6 +65,9 @@ class TrainConfig:
     optimizer: str = 'AdamW'
     learning_rate: float = .001
     weight_decay: float = .0001
+    rollout_steps: int = 1
+    lambda_rollout: float = 0.
+    initial_checkpoint: str | None = None
     lambda_pde: float = 0.
     lambda_asphalt: float = 1.
     scheduler: str = 'ReduceLROnPlateau'
@@ -93,6 +96,14 @@ class TrainConfig:
             raise ValueError('lambda_pde必须非负有限')
         if self.lambda_pde > 0 and self.residual_prediction:
             raise ValueError('第七阶段PINO必须直接输出绝对温度')
+        if self.initial_checkpoint is not None:
+            if (self.rollout_steps != 24 or type(self.rollout_steps) is not int or self.lambda_rollout != .2
+                    or self.lambda_pde != 1 or self.lambda_asphalt != 1 or self.residual_prediction):
+                raise ValueError('第八阶段固定24步、0.2权重和首步PINO配置')
+            if Path(self.output_root).resolve() != Path('results/experiments/pino_rollout_loss').resolve():
+                raise ValueError('第八阶段必须使用独立输出目录')
+        elif self.rollout_steps != 1 or self.lambda_rollout != 0:
+            raise ValueError('第八阶段必须指定初始化权重')
         for key,value in fixed.items():
             if getattr(self,key) != value:
                 raise ValueError(f'本阶段固定配置不一致：{key}')
@@ -179,15 +190,27 @@ def run_epoch(model: nn.Module, loader: DataLoader, criterion: nn.Module,
     largest_norm = 0.
     component_sums = {'data_loss':0., 'pde_loss':0., 'pde_raw_w2_m6':0., 'total_loss':0.}
     component_samples = 0
+    horizon_sums = None
+    rollout_sum = 0.
+    from src.pde_loss import PINOTemperatureLoss
+    from src.rollout_loss import window_forward
     with torch.enable_grad() if training else torch.no_grad():
         for batch in loader:
             x,target = batch['input'].to(device),batch['target'].to(device)
             if training:
                 optimizer.zero_grad(set_to_none=True)
-            prediction = model(x)  # 模型已经返回T_hat_next；绝不再次加x[:,0:1,:]。
-            from src.pde_loss import PINOTemperatureLoss
-            losses = (criterion(prediction,target,x[:,0:1,:]) if isinstance(criterion,PINOTemperatureLoss)
-                      else criterion(prediction,target))
+            if 'weather' in batch:
+                outputs,reference,losses = window_forward(model,criterion,batch,device,criterion.lambda_rollout)
+                prediction,target = outputs[0],reference[:,:1]
+                # 仅分离日志副本，损失始终连接所有预测状态。
+                sq = ((torch.cat(outputs,1).detach().double()-reference.double())*temperature_std).square()
+                values = torch.stack((sq.mean(-1).sum(0),sq[:,:,criterion.asphalt_mask].mean(-1).sum(0)))
+                horizon_sums = values if horizon_sums is None else horizon_sums+values
+                rollout_sum += float(losses['rollout'].detach())*len(target)
+            else:
+                prediction = model(x)
+                losses = (criterion(prediction,target,x[:,0:1,:]) if isinstance(criterion,PINOTemperatureLoss)
+                          else criterion(prediction,target))
             if isinstance(criterion,PINOTemperatureLoss):
                 count = len(target)
                 component_samples += count
@@ -212,6 +235,14 @@ def run_epoch(model: nn.Module, loader: DataLoader, criterion: nn.Module,
     if component_samples:
         result.update({k:v/component_samples for k,v in component_sums.items()})
         result['loss_total'] = result['total_loss']
+    if horizon_sums is not None:
+        result['loss_pde'] = result['pde_loss']
+        result['loss_rollout'] = rollout_sum/component_samples
+        result['loss_single'] = result['data_loss']+criterion.lambda_pde*result['pde_loss']
+        for region,values in zip(('global','asphalt'),horizon_sums,strict=True):
+            result[f'rollout_{region}_rmse_k'] = float((values.mean()/component_samples).sqrt())
+            for j,value in enumerate((values/component_samples).sqrt().tolist(),1):
+                result[f'step_{j:02d}_{region}_rmse_k'] = value
     return {**result,'max_gradient_norm_before_clip':largest_norm,
             'elapsed_seconds':time.perf_counter()-started}
 
@@ -400,8 +431,9 @@ def fit(model: nn.Module, train_loader: DataLoader, val_loader: DataLoader,
             train = run_epoch(model,train_loader,criterion,temperature_std,surface_index,bottom_index,
                               device,optimizer,config.gradient_clip_norm,**metric_options)
             val = run_epoch(model,val_loader,criterion,temperature_std,surface_index,bottom_index,device,**metric_options)
-            improved = selection.update(val['loss_total'],epoch)
-            scheduler.step(val['loss_total'])
+            score = val['rollout_global_rmse_k'] if config.initial_checkpoint else val['loss_total']
+            improved = selection.update(score,epoch)
+            scheduler.step(score)
             if device.type == 'cuda':
                 torch.cuda.synchronize(device)
             row = {'epoch':epoch,'learning_rate':learning_rate,'next_learning_rate':optimizer.param_groups[0]['lr'],
@@ -453,6 +485,9 @@ def fit(model: nn.Module, train_loader: DataLoader, val_loader: DataLoader,
         'gpu_name':torch.cuda.get_device_name(device) if device.type == 'cuda' else None,
         'test_set_evaluated':False,'manual_scientific_acceptance':'pending',
         'resume_from':str(resume.resolve()) if resume else None}
+    if config.initial_checkpoint:
+        summary['selection_metric'] = 'val_rollout_global_rmse_k'
+        summary['batch_size'] = config.batch_size
     write_json(directory/'summary.json',summary)
     return summary
 
@@ -471,7 +506,7 @@ def create_run_directory(root: Path, mode: str) -> Path:
 def road_signature(config: TrainConfig, bundle: Any, model: OfficialFNO1d,
                    mode: str = 'train', fixed_targets: list | None = None) -> dict:
     """训练/独立评价共享严格签名，不读取测试结果或重新拟合统计量。"""
-    return canonical({'model':model.configuration(),
+    result = canonical({'model':model.configuration(),
         'training':{k:v for k,v in asdict(config).items() if k not in ('epochs','output_root')},
         'normalization':bundle.normalizer.to_dict(),'dataset_sha256':bundle.data.sha256,
         'normalization_file_sha256':file_sha256(config.normalization_path),
@@ -483,6 +518,18 @@ def road_signature(config: TrainConfig, bundle: Any, model: OfficialFNO1d,
         'versions':{'python':platform.python_version(),'cuda_build':torch.version.cuda,
             **{k:importlib.metadata.version(k) for k in ('torch','neuraloperator','numpy','tensorboard','pyyaml')}},
         'gpu_name':torch.cuda.get_device_name(0) if config.device == 'cuda' else None})
+
+
+    if config.initial_checkpoint:
+        result['initial_sha256'] = file_sha256(config.initial_checkpoint)
+        result['selection_metric'] = 'val_rollout_global_rmse_k'
+        for name in ('rollout_loss.py','fine_tune.py','migration.py'):
+            path = Path('src')/name
+            result['code_sha256'][str(path)] = file_sha256(path)
+    else:
+        for key in ('initial_checkpoint','lambda_rollout','rollout_steps'):
+            result['training'].pop(key)
+    return result
 
 
 def main() -> None:
@@ -506,7 +553,7 @@ def main() -> None:
         if args.device:
             config.device = args.device
         config.validate()
-        if not config.residual_prediction and not Path(config.output_root).resolve().is_relative_to(Path('results/experiments/pino_absolute').resolve()):
+        if not config.initial_checkpoint and not config.residual_prediction and not Path(config.output_root).resolve().is_relative_to(Path('results/experiments/pino_absolute').resolve()):
             raise ValueError('第七阶段输出必须在results/experiments/pino_absolute内')
         if config.device == 'cuda' and not torch.cuda.is_available():
             raise ValueError('配置要求CUDA但不可用；请显式--device cpu，不自动回退')
@@ -539,6 +586,10 @@ def main() -> None:
             stats = normalizer.statistics['temperature']
             criterion = PINOTemperatureLoss(mask,config.lambda_asphalt,depth,stats.mean,stats.std,config.lambda_pde)
         temperature_std = normalizer.statistics['temperature'].std
+        if config.initial_checkpoint:
+            from src.fine_tune import prepare_windows
+            train_loader,val_loader,fixed_targets = prepare_windows(config,bundle,model,args.mode)
+            criterion.lambda_rollout = config.lambda_rollout
         config_values = asdict(config)
         # Epoch上限/输出根目录允许恢复时变更；其余训练条件和数据签名必须一致。
         signature = road_signature(config,bundle,model,args.mode,fixed_targets)
@@ -562,7 +613,14 @@ def main() -> None:
             'real_scalar_parameters':sum(p.numel()*(2 if p.is_complex() else 1) for p in model.parameters()),
             'actual_retained_modes_per_layer':[list(c.n_modes) for c in model.fno.fno_blocks.convs]})
         print(f'RUN_DIRECTORY={directory}',flush=True)
-        if config.lambda_pde > 0:
+        if config.initial_checkpoint and not args.resume:
+            from src.rollout_loss import gradient_probe
+            model.to(config.device)
+            criterion.to(config.device)
+            probe = next(iter(DataLoader(Subset(train_loader.dataset,[0]),batch_size=1)))
+            write_json(directory/'gradient_diagnostics.json',gradient_probe(
+                model,criterion,probe,torch.device(config.device),config.lambda_rollout))
+        elif config.lambda_pde > 0 and not config.initial_checkpoint:
             model.to(config.device)
             criterion.to(config.device)
             # 固定训练样本，不消费训练Loader随机状态，不读取验证/测试梯度。
@@ -594,6 +652,8 @@ def main() -> None:
         hashes_ok = file_sha256(config.data_path) == bundle.data.sha256 and file_sha256(config.normalization_path) == parameter_hash
         for source in bundle.data.acceptance['source_hashes'].values():
             hashes_ok = hashes_ok and file_sha256(source['path']) == source['sha256']
+        if config.initial_checkpoint:
+            hashes_ok = hashes_ok and file_sha256(config.initial_checkpoint)==signature['initial_sha256']
         if not hashes_ok:
             raise ValueError('输入数据或既有归一化参数哈希改变，停止并报告')
         summary['input_hashes_unchanged'] = True

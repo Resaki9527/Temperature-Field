@@ -196,13 +196,13 @@ def plot_summary(root: Path,horizons: list[dict],times: list[dict]) -> None:
 
 def review_text(report: dict,timing: dict) -> str:
     """生成真实结果审核草稿；不依据测试通过或短程稳定声明科学验收完成。"""
-    lines = ['# 第六阶段自主递推审核报告','',f"实验范围：{report['suite']}。人工科研验收待完成。",
+    lines = [f"# 第{report.get('stage',6)}阶段自主递推审核报告",'',f"实验范围：{report['suite']}。人工科研验收待完成。",
         '本次未训练/调参/修改权重；自主核心不接收未来参考温度，只有起始场使用真值。',
-        '原始FNO为主结果，Bottom BC为预定诊断；Teacher Forcing每步使用真实状态，与自主递推有本质区别。',
+        '自主递推方法以本次实际运行记录为准；Teacher Forcing每步使用真实状态，与自主递推有本质区别。',
         '初始状态不计误差；终点与全轨迹分别统计；窗口可能重叠，不是独立随机样本。','',
         '## 初始条件与来源','',
         f"导出0 h场：{report['preflight']['initial_condition']}。不替换为均匀13℃；求解器设置与导出差异原因尚未确认。",
-        '训练summary的test_set_evaluated=false是训练结束时历史状态；后续单步评价另存，已核对来源与Epoch92，不回写历史标记。','',
+        '训练summary的test_set_evaluated=false是训练结束时历史状态；后续单步评价另存，已核对来源与验证集最佳轮，不回写历史标记。','',
         '## 全场与沥青误差（K温差）','',
         '| 实验 | H(h) | 方法 | 区域 | 全轨迹RMSE均值 | 标准差 | 最差 | 终点RMSE均值 |',
         '| --- | ---: | --- | --- | ---: | ---: | ---: | ---: |']
@@ -214,7 +214,7 @@ def review_text(report: dict,timing: dict) -> str:
         '', '## 计时及完整性','',
         f"预测会话{timing['prediction_session_seconds']:.3f} s，事后指标/图表/输出{timing['analysis_and_output_seconds']:.3f} s；实际逐轨迹前向、递推及读入到分片写盘时间见timing_report.json，不能以单步耗时乘步数代替实测。",
         f"数值非有限案例：{report['nonfinite_cases']}。非有限输出不裁剪、不重置；如发生，只保留有限前缀，不将其作为完整终点。",
-        '源数据和第五阶段所有文件前后哈希一致；未测量多轨迹并行吞吐，不宣称COMSOL加速倍数。',
+        '本次受保护来源文件前后哈希一致；未测量多轨迹并行吞吐，不宣称COMSOL加速倍数。',
         '', '## 诊断与适用范围','',
         '图中温度/梯度/误差均为原始输出，不平滑。diurnal_metrics.csv给出固定24 h块的峰谷、振幅、峰时误差及相对路表的峰时滞后（1 h分辨率，不是确认时区的自然日或唯一物理相位）。',
         '参考范围外温度、空间极值与离散梯度只是诊断，没有给定工程容许标准，不能自动判定全部非物理或验收通过。受气候驱动，不采用无源热方程能量单调衰减标准。',

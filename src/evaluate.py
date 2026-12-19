@@ -221,9 +221,10 @@ def evaluate(run: Path, repeats: int = 50, warmup: int = 10, *,
     best_hash,last_hash = file_sha256(run/'best.pt'),file_sha256(run/'last.pt')
     checkpoint = torch.load(run/'best.pt',map_location='cpu',weights_only=True)
     history = json.loads((run/'history.json').read_text(encoding='utf-8'))
-    selected = min(history,key=lambda row:row['val_loss_total'])
+    metric = 'val_rollout_global_rmse_k' if config.initial_checkpoint else 'val_loss_total'
+    selected = min(history,key=lambda row:row[metric])
     if (checkpoint['signature'] != metadata['signature'] or checkpoint['epoch'] != selected['epoch'] or
-        checkpoint['epoch'] != summary['best_epoch'] or selected['val_loss_total'] != summary['best_validation_loss']):
+        checkpoint['epoch'] != summary['best_epoch'] or selected[metric] != summary['best_validation_loss']):
         raise ValueError('最佳Checkpoint或验证集模型选择依据不一致')
     model.load_state_dict(checkpoint['model'],strict=True)
     device = torch.device(config.device)

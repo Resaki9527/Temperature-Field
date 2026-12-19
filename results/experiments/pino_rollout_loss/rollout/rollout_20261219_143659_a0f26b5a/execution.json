@@ -1,0 +1,9 @@
+{
+  "status": "completed",
+  "protected_files_unchanged": true,
+  "shared_input_load_and_verification_seconds": 1.0731774999876507,
+  "prediction_session_seconds": 38.747406999988016,
+  "records": 22,
+  "model_state_unchanged": true,
+  "manual_scientific_acceptance": "pending"
+}

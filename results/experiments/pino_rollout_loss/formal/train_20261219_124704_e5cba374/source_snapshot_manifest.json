@@ -1,0 +1,35 @@
+{
+  "files": {
+    "src\\train.py": "30b8cd37c9b30201aee5d70c37d7511bc544f9188c37f12a3bff908ef17fbf73",
+    "src\\losses.py": "41a7065ab317c7e7800bcd88585f38ba672b3f2be9a15ef33611e7d663ad40cd",
+    "src\\pde_loss.py": "f31f6e0f28a5a0a59acde46eaf7f592569ad588d7b24897390098f8c583f9503",
+    "src\\dataset.py": "3d06c1bc475002d94ebede21402e2674a67f4dbfa3a8a5862321c1586ef1fc9b",
+    "src\\normalization.py": "68273185ec57ff7a0d7768e1457a8308a906f69905c62ea6c319abbb1bb5f995",
+    "src\\fno_official.py": "f4538083a2393f4b89c39c9693a52a614e5086a8feb0edbed576834159964be9",
+    "src\\evaluate.py": "7e326c6ee5d81bf360edc4bf76ff37b1e191831f6cc6487e0d3d8fbb77615b72",
+    "src\\preflight.py": "962d4c248abe1e94ead2324e7594d6eca706a0ad0bc1e0bfdc7d43c3f2d4f2f5",
+    "src\\rollout_loss.py": "1618c53434d0676da6b150289afcbcecb1642cdce45af8fa05cb758c7d76ce16",
+    "src\\fine_tune.py": "c8124a6b4841269b11cdf979bb5a0562e197fc21f3bed335c8bd377c91e7b3b4",
+    "src\\migration.py": "9f200a7ca1fa6cc76e29b345b2b5a2cf023e17be472ec06c73eb331823bf93f3",
+    "pyproject.toml": "03af3dbd7ff950b605d1f547d63eb4f81f02597b9eebdc4b2bd565910ede47c8",
+    "uv.lock": "d15a391261729065592711b03ca7ec53d6f6bd5216204e453de48c0b40e03873",
+    "configuration.yaml": "36b6568b822698b0ec197f01e5050beb5d003422212d82a3602e64c7213ff109"
+  },
+  "git_status": " M results/README.md\n M src/evaluate.py\n M src/rollout.py\n M src/rollout_plots.py\n M src/train.py\n?? experiments/check_stage7_replay.py\n?? experiments/evaluate_rollout_loss.py\n?? experiments/pino_absolute_rollout_loss.yaml\n?? experiments/verify_rollout_loss.py\n?? results/experiments/pino_rollout_loss/\n?? src/fine_tune.py\n?? src/rollout_loss.py\n?? tests/test_rollout_loss.py\n?? tests/test_window_checkpoint.py\n",
+  "model_parameter_elements": 330049,
+  "real_scalar_parameters": 608577,
+  "actual_retained_modes_per_layer": [
+    [
+      17
+    ],
+    [
+      17
+    ],
+    [
+      17
+    ],
+    [
+      17
+    ]
+  ]
+}

@@ -1,5 +1,10 @@
 # 实验结果与用途索引
 
+## 第八阶段 24 h Rollout Loss（2026-12-19）
+
+- [smoke_20261219_123407_5f4d6636](experiments/pino_rollout_loss/smoke_tests/smoke_20261219_123407_5f4d6636/) 从第七阶段Epoch94初始化，沿用原数据与归一化。RTX 3060，32个训练窗口、16个验证窗口、batch 16、权重0.2、完整反传24步，2轮完成。峰值分配1585.93 MiB。首个训练窗口加权递推梯度范数为首步的5.75倍。验证24 h全场RMSE从父模型0.09085 K升到微调第1轮best的0.25397 K、第2轮last的0.38238 K。独立复算一致，窗口高度重叠，未验证长期改善。
+- [实现与核查报告](experiments/pino_rollout_loss/implementation_report.md)记录224项自动测试、历史模型复现检查、正式微调和评价命令。尚未执行正式训练、测试集或全年评价，人工科研验收待进行。
+
 ## 第七阶段：PINO与直接绝对温度（2026-12-17）
 
 - [实现报告](experiments/pino_absolute/implementation_report.md)：独立分支`experiment/pino-absolute`，稳定来源`7b1a9d6`；复用原NPZ、时间划分及训练归一化，关闭模型外部温度残差，加入守恒内部PDE Loss。该报告保留实施时215项自动测试及未启动正式训练的历史状态；后续正式训练已获用户人工审核，预测验收状态见下。
